@@ -1,38 +1,79 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md — SmartElectro Assistant for Shahmeer Electronics
 
-## This is NOT the Next.js you know
+Instructions for any AI coding agent (Claude Code, Cursor, Codex, Copilot) working in this repo.
+Read this file first, then `rules.md`, `status.md`, `progress.md`.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## 1. Project in one paragraph
+SmartElectro Assistant is a multilingual (English, Urdu, Punjabi, incl. Roman Urdu / Roman Punjabi) sales and store-management chatbot for Shahmeer Electronics. Customers use a web app or WhatsApp to browse products, check stock, order (COD / online / installments). The owner uses a dashboard and authenticated WhatsApp/web chat for sales, expenses, profit, stock and installment reports. Both channels share ONE service layer and ONE database.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+Development is handled by one solo developer. The project is planned for 24 weeks, with handover in Week 23 and defence preparation in Week 24.
 
-<!-- END:nextjs-agent-rules -->
+## 2. Tech stack
+| Area | Choice |
+|---|---|
+| Web | Next.js (App Router), React, TypeScript, Tailwind CSS, Recharts |
+| Backend | Next.js route handlers + separate Node.js worker (durable jobs) |
+| Database | PostgreSQL + **Prisma** (migrations via `prisma migrate`) |
+| Email | **Resend** (production), **Mailpit** (local dev SMTP inbox) |
+| AI | Gemini API behind a provider adapter (function calling) |
+| WhatsApp | Meta WhatsApp Cloud API |
+| Payments | JazzCash (sandbox first), behind a gateway adapter interface |
+| Validation / tests | Zod, Vitest, Playwright, Postman |
+| Auth | TBD — proposal says Supabase Auth; confirm before building (see status.md, open decisions) |
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+## 3. Architecture (3 layers)
+1. **Interfaces**: customer web app, owner dashboard, WhatsApp webhook adapter.
+2. **Shared application services** (`src/services/*`): the only place business logic lives. Web and WhatsApp both call these.
+3. **PostgreSQL** via Prisma.
 
-## Next.js upgrade reminders
+Key principle: **the LLM only proposes a function call; application code validates, authorizes and executes it.** The LLM never gets DB credentials and never writes SQL.
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+## 4. Suggested repo layout
+```
+/prisma            schema.prisma, migrations, seed (mock data)
+/src/app           Next.js routes (web UI + route handlers)
+/src/services      products, inventory, orders, payments, installments, reports, conversation
+/src/ai            provider adapter, tool definitions, prompts (versioned)
+/src/channels      whatsapp adapter, web chat adapter
+/src/payments      gateway adapter interface + jazzcash
+/src/lib           auth, money (decimal), time (Asia/Karachi), email
+/worker            Node.js job worker (retries, reminders, delivery status)
+/tests             unit (Vitest), e2e (Playwright), fixtures, reference workbook
+/docs              proposal, evidence sheets, setup guide
+```
 
-<!-- END:nextjs-agent-upgrade -->
+## 5. Commands (update if they change)
+```
+npm install
+npm run dev
+npm run build
+npm run start
+npm run lint
+npm run typecheck
+npm run test
+npm run format
+npm run services:up         # requires a Docker Compose file
+npm run db:generate
+npm run db:migrate          # requires a reachable database and DIRECT_URL
+npm run db:studio           # requires database configuration
+```
+Docker Compose and worker have not been added yet, and no test files exist. The initial Prisma schema/configuration and migration exist; the migration has not been applied. Mailpit UI (once configured): http://localhost:8025 (SMTP 1025).
 
-<!-- BEGIN:nextjs-agent-feedback -->
+## 6. How an agent should work here
+1. Read `status.md` (what is happening now) and `progress.md` (what is done) before starting.
+2. Pick work that matches the current week/activity in the Gantt (A–Q).
+3. Follow `rules.md` strictly, especially money, stock, payments, security.
+4. Make small, testable changes. Add/adjust tests with every change.
+5. When done, update `progress.md` (and `status.md` if blockers/decisions changed).
+6. If a requirement is unclear or conflicts with the proposal, ASK the team; do not guess.
 
-## Report Next.js feedback
+## 7. Out of scope (do not build)
+Multiple branches, native mobile apps, custom model training, automated credit approval, tax filing/statutory accounting, multi-courier integration, voice output, phone calls. Voice input is optional and only after core text workflows pass (Activity L).
 
-The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+## 8. Reference
+Current implementation sequence: `phases.md`. Measurable acceptance targets currently tracked in `progress.md`.
 
-During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
-
-- Crashes, hangs, OOMs, or unexpected slowness
-- Incorrect behavior, output, errors, or diagnostics
-- Missing, unclear, or conflicting documentation
-- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
-
-Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
-
-Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
-
-Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
-
-<!-- END:nextjs-agent-feedback -->
+---
+## Notes (Roman Urdu)
+- Yeh file har AI tool ke liye generic hai; tool-specific files (CLAUDE.md, .cursorrules) isi ko refer karein.
+- Auth ka faisla abhi baqi hai (Supabase Auth ya Prisma + custom/NextAuth). Pehle decide karein, phir auth code likhein.
