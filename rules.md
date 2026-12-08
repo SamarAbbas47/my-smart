@@ -75,7 +75,7 @@ These rules are mandatory for humans and AI agents. If a rule must be broken, re
 
 ## J. Process
 1. Weekly working demo + supervisor review. Update `progress.md` and `status.md` every week.
-2. No new features after Week 21 (release freeze). Weeks 23–24 are essential rework only.
+2. Week 23 is for defect correction, release freeze, and handover; Week 24 is for defence preparation. Do not schedule new features in these closing weeks.
 3. Track API cost; set request limits and a monthly spending ceiling before enabling paid usage.
 4. Do not start optional voice (Activity L) until Activity K (full integration) passes.
 

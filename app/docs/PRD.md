@@ -1,12 +1,13 @@
 # Product Requirements Document (PRD)
-## SmartElectro Assistant (Naeem Assist)
+## SmartElectro Assistant for Shahmeer Electronics
 
 | Field | Value |
 |---|---|
 | Document ID | PRD-SEA-001 |
 | Version | 0.1 (Draft) |
-| Date | 2026-12-07 |
-| Product owner | Ayesha Naz (Project Manager) |
+| Date | 2026-12-08 |
+| Product owner | TBD |
+| Development | Solo developer |
 | Related docs | BRD-SEA-001, SRS-SEA-001, rules.md, status.md, progress.md |
 
 > **Note (Roman Urdu):** PRD batata hai "product kya karega aur kis ke liye"; "kaise" ki tafseel SRS mein hai.
@@ -14,7 +15,7 @@
 ---
 
 ## 1. Product Vision
-One conversational assistant that lets Naeem Electronics customers learn, order and pay in their own language on web or WhatsApp, and lets the owner understand the business by asking questions.
+One conversational assistant that lets Shahmeer Electronics customers learn, order and pay in their own language on web or WhatsApp, and lets the owner understand the business by asking questions.
 
 ## 2. Product Goals
 1. Accurate, consistent answers from live catalog, stock and policy records.
@@ -26,7 +27,7 @@ One conversational assistant that lets Naeem Electronics customers learn, order 
 | Persona | Description | Needs | Pain today |
 |---|---|---|---|
 | **Customer (Hina)** | Buys appliances; writes Urdu/Roman Urdu/Punjabi; uses WhatsApp mostly | Price, availability, installment option, easy order, tracking | Waiting for staff replies; unclear installment terms |
-| **Owner (Mr. Naeem)** | Runs store, decides purchases and credit | Daily sales, profit, expenses, stock, overdue installments | Manual tallying, delayed reports |
+| **Store owner (name TBD)** | Runs store, decides purchases and credit | Daily sales, profit, expenses, stock, overdue installments | Manual tallying, delayed reports |
 | **Sales/Inventory staff (Bilal)** | Fulfills orders, approves installments, handles chats | Clear order queue, stock updates, takeover of chats | Repeated questions, mismatched records |
 _Persona names are illustrative; confirm with the store._
 
@@ -125,7 +126,7 @@ Priority uses MoSCoW. Release: **R1** = core text workflows (by W16), **R2** = e
 | Reliability | Backup restore demo; queued-message recovery; retries without duplicates |
 | Security | 40 role/access tests; webhook verification; secrets outside repo |
 | Usability | ≥8/10 testers complete search+order unaided; responsive web |
-| Maintainability | Student-team maintainable; migrations; documented setup |
+| Maintainability | Solo-developer maintainable; migrations; documented setup |
 Details in SRS.
 
 ## 7. Success Metrics
@@ -142,8 +143,9 @@ Multi-branch, native apps, custom model training, automated credit approval, tax
 |---|---|---|
 | R0 | W1–3 | Requirements, integration checks, test design |
 | R1 | W4–16 | All Must features, both channels |
-| R2 | W17–21 | Evaluation, defect fixing, Should features, release freeze W21 |
-| Handover | W22 | Source, setup guide, migrations, sample data, report, guides |
+| R2 | W17–23 | Evaluation, defect fixing, Should features, release freeze and handover |
+| Handover | W23 | Source, setup guide, migrations, sample data, report, guides |
+| Defence | W24 | Defence preparation |
 | R3 (optional) | W17–18 | Voice prototype if core is stable |
 
 ## 11. Open Questions

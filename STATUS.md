@@ -8,6 +8,7 @@ _Last updated: 2026-12-08_
 | Overall state | Next.js starter and minimal Prisma foundation set up; application features not started |
 | Current week | Week 1 / 24 |
 | Current activity | A — Requirements, store records, account access (Weeks 1–2) |
+| Next step | Review draft requirements with Shahmeer Electronics; confirm product data, reporting rules, and policies |
 | Next milestone | Agree scope/reporting rules, define mock data/import fields, and start account setup by Week 2 |
 | Handover / Defence preparation | Week 23 / Week 24 |
 
@@ -19,6 +20,8 @@ _Last updated: 2026-12-08_
 
 ## Currently working on
 - The Next.js app builds but is still the default starter page. `package.json` includes app, lint, typecheck, test, format, Docker Compose, and Prisma scripts.
+- API route files are only placeholders; `app/api/store/route.ts` is empty.
+- Draft BRD, PRD, and SRS are present under `app/docs`; store-specific details still need owner review.
 - Prisma has a basic `User` model and one initial migration. `prisma.config.ts` loads `.env.local`; schema validation passes. The migration has not been applied, and Docker Compose is missing.
 - `npm run lint`, `npm run typecheck`, `npm run build`, and `npx prisma validate` pass. No test files exist yet.
 - Prisma CLI/client use the compatible `^7.10.1` range. `npm audit --omit=dev` reports three high-severity advisories through `effect`; its suggested fix requires a breaking Prisma downgrade.

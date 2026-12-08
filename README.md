@@ -31,6 +31,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The current Prisma schema contains only a basic `User` model, with one initial migration. Prisma loads the database URL from `.env.local` through `prisma.config.ts`. Docker Compose has not been added, so `services:up` is not ready to run. The initial migration has not been applied to a database.
 
+The API route files are placeholders. In particular, `app/api/store/route.ts` is empty and does not provide a working store endpoint.
+
 ## Project documentation
 
 - See [AGENTS.md](./AGENTS.md) for project architecture and contributor guidance.

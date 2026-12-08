@@ -9,6 +9,8 @@ Overall: **0 / 17 activities done** (0%)
 | Area | Current state |
 |---|---|
 | Web app | Next.js starter app builds successfully; project storefront/chat/dashboard features are not implemented |
+| API | Route placeholders exist; `app/api/store/route.ts` is empty and is not an implemented endpoint |
+| Requirements | Draft BRD/PRD/SRS are present; confirm store details with Shahmeer Electronics |
 | Package scripts | Dev/build/start, lint/typecheck/test/format, Docker Compose up, and Prisma generate/migrate/studio scripts are defined |
 | Prisma | Basic `User` model, Prisma 7 config using `.env.local`, and one initial migration created |
 | Validation | Prisma schema validation, lint, typecheck, and production build pass |
@@ -80,6 +82,8 @@ _Add newest entry on top._
 - Prisma setup includes the initial `User` model, Prisma 7 config using `DIRECT_URL` from `.env.local`, and one initial migration. Schema validation passes; the migration is not yet applied.
 - `npm run lint`, `npm run typecheck`, `npm run build`, and `npx prisma validate` pass. A test command exists, but there are no test files yet.
 - Docker Compose and application features are still pending. `npm audit --omit=dev` reports three high-severity `effect` advisories; the suggested fix is a breaking Prisma downgrade. Activity completion remains 0 / 17.
+- The store API route is an empty placeholder; do not count it as a completed endpoint.
+- Confirmed project identity as Shahmeer Electronics and solo development; aligned the project and requirements docs. Requirements remain drafts until reviewed with the store owner.
 
 ---
 ## Notes (Roman Urdu)

@@ -1,13 +1,13 @@
 # Software Requirements Specification (SRS)
-## SmartElectro Assistant (Naeem Assist)
+## SmartElectro Assistant for Shahmeer Electronics
 Structured following ISO/IEC/IEEE 29148:2018
 
 | Field | Value |
 |---|---|
 | Document ID | SRS-SEA-001 |
 | Version | 0.1 (Draft) |
-| Date | 2026-12-07 |
-| Authors | Samar Abbas, Ayesha Naz, Areeba Fatima |
+| Date | 2026-12-08 |
+| Authoring/development | Solo developer |
 | Supervisor | Mr. Adeel Shahzad |
 | Related | BRD-SEA-001, PRD-SEA-001 |
 
@@ -20,7 +20,7 @@ Structured following ISO/IEC/IEEE 29148:2018
 This SRS specifies the functional and non-functional requirements of SmartElectro Assistant so that developers, testers, the supervisor and the store owner share one verifiable definition of the system.
 
 ### 1.2 Scope
-SmartElectro Assistant is a web application and WhatsApp bot with a shared multilingual conversation service, order and payment processing, installment management, inventory records and owner analytics for one branch of Naeem Electronics. Exclusions: additional branches, native apps, model training, automated credit approval, tax filing, multi-courier integration, voice output, telephone calling, more than one gateway.
+SmartElectro Assistant is a web application and WhatsApp bot with a shared multilingual conversation service, order and payment processing, installment management, inventory records and owner analytics for one branch of Shahmeer Electronics. Exclusions: additional branches, native apps, model training, automated credit approval, tax filing, multi-courier integration, voice output, telephone calling, more than one gateway.
 
 ### 1.3 Definitions, acronyms, abbreviations
 | Term | Meaning |
@@ -79,7 +79,7 @@ Product and store information; customer accounts; cart/checkout; order lifecycle
 | Customer | General public; mixed technical skill; Urdu/Punjabi/English; mobile-first |
 | Sales/inventory staff | Trained store employees; update stock, fulfillment, handle chats, review installments |
 | Owner | Full access including costs, expenses, profit, user/role management |
-| System administrator (team) | Deploys, configures, restores backups |
+| System administrator (solo developer) | Deploys, configures, restores backups |
 
 ### 2.4 Use Case Model
 ```mermaid
@@ -110,7 +110,7 @@ Modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge; Android and i
 - LLM has no DB credentials and cannot produce unrestricted SQL.
 - Money in fixed-precision decimal, PKR; Asia/Karachi reporting boundaries.
 - Secrets only in server configuration.
-- Schedule: 24 weeks, three students.
+- Schedule: 24 weeks, one solo developer.
 
 ### 2.7 Assumptions and Dependencies
 Mock data for development; real data after field mapping; Meta onboarding, JazzCash merchant credentials, Gemini quota and Resend domain obtained in time; stable internet; auth provider decision pending (Supabase Auth vs alternative). A change in any of these may affect requirements.
@@ -336,12 +336,12 @@ Priority: **M** Must, **S** Should, **C** Could. Each requirement is atomic and 
 See Section 2.6. Additional: gateway code behind an adapter; business logic only in shared services; prompt and model versions pinned after the Week 3 checks.
 
 ### 3.10 Software System Attributes
-**Maintainability:** typed interfaces, documented setup, migrations, mock data and import instructions (NFR-M01 shall: a student team can set up the system from the handover guide). **Portability:** runs on any host supporting Node.js and PostgreSQL. **Testability:** every financial calculation has unit tests; webhook retries, timeouts and concurrent orders can be simulated.
+**Maintainability:** typed interfaces, documented setup, migrations, mock data and import instructions (NFR-M01 shall: a solo developer can set up the system from the handover guide). **Portability:** runs on any host supporting Node.js and PostgreSQL. **Testability:** every financial calculation has unit tests; webhook retries, timeouts and concurrent orders can be simulated.
 
 ### 3.11 Other Requirements
 | ID | Requirement | Pri | Ver |
 |---|---|---|---|
-| OR-001 | The team shall track API usage cost, apply request limits and a monthly spending ceiling, and measure cost per 100 test conversations. | S | A |
+| OR-001 | The developer shall track API usage cost, apply request limits and a monthly spending ceiling, and measure cost per 100 test conversations. | S | A |
 | OR-002 | Handover shall include source code, migrations, mock data, import instructions, configuration examples without secrets, test results, final report, and customer and owner guides. | M | I |
 
 ---

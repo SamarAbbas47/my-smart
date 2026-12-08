@@ -1,15 +1,15 @@
 # Business Requirements Document (BRD)
-## SmartElectro Assistant: Sales and Store Management Chatbot for Naeem Electronics
+## SmartElectro Assistant: Sales and Store Management Chatbot for Shahmeer Electronics
 
 | Field | Value |
 |---|---|
 | Document ID | BRD-SEA-001 |
 | Version | 0.1 (Draft) |
-| Date | 2026-12-07 |
+| Date | 2026-12-08 |
 | Project type | Final Year Project, Department of Software Engineering, University of Gujrat |
-| Team | Samar Abbas (23014198-138), Ayesha Naz (23014198-174, Project Manager), Areeba Fatima (23014198-175) |
+| Development | Solo developer |
 | Supervisor | Mr. Adeel Shahzad |
-| Business owner | Naeem Electronics (owner name: TBD) |
+| Business owner | Shahmeer Electronics (owner name: TBD) |
 | Status | Draft for supervisor and store-owner review |
 
 > **Note (Roman Urdu):** Jahan "TBD" likha hai, wahan store owner se asli maloomat leni hain. Proposal mein wo figures maujood nahi.
@@ -17,7 +17,7 @@
 ---
 
 ## 1. Executive Summary
-Naeem Electronics sells electronic appliances. Customers ask repeated questions (price, model, stock, warranty, installments) and the owner needs quick, reliable views of sales, expenses, profit and installment balances. SmartElectro Assistant provides a multilingual chatbot (English, Urdu, Punjabi, including Roman Urdu and Roman Punjabi) on a web application and WhatsApp, backed by one shared set of business records. It also gives the owner a dashboard and authenticated chat access to reports.
+Shahmeer Electronics sells electronic appliances. Customers ask repeated questions (price, model, stock, warranty, installments) and the owner needs quick, reliable views of sales, expenses, profit and installment balances. SmartElectro Assistant provides a multilingual chatbot (English, Urdu, Punjabi, including Roman Urdu and Roman Punjabi) on a web application and WhatsApp, backed by one shared set of business records. It also gives the owner a dashboard and authenticated chat access to reports.
 
 ## 2. Business Background and Problem Statement
 ### 2.1 Background
@@ -68,10 +68,10 @@ Additional branches, native mobile apps, custom model training, automated credit
 ## 6. Stakeholders
 | Stakeholder | Role | Interest |
 |---|---|---|
-| Store owner (Naeem Electronics) | Business sponsor, primary report user | Sales growth, control of stock/cash, accurate profit |
+| Store owner (Shahmeer Electronics) | Business sponsor, primary report user | Sales growth, control of stock/cash, accurate profit |
 | Sales/inventory staff | Daily operators | Less repetitive work, clear fulfillment tasks |
 | Customers | End users | Fast accurate answers, easy ordering, installment options |
-| Project team (3 students) | Developers | Deliver accepted prototype on time |
+| Solo developer | Design, implementation, testing, and handover | Deliver accepted prototype on time |
 | Supervisor (Mr. Adeel Shahzad) | Academic approver | Quality, evidence, schedule adherence |
 | External providers | Meta (WhatsApp), JazzCash, Gemini API, Resend | Terms, limits, onboarding |
 
@@ -108,8 +108,8 @@ Additional branches, native mobile apps, custom model training, automated credit
 | BRL-11 | Claiming to be the owner in a chat grants no privileges. |
 
 ## 9. Assumptions, Constraints, Dependencies
-**Assumptions:** mock data available for development; real store data obtainable later; store agrees to reporting rules; paid services are affordable (team statement).
-**Constraints:** 24-week schedule; three students at 12–15 h/week each; one branch; one gateway; one WhatsApp business integration; no fixed provider prices assumed.
+**Assumptions:** mock data available for development; real store data obtainable later; store agrees to reporting rules; service affordability and budget are confirmed before enabling paid usage.
+**Constraints:** 24-week schedule for one solo developer; one branch; one gateway; one WhatsApp business integration; no fixed provider prices assumed.
 **Dependencies:** Meta WhatsApp Business onboarding; JazzCash merchant sandbox and later live credentials; Gemini API access and quota; Resend account and domain; managed PostgreSQL and hosting.
 
 ## 10. Risks
@@ -120,15 +120,15 @@ Additional branches, native mobile apps, custom model training, automated credit
 | R3 | Roman spelling and product-name variation | High | Med | Store-specific alias list; test each writing form with fluent reviewers |
 | R4 | AI latency or outage | Med | Med | Timeouts, clarification/staff handoff, normal catalog/checkout fallback |
 | R5 | Cost overruns for AI/WhatsApp | Med | Med | Request limits, spending ceiling, cost per 100 conversations |
-| R6 | Schedule slip | Med | High | Weekly demos, contingency Weeks 23–24, optional voice dropped first |
+| R6 | Schedule slip | Med | High | Weekly demos, use the solo plan's cut list, and drop optional voice first |
 | R7 | Security or data leak | Low | High | Role checks before data access, audit events, injection tests |
 
 ## 11. Cost and Benefit Summary
-**Costs:** hosting (app, worker, database, backups), AI requests, WhatsApp messaging, domain, optional transcription, gateway transaction charges (tracked separately). Exact plans chosen in Week 3. Development labor is academic. Monthly cost ceiling: **TBD**.
+**Costs:** hosting (app, worker, database, backups), AI requests, WhatsApp messaging, domain, optional transcription, gateway transaction charges (tracked separately). Exact plans chosen in Week 3. Development is handled by one solo developer. Monthly cost ceiling: **TBD**.
 **Benefits (qualitative):** fewer repetitive inquiries, consistent answers, fewer stock/payment errors, faster owner decisions, better installment follow-up. Quantified benefits: **TBD** after baseline from store.
 
 ## 12. Timeline and Milestones
-24 weeks: W2 scope agreed; W3 integrations; W7 channel baseline; W13 transaction and reporting modules; W16 complete text workflows; W19 evaluation; W21 release freeze; W22 handover; W23–24 contingency and defence.
+24 weeks: W2 scope agreed; W3 integration checks; W4 auth; W6 product/inventory; W8 customer web app; W11 conversation service; W13 WhatsApp; W16 orders/payments; W18 installments; W20 analytics; W21 integration/import; W22 evaluation; W23 handover; W24 defence.
 
 ## 13. Success Criteria
 Both channels show accurate product answers, confirmed orders and authenticated owner queries; payment, stock and report reconciliation tests pass; targets in Section 4 are measured on a frozen build and documented.
@@ -138,7 +138,7 @@ Both channels show accurate product answers, confirmed orders and authenticated 
 |---|---|---|---|
 | Mr. Adeel Shahzad | Supervisor | | |
 | Store owner (TBD) | Business owner | | |
-| Ayesha Naz | Project Manager | | |
+| Solo developer | Developer | | |
 
 ## 15. References
 SmartElectro Assistant FYP Proposal; ISO/IEC/IEEE 29148:2018.
