@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -7,9 +6,165 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id        String   @id @default(uuid())
-  name      String?
-  email     String   @unique
-  createdAt DateTime @default(now())
+enum user_role {
+  owner
+  sales_staff
+  customer
+}
+
+model profiles {
+  id                 String    @id @db.Uuid
+  email              String?   @unique
+  password_hash      String?
+  email_verified_at  DateTime? @db.Timestamptz(6)
+  full_name          String?
+  phone              String?
+  role               user_role @default(customer)
+  preferred_language String?   @default("en")
+  created_at         DateTime? @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime? @default(now()) @db.Timestamptz(6)
+  verification_tokens email_verification_tokens[]
+}
+
+model email_verification_tokens {
+  token      String   @id
+  profile_id String    @db.Uuid
+  expires_at DateTime  @db.Timestamptz(6)
+  created_at DateTime? @default(now()) @db.Timestamptz(6)
+  profiles   profiles  @relation(fields: [profile_id], references: [id], onDelete: Cascade)
+}
+
+model categories {
+  id       String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name     String
+  slug     String     @unique
+  products products[]
+}
+
+model brands {
+  id       String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name     String
+  slug     String     @unique
+  products products[]
+}
+
+model products {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  category_id   String?     @db.Uuid
+  brand_id      String?     @db.Uuid
+  name          String
+  description   String?
+  model_number  String?
+  warranty_info String?
+  price         Decimal?    @db.Decimal
+  image_url     String?
+  is_active     Boolean     @default(true)
+  updated_at    DateTime?   @default(now()) @db.Timestamptz(6)
+  categories    categories? @relation(fields: [category_id], references: [id])
+  brands        brands?     @relation(fields: [brand_id], references: [id])
+  variants      variants[]
+}
+
+model variants {
+  id                  String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  product_id          String                @db.Uuid
+  sku                 String                @unique
+  model_code          String?
+  specs               Json?                 @default("{}")
+  selling_price       Decimal               @db.Decimal
+  purchase_cost       Decimal?              @db.Decimal
+  low_stock_threshold Int?                  @default(5)
+  variant_name        String?
+  products            products              @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  inventory_movements inventory_movements[]
+  stock_reservations  stock_reservations[]
+  order_items         order_items[]
+}
+
+model inventory_movements {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  variant_id    String    @db.Uuid
+  movement_type String
+  qty_delta     Int
+  unit_cost     Decimal?  @db.Decimal
+  reference_id  String?   @db.Uuid
+  created_by    String?   @db.Uuid
+  created_at    DateTime? @default(now()) @db.Timestamptz(6)
+  variants      variants  @relation(fields: [variant_id], references: [id])
+}
+
+model stock_reservations {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  variant_id String    @db.Uuid
+  order_id   String?   @db.Uuid
+  session_id String?
+  quantity   Int
+  status     String    @default("active")
+  expires_at DateTime? @db.Timestamptz(6)
+  created_at DateTime? @default(now()) @db.Timestamptz(6)
+  variants   variants  @relation(fields: [variant_id], references: [id])
+}
+
+model audit_events {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  entity_type String
+  entity_id   String?   @db.Uuid
+  action      String
+  actor_id    String?   @db.Uuid
+  details     Json?     @default("{}")
+  created_at  DateTime? @default(now()) @db.Timestamptz(6)
+}
+
+model store_policies {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key        String    @unique
+  title_en   String
+  title_ur   String?
+  content_en String
+  content_ur String?
+  updated_at DateTime? @default(now()) @db.Timestamptz(6)
+}
+
+model orders {
+  id                String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_number      String              @unique
+  customer_name     String
+  customer_phone    String
+  channel           String              @default("web")
+  payment_method    String              @default("cash")
+  status            String              @default("pending")
+  total_amount      Decimal             @db.Decimal
+  created_at        DateTime?           @default(now()) @db.Timestamptz(6)
+  order_items       order_items[]
+  installment_plans installment_plans[]
+}
+
+model order_items {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id   String    @db.Uuid
+  variant_id String    @db.Uuid
+  quantity   Int
+  unit_price Decimal   @db.Decimal
+  unit_cost  Decimal?  @db.Decimal
+  line_total Decimal   @db.Decimal
+  created_at DateTime? @default(now()) @db.Timestamptz(6)
+  orders     orders    @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  variants   variants  @relation(fields: [variant_id], references: [id])
+}
+
+model installment_plans {
+  id                  String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id            String    @db.Uuid
+  customer_name       String
+  customer_cnic       String
+  customer_phone      String
+  total_payable       Decimal   @db.Decimal
+  down_payment        Decimal   @db.Decimal
+  monthly_installment Decimal   @db.Decimal
+  tenure_months       Int
+  installments_paid   Int       @default(0)
+  next_due_date       DateTime? @db.Date
+  status              String    @default("active")
+  created_at          DateTime? @default(now()) @db.Timestamptz(6)
+  orders              orders    @relation(fields: [order_id], references: [id], onDelete: Cascade)
 }

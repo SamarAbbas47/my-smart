@@ -12,7 +12,9 @@
 
 # testing
 /coverage
-
+# Logs and temporary text outputs
+*.log
+*.txt
 # next.js
 /.next/
 /out/

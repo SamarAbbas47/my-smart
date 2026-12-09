@@ -1,0 +1,403 @@
+import { NextRequest, NextResponse } from 'next/server';
+import prisma from '@/lib/prisma';
+import {
+  getCurrentProfile,
+  requireAuth,
+  requireRole,
+  handleApiError,
+} from '@/lib/auth-guard';
+
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const resource = searchParams.get('resource') ?? 'all';
+
+    const policies =
+      resource === 'policies' || resource === 'all'
+        ? await prisma.store_policies.findMany({
+            orderBy: { updated_at: 'desc' },
+          })
+        : [];
+
+    if (resource === 'policies') {
+      return NextResponse.json({ policies });
+    }
+
+    const profile = await getCurrentProfile();
+    if (!profile) {
+      return NextResponse.json({
+        policies,
+        orders: [],
+        installment_plans: [],
+      });
+    }
+
+    const isStaff =
+      profile.role === 'owner' || profile.role === 'sales_staff';
+
+    if (!isStaff && !profile.phone) {
+      return NextResponse.json({
+        policies,
+        orders: [],
+        installment_plans: [],
+      });
+    }
+
+    const customerPhoneFilter = isStaff ? {} : { customer_phone: profile.phone! };
+
+    const [orders, installment_plans] = await Promise.all([
+      prisma.orders.findMany({
+        where: customerPhoneFilter,
+        orderBy: { created_at: 'desc' },
+        include: {
+          order_items: {
+            include: {
+              variants: {
+                select: {
+                  id: true,
+                  variant_name: true,
+                  sku: true,
+                  model_code: true,
+                  selling_price: true,
+                  products: { select: { id: true, name: true } },
+                },
+              },
+            },
+          },
+          installment_plans: true,
+        },
+      }),
+      prisma.installment_plans.findMany({
+        where: customerPhoneFilter,
+        orderBy: { created_at: 'desc' },
+      }),
+    ]);
+
+    return NextResponse.json({
+      policies,
+      orders,
+      installment_plans,
+    });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const { type } = body;
+
+    if (type === 'policy') {
+      const owner = await requireRole(['owner']);
+      const { key, title_en, title_ur, content_en, content_ur } = body;
+
+      if (!key || !title_en || !content_en) {
+        return NextResponse.json(
+          { error: 'key, title_en, and content_en are required' },
+          { status: 400 }
+        );
+      }
+
+      const policy = await prisma.$transaction(async (tx) => {
+        const created = await tx.store_policies.create({
+          data: {
+            key: String(key).trim(),
+            title_en: String(title_en).trim(),
+            title_ur: title_ur ? String(title_ur).trim() : null,
+            content_en: String(content_en),
+            content_ur: content_ur ? String(content_ur) : null,
+            updated_at: new Date(),
+          },
+        });
+
+        await tx.audit_events.create({
+          data: {
+            actor_id: owner.id,
+            action: 'STORE_POLICY_CREATED',
+            entity_type: 'store_policies',
+            entity_id: created.id,
+            details: { key: created.key, title_en: created.title_en },
+          },
+        });
+
+        return created;
+      });
+
+      return NextResponse.json({ policy }, { status: 201 });
+    }
+
+    const user = await requireAuth();
+    const {
+      order_number,
+      customer_name,
+      customer_phone,
+      channel = 'web',
+      payment_method = 'cash',
+      items,
+      installment_plan,
+    } = body;
+
+    if (!Array.isArray(items) || items.length === 0) {
+      return NextResponse.json(
+        { error: 'Order must include at least one item' },
+        { status: 400 }
+      );
+    }
+
+    const resolvedName = customer_name || user.full_name || 'Customer';
+    const resolvedPhone = customer_phone || user.phone || '';
+
+    const order = await prisma.$transaction(async (tx) => {
+      const normalizedItems = items.map(
+        (item: {
+          variant_id: string;
+          quantity: number;
+          unit_price: number;
+          unit_cost?: number;
+        }) => {
+          const qty = Number(item.quantity);
+          const price = Number(item.unit_price);
+          return {
+            variant_id: item.variant_id,
+            quantity: qty,
+            unit_price: price,
+            unit_cost: item.unit_cost !== undefined ? Number(item.unit_cost) : null,
+            line_total: qty * price,
+          };
+        }
+      );
+
+      const totalAmount = normalizedItems.reduce(
+        (sum, item) => sum + item.line_total,
+        0
+      );
+
+      const generatedOrderNo =
+        order_number || `SE-${Date.now().toString().slice(-6)}`;
+
+      const createdOrder = await tx.orders.create({
+        data: {
+          order_number: generatedOrderNo,
+          customer_name: resolvedName,
+          customer_phone: resolvedPhone,
+          channel: String(channel),
+          payment_method: String(payment_method),
+          status: 'pending',
+          total_amount: totalAmount,
+          order_items: {
+            create: normalizedItems,
+          },
+        },
+        include: { order_items: true },
+      });
+
+      let createdPlan = null;
+      if (installment_plan) {
+        createdPlan = await tx.installment_plans.create({
+          data: {
+            order_id: createdOrder.id,
+            customer_name: installment_plan.customer_name || resolvedName,
+            customer_cnic: String(installment_plan.customer_cnic ?? ''),
+            customer_phone: installment_plan.customer_phone || resolvedPhone,
+            total_payable: Number(installment_plan.total_payable ?? totalAmount),
+            down_payment: Number(installment_plan.down_payment ?? 0),
+            monthly_installment: Number(installment_plan.monthly_installment),
+            tenure_months: Number(installment_plan.tenure_months),
+            installments_paid: Number(installment_plan.installments_paid ?? 0),
+            next_due_date: installment_plan.next_due_date
+              ? new Date(installment_plan.next_due_date)
+              : null,
+            status: 'active',
+          },
+        });
+      }
+
+      await tx.audit_events.create({
+        data: {
+          actor_id: user.id,
+          action: 'ORDER_CREATED',
+          entity_type: 'orders',
+          entity_id: createdOrder.id,
+          details: {
+            order_number: createdOrder.order_number,
+            total_amount: totalAmount,
+            has_installment_plan: Boolean(createdPlan),
+          },
+        },
+      });
+
+      return { ...createdOrder, installment_plan: createdPlan };
+    });
+
+    return NextResponse.json({ order }, { status: 201 });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
+export async function PATCH(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const { type, id } = body;
+
+    if (!id) {
+      return NextResponse.json({ error: 'id is required' }, { status: 400 });
+    }
+
+    if (type === 'policy') {
+      const owner = await requireRole(['owner']);
+
+      const updated = await prisma.$transaction(async (tx) => {
+        const policy = await tx.store_policies.update({
+          where: { id },
+          data: {
+            ...(body.key !== undefined ? { key: String(body.key) } : {}),
+            ...(body.title_en !== undefined ? { title_en: String(body.title_en) } : {}),
+            ...(body.title_ur !== undefined ? { title_ur: body.title_ur } : {}),
+            ...(body.content_en !== undefined ? { content_en: String(body.content_en) } : {}),
+            ...(body.content_ur !== undefined ? { content_ur: body.content_ur } : {}),
+            updated_at: new Date(),
+          },
+        });
+
+        await tx.audit_events.create({
+          data: {
+            actor_id: owner.id,
+            action: 'STORE_POLICY_UPDATED',
+            entity_type: 'store_policies',
+            entity_id: id,
+            details: { key: policy.key },
+          },
+        });
+
+        return policy;
+      });
+
+      return NextResponse.json({ policy: updated });
+    }
+
+    if (type === 'installment_plan') {
+      const staff = await requireRole(['owner', 'sales_staff']);
+
+      const updatedPlan = await prisma.$transaction(async (tx) => {
+        const plan = await tx.installment_plans.update({
+          where: { id },
+          data: {
+            ...(body.installments_paid !== undefined
+              ? { installments_paid: Number(body.installments_paid) }
+              : {}),
+            ...(body.next_due_date !== undefined
+              ? {
+                  next_due_date: body.next_due_date
+                    ? new Date(body.next_due_date)
+                    : null,
+                }
+              : {}),
+            ...(body.status !== undefined ? { status: String(body.status) } : {}),
+          },
+        });
+
+        await tx.audit_events.create({
+          data: {
+            actor_id: staff.id,
+            action: 'INSTALLMENT_PLAN_UPDATED',
+            entity_type: 'installment_plans',
+            entity_id: id,
+            details: {
+              installments_paid: plan.installments_paid,
+              status: plan.status,
+            },
+          },
+        });
+
+        return plan;
+      });
+
+      return NextResponse.json({ installment_plan: updatedPlan });
+    }
+
+    const staff = await requireRole(['owner', 'sales_staff']);
+
+    const updatedOrder = await prisma.$transaction(async (tx) => {
+      const order = await tx.orders.update({
+        where: { id },
+        data: {
+          ...(body.status !== undefined ? { status: String(body.status) } : {}),
+          ...(body.payment_method !== undefined
+            ? { payment_method: String(body.payment_method) }
+            : {}),
+        },
+      });
+
+      await tx.audit_events.create({
+        data: {
+          actor_id: staff.id,
+          action: 'ORDER_UPDATED',
+          entity_type: 'orders',
+          entity_id: id,
+          details: { status: order.status },
+        },
+      });
+
+      return order;
+    });
+
+    return NextResponse.json({ order: updatedOrder });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  try {
+    const owner = await requireRole(['owner']);
+    const { searchParams } = new URL(req.url);
+    const type = searchParams.get('type') ?? 'policy';
+    const id = searchParams.get('id');
+
+    if (!id) {
+      return NextResponse.json(
+        { error: 'id query param is required' },
+        { status: 400 }
+      );
+    }
+
+    if (type === 'policy') {
+      await prisma.$transaction(async (tx) => {
+        await tx.store_policies.delete({ where: { id } });
+        await tx.audit_events.create({
+          data: {
+            actor_id: owner.id,
+            action: 'STORE_POLICY_DELETED',
+            entity_type: 'store_policies',
+            entity_id: id,
+            details: {},
+          },
+        });
+      });
+
+      return NextResponse.json({ deleted: true, id });
+    }
+
+    await prisma.$transaction(async (tx) => {
+      await tx.installment_plans.deleteMany({ where: { order_id: id } });
+      await tx.order_items.deleteMany({ where: { order_id: id } });
+      await tx.orders.delete({ where: { id } });
+
+      await tx.audit_events.create({
+        data: {
+          actor_id: owner.id,
+          action: 'ORDER_DELETED',
+          entity_type: 'orders',
+          entity_id: id,
+          details: {},
+        },
+      });
+    });
+
+    return NextResponse.json({ deleted: true, id });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}

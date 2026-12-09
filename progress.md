@@ -1,91 +1,708 @@
-# progress.md — Progress Tracker
+# progress.md — Progress Tracker (task level)
 
-_Last updated: 2026-12-08_  
-Legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⏸ Blocked
+_Last updated: 2026-12-09_
+Owner of updates: whoever (human or AI agent) completes work. Rules for updating are in `AGENTS.md` Section 6 and Section 7.
 
-Overall: **0 / 17 activities done** (0%)
+Legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⏸ Blocked · ❌ Dropped (with reason)
 
-## Setup work completed
-| Area | Current state |
-|---|---|
-| Web app | Next.js starter app builds successfully; project storefront/chat/dashboard features are not implemented |
-| API | Route placeholders exist; `app/api/store/route.ts` is empty and is not an implemented endpoint |
-| Requirements | Draft BRD/PRD/SRS are present; confirm store details with Shahmeer Electronics |
-| Package scripts | Dev/build/start, lint/typecheck/test/format, Docker Compose up, and Prisma generate/migrate/studio scripts are defined |
-| Prisma | Basic `User` model, Prisma 7 config using `.env.local`, and one initial migration created |
-| Validation | Prisma schema validation, lint, typecheck, and production build pass |
-| Not ready yet | No Docker Compose file, no test files, and the initial migration has not been applied to PostgreSQL |
+## How this file is organised
+Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`, tagged BE / FE / REQ) → **Subtask** (`<STAGE>-Tnn.k`).
+- A subtask is the smallest unit: roughly 1–4 hours, one verifiable result.
+- A task is Done only when all its subtasks are ticked **and** its evidence is filled in.
+- A stage is Done only when all its tasks are Done **and** its exit criteria are met.
+- Stages not yet started list tasks only. The agent that starts the stage **must expand each task into subtasks first** (AGENTS.md rule 6.3) before writing code.
 
-## Activities (from Gantt)
-Activity IDs retain the original scope breakdown; ownership is updated for solo development. Use [phases.md](./phases.md) for the current solo sequence and delivery weeks.
 
-| ID | Activity | Weeks | Owner | Depends on | Status | % |
+## Dashboard
+| Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| A | Requirements, store records, account access | 1–2 | Solo | — | ⬜ | 0 |
-| B | Architecture, integration checks, test design | 3 | Solo | A | ⬜ | 0 |
-| C | Accounts, catalog, stock administration | 4–6 | Solo | B | ⬜ | 0 |
-| D | Web chat, language tools, conversation history | 4–7 | Solo | B, mock catalog | ⬜ | 0 |
-| E | Orders, COD, fulfillment, returns | 7–10 | Solo | C | ⬜ | 0 |
-| F | WhatsApp adapter and message delivery | 4–7 | Solo | B | ⬜ | 0 |
-| G | Gateway payments, callbacks, refunds | 8–11 | Solo | F, E contract W7 | ⬜ | 0 |
-| H | Installment applications and schedules | 8–12 | Solo | D, E contract W7 | ⬜ | 0 |
-| I | Expenses, reporting queries, analytics views | 11–13 | Solo | E, H records W13 | ⬜ | 0 |
-| J | Language refinement and owner chat queries | 13–14 | Solo | H, I views W14 | ⬜ | 0 |
-| K | Full integration and real-data import checks | 14–16 | Solo | G, H, I, J | ⬜ | 0 |
-| L | Optional voice input prototype | 17–18 | Solo | K passes | ⬜ | 0 |
-| M | Acceptance, usability, reliability evaluation | 17–19 | Solo | K | ⬜ | 0 |
-| N | Defect correction and regression | 20–21 | Solo | M | ⬜ | 0 |
-| O | Final report, demo, handover | 23 | Solo | N | ⬜ | 0 |
-| P | Defence preparation | 24 | Solo | O | ⬜ | 0 |
-| Q | Weekly evidence, docs, review | 1–23 | Solo | continuous | ⬜ | 0 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 0/12 | 22/58 | 38% | 🟨 |
+| P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
+| M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
+| M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
+| M1 | Customer web application | Weeks 7–8 | 0/7 | 0/— | 0% | ⬜ |
+| M4 | Shared multilingual conversation service | Weeks 9–11 | 0/9 | 0/— | 0% | ⬜ |
+| M5 | WhatsApp integration and history | Weeks 12–13 | 0/8 | 0/— | 0% | ⬜ |
+| M6 | Orders and payments | Weeks 14–16 | 0/11 | 0/— | 0% | ⬜ |
+| M7 | Installments and reminders | Weeks 17–18 | 0/9 | 0/— | 0% | ⬜ |
+| M8 | Business analytics | Weeks 19–20 | 0/7 | 0/— | 0% | ⬜ |
+| P1.11 | Integration and real-data import | Week 21 | 0/2 | 0/— | 0% | ⬜ |
+| P1.12 | Acceptance and evaluation | Week 22 | 0/3 | 0/— | 0% | ⬜ |
+| P1.13 | Fix, freeze, handover | Week 23 | 0/2 | 0/— | 0% | ⬜ |
+| P1.14 | Defence preparation | Week 24 | 0/2 | 0/— | 0% | ⬜ |
 
-## Milestones
-| Week | Milestone | Status |
-|---|---|---|
-| 2 | Scope/reporting rules agreed; mock data + import fields defined; account setup started | ⬜ |
-| 3 | Five architecture and integration checks pass | ⬜ |
-| 6 | Product and inventory module ready | ⬜ |
-| 8 | Customer web application ready | ⬜ |
-| 11 | Shared multilingual conversation service ready | ⬜ |
-| 13 | WhatsApp integration and history ready | ⬜ |
-| 16 | Orders and payments ready | ⬜ |
-| 18 | Installments and reminders ready | ⬜ |
-| 20 | Business analytics ready | ⬜ |
-| 21 | Full integration and real-data import checks pass | ⬜ |
-| 22 | Acceptance and evaluation complete | ⬜ |
-| 23 | Defect fixes, freeze, and handover | ⬜ |
-| 24 | Defence preparation complete | ⬜ |
-
-## Acceptance targets (proposal 1.4)
-| Area | Target | Result |
-|---|---|---|
-| Language understanding | ≥85% per writing form, 50 unseen requests each (5 forms) | — |
-| Product/store answers | ≥95% on 100 checks; zero invented prices/stock | — |
-| Ordering and payments | 30 scenarios pass (COD, gateway ok/fail, cancel, return, refund, installment) | — |
-| Record consistency | 0 duplicates in 30 replay tests; 0 oversell in 10 race tests | — |
-| Owner analytics | Totals match reference workbook across ≥20 datasets | — |
-| Access and history | 40 role/access tests pass | — |
-| Response time | ≥95% under 8 s (100 requests/channel, ≤10 concurrent) | — |
-| Usability and recovery | ≥8/10 testers complete search+order; backup restore demo | — |
-| Voice (optional) | ≥80% task completion, 20 recordings per language | — |
-
-## Weekly log
-_Add newest entry on top._
-
-### Week 0 — 2026-12-07
-- Proposal finalized. Agents.md, rules.md, status.md, progress.md created.
-- Tech stack set: Next.js, Prisma, PostgreSQL, Mailpit, Resend.
-- Next: complete local foundation (Docker Compose, Prisma schema/config, `.env.example`), then start Activity A (requirements, store data, WhatsApp + JazzCash account requests).
-
-### Week 1 — 2026-12-08
-- `package.json` now defines app, lint, typecheck, test, format, and Prisma scripts; npm remains the package manager.
-- Prisma setup includes the initial `User` model, Prisma 7 config using `DIRECT_URL` from `.env.local`, and one initial migration. Schema validation passes; the migration is not yet applied.
-- `npm run lint`, `npm run typecheck`, `npm run build`, and `npx prisma validate` pass. A test command exists, but there are no test files yet.
-- Docker Compose and application features are still pending. `npm audit --omit=dev` reports three high-severity `effect` advisories; the suggested fix is a breaking Prisma downgrade. Activity completion remains 0 / 17.
-- The store API route is an empty placeholder; do not count it as a completed endpoint.
-- Confirmed project identity as Shahmeer Electronics and solo development; aligned the project and requirements docs. Requirements remain drafts until reviewed with the store owner.
+**Phase I overall:** see percentages above; recompute rule in AGENTS.md 6.8. Milestones MS1–MS9 are listed at the bottom.
 
 ---
-## Notes (Roman Urdu)
-- Kaam khatam hote hi status ⬜ se ✅ karein aur weekly log mein 2-3 lines likhein.
-- Test results ka saboot (evidence sheet) `docs/evidence/` mein rakhein.
+
+## P1.1 — Setup and requirements
+**Planned:** Weeks 1–2 (08 Dec – 21 Dec 2026)  
+**Exit / done when:** scope and reporting rules agreed; mock data and import fields defined; account setup started.  
+**Stage status:** 🟨 · **Progress:** 38% (22/58 subtasks; includes unplanned tasks P1.1-T11 and P1.1-T12, see below)
+
+### P1.1-T01 [BE] Create repo, Git, `.env.example`, `.gitignore` (no secrets)
+**Status:** 🟨 · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [x] P1.1-T01.1 Git repository initialised (reported in AGENTS.md 2026-12-08, verify)
+- [x] P1.1-T01.2 `.gitignore` covers `.env*`, `node_modules`, `.next`
+- [ ] P1.1-T01.3 Create `.env.example` with every variable name and NO values (DATABASE_URL, DIRECT_URL, AUTH_SECRET, **NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY**, EMAIL_PROVIDER, SMTP_*, RESEND_API_KEY, GEMINI_API_KEY, WHATSAPP_*, JAZZCASH_*)
+- [ ] P1.1-T01.4 Confirm no secret is committed (`git log -p` search for keys)
+- [ ] P1.1-T01.5 First commit and remote (GitHub) with branch rules — remote `origin/master` exists with 4 commits, but the whole API/lib/schema work is **uncommitted**; branch rules not set
+
+### P1.1-T02 [BE] `docker-compose.yml`: Mailpit (UI :8025, SMTP :1025) — Postgres replaced by Supabase
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+_Note 2026-12-09: database decision changed to Supabase (see status.md); only Mailpit is still needed from this task. `services:up` script already exists in `package.json` but no compose file yet._
+
+- [ ] P1.1-T02.1 Write `docker-compose.yml` with `postgres` (or Supabase URL instead) and `mailpit` services
+- [ ] P1.1-T02.2 Add `npm run services:up` / `services:down` scripts
+- [ ] P1.1-T02.3 Start services; open Mailpit UI http://localhost:8025
+- [ ] P1.1-T02.4 Verify SMTP on port 1025 accepts a test mail
+- [ ] P1.1-T02.5 Document ports and commands in README
+
+### P1.1-T03 [BE] Prisma init; first schema draft from the Domain Model (User, ProductVariant, InventoryMovement, Reservation, Order, OrderItem, Payment, Refund, InstallmentPlan, InstallmentSchedule, Expense, Conversation, Message, Job, AuditEvent, StorePolicy)
+**Status:** 🟨 · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [x] P1.1-T03.1 Prisma installed and initialised, `prisma.config.ts`/datasource configured (verified 2026-12-09)
+- [x] P1.1-T03.2 Initial schema written: all 16 entities in the Domain Model (reported, verify)
+- [x] P1.1-T03.3 Initial migration file created
+- [x] P1.1-T03.4 Apply migration to the database — **verified applied 2026-12-09**: live `public` schema has profiles, categories, brands, products, variants, inventory_movements, stock_reservations, audit_events, store_policies, orders, order_items, installment_plans (+ unplanned `expenses`, `health_check`, views `v_stock_status`, `v_stock_summary`)
+- [ ] P1.1-T03.5 Add missing relations, indexes and enums found while reviewing the schema against SRS (unique SKU, unique external event IDs, unique message IDs) — partial: `sku`, `order_number`, policy `key` are unique; Payment/Refund/Expense/Conversation/Message/Job/InstallmentSchedule models still absent; DB `expenses` table + 2 views not in Prisma schema (drift)
+- [ ] P1.1-T03.6 Document schema decisions (money Decimal, snapshots, ledger) in `docs/`
+
+### P1.1-T04 [BE] Money as `Decimal`; UTC timestamps; Asia/Karachi helpers
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.1-T04.1 `src/lib/money.ts`: Decimal helpers, PKR formatter, round half-up, installment split (rounding in last), weighted average cost
+- [ ] P1.1-T04.2 `src/lib/time.ts`: Asia/Karachi day and month boundaries, formatter (store UTC)
+- [ ] P1.1-T04.3 Vitest tests for money (float errors, installment sum, WAC)
+- [ ] P1.1-T04.4 Vitest tests for time (day/month boundaries)
+- [ ] P1.1-T04.5 `npm run test` passes with these tests (currently no test files exist)
+
+### P1.1-T05 [BE] Email wrapper `src/lib/email`: Mailpit (SMTP) in dev, Resend in prod
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.1-T05.1 `src/lib/env.ts`: Zod-validated environment
+- [ ] P1.1-T05.2 `src/lib/email/index.ts` `sendEmail()` with provider switch
+- [ ] P1.1-T05.3 Mailpit path (nodemailer, SMTP 1025) works
+- [ ] P1.1-T05.4 Resend path coded (API key from env; not called in dev)
+- [ ] P1.1-T05.5 Dev-only test route/script; email visible in Mailpit UI
+
+### P1.1-T06 [BE] Seed script: ≥200 variants, ≥1,000 mock sales lines, expenses, installment records
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [x] P1.1-T06.1 Seed design: brands, categories, variant generator (≥200 variants) — data live: 223 variants, 195 products, 10 categories, 8 brands
+- [ ] P1.1-T06.2 Users: owner, staff, ~20 customers — partial: 8 profiles (2 owner, 6 customer), no sales_staff, target ~20 customers not met
+- [x] P1.1-T06.3 ≥1,000 sale lines across orders, with price and cost snapshots, stock ledger consistent with on-hand — data live: 420 orders / 1,050 order items, 222 inventory movements
+- [x] P1.1-T06.4 Expenses (6 months) and installment plans/schedules incl. overdue and partial — data live: 120 expenses, 85 installment plans
+- [ ] P1.1-T06.5 Store policies and product aliases (Urdu, Roman Urdu, Punjabi spellings) — partial: 4 store policies live; no alias list yet
+- [ ] P1.1-T06.6 `npm run db:seed` runs end to end; counts printed and checked — **seed data exists in DB but no seed script in repo**; script must be written (or export) so the dataset is reproducible
+_Note 2026-12-09: data verified by direct SQL count via the Supabase transaction pooler. All above done 2026-12-09, uncommitted._
+
+### P1.1-T07 [BE] Reference workbook (Excel) for report totals
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.1-T07.1 Choose export format (Excel `.xlsx`) and what it holds (orders, lines, expenses, installments)
+- [ ] P1.1-T07.2 Script exports seeded data to the workbook
+- [ ] P1.1-T07.3 Add formulas: net sales, COGS, gross profit, net profit, outstanding receivable
+- [ ] P1.1-T07.4 Record expected totals for use in analytics tests (Module 8)
+
+### P1.1-T08 [FE] Next.js app, Tailwind, base layout, RTL-ready CSS
+**Status:** 🟨 · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [x] P1.1-T08.1 Next.js app created with Tailwind (reported, verify)
+- [x] P1.1-T08.2 Base layout with header/footer and responsive container — done 2026-12-09 (shadcn/nav header, footer, `max-w-6xl` container in `app/layout.tsx`)
+- [ ] P1.1-T08.3 RTL-ready CSS (logical properties, `dir` switch, Urdu font)
+- [x] P1.1-T08.4 Placeholder home page with links to health and test-email — done 2026-12-09 (home links to health/catalog/products-admin/inventory/orders/audit/spike test console)
+
+### P1.1-T09 [REQ] Meet Mr. Tayyab Shamsher: confirm reporting rules, installment plans/eligibility, CSV fields, delivery rules
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.1-T09.1 Prepare question list (reporting rules, installment plans/eligibility, CSV fields, delivery rules, store policies)
+- [ ] P1.1-T09.2 Hold meeting with Mr. Tayyab Shamsher; record answers
+- [ ] P1.1-T09.3 Update SRS Appendix B open issues and `rules.md` where answers differ
+- [ ] P1.1-T09.4 Get written confirmation or store letter
+
+### P1.1-T10 [REQ] Apply for WhatsApp Business and JazzCash sandbox access
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.1-T10.1 Create Meta developer / WhatsApp Business account and request a test number
+- [ ] P1.1-T10.2 Request JazzCash merchant sandbox access
+- [ ] P1.1-T10.3 Record application dates and contacts in `status.md` blockers
+- [ ] P1.1-T10.4 Create Gemini API key (for Week 3 check)
+
+### P1.1-T11 [BE] *(unplanned, added 2026-12-09)* Core API spike: Supabase auth guard + route handlers against seeded DB
+**Status:** 🟨 · **Started:** 2026-12-09 · **Done:** — · **Commit / PR:** uncommitted · **Evidence:** `lib/prisma.ts`, `lib/auth-guard.ts`, 8 routes in `app/api/`
+_Reason recorded in `status.md` deviations. Runtime verification pending: `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` not yet in `.env.local`, so auth-guarded routes are untested live._
+
+- [x] P1.1-T11.1 Prisma 7 client with `@prisma/adapter-pg` + pg Pool (`lib/prisma.ts`) — done 2026-12-09
+- [x] P1.1-T11.2 Supabase SSR auth guard: `getCurrentProfile`/`requireAuth`/`requireRole`/`handleApiError` (`lib/auth-guard.ts`) — done 2026-12-09
+- [x] P1.1-T11.3 API routes: `/api/health` (DB ping + latency), `/api/catalog` (categories/brands/products + search), `/api/products` (full CRUD, owner), `/api/inventory` (stock levels = movements − active reservations, movement CRUD, low-stock flag), `/api/store` (policies + orders + installment plans, customer phone-scoped), `/api/audit-events`, `/api/auth` (profiles), `/api/api-spike` (counts + metrics) — done 2026-12-09
+- [x] P1.1-T11.4 Role enforcement + `audit_events` written in the same transaction on every mutation (owner for products/policies/delete, staff for inventory/orders, customers see only own orders by phone) — done 2026-12-09
+- [x] P1.1-T11.5 DB extras beyond schema: `expenses` table (7 columns) and views `v_stock_status`, `v_stock_summary` created in Supabase — done 2026-12-09 (schema drift, see T03.5)
+
+### P1.1-T12 [FE] *(unplanned, added 2026-12-09)* shadcn/ui setup + backend test console pages
+**Status:** 🟨 · **Started:** 2026-12-09 · **Done:** — · **Commit / PR:** uncommitted · **Evidence:** `components.json`, `components/ui/*`, `app/{health,catalog,products-admin,inventory,orders,audit,spike}/page.tsx`, `.kiro/skills/shadcn-ui/SKILL.md`
+_Reason recorded in `status.md` deviations: backend needed a UI to test against. Runtime-verified via dev server 2026-12-09._
+
+- [x] P1.1-T12.1 shadcn/ui set up: `components.json`, `lib/utils.ts` (cn), Tailwind v4 theme tokens in `globals.css`, deps (cva, clsx, tailwind-merge, lucide-react, tw-animate-css, @radix-ui/react-slot); CLI init unavailable in this shell so files were created by hand — done 2026-12-09
+- [x] P1.1-T12.2 UI primitives in `components/ui/`: button, card, input, badge, table, label, select (native) — done 2026-12-09
+- [x] P1.1-T12.3 Test console pages (client components, `lib/api-client.ts` fetch helper): health (DB ping + latency), catalog (search + category/brand filters), products-admin (list + owner create form), inventory (stock table + movement recorder), orders (policies + orders + installment plans + create form), audit (filterable event log), spike (counts + duration) — done 2026-12-09
+- [x] P1.1-T12.4 Kiro skill `.kiro/skills/shadcn-ui/SKILL.md` added (project conventions for shadcn usage) — done 2026-12-09
+- [x] P1.1-T12.5 Verified live on dev server (port 3000): home 200 with new UI; `/api/health` ok (DB connected, 1505 ms); `/api/catalog`, `/api/products`, `/api/store` return data; `/api/inventory`, `/api/api-spike`, `/api/audit-events` correctly 401 without a session. `tsc --noEmit` exit 0, `eslint` clean after fixes — done 2026-12-09
+
+---
+
+## P1.2 — Architecture and integration checks
+**Planned:** Week 3 (22 Dec – 28 Dec 2026)  
+**Exit / done when:** all five integration checks pass.  
+**Stage status:** ⬜ · **Progress:** 0% (0/25 subtasks)
+
+### P1.2-T01 [BE] Deploy Next.js build, run a Prisma query on hosted PostgreSQL
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.2-T01.1 Choose host for Next.js (and worker) and database plan
+- [ ] P1.2-T01.2 Deploy build; environment variables set on host
+- [ ] P1.2-T01.3 Public HTTPS URL reachable
+- [ ] P1.2-T01.4 Run migration against hosted DB
+- [ ] P1.2-T01.5 Prisma query from deployed app works; `/api/health` returns ok
+- [ ] P1.2-T01.6 Verify connection pooling settings
+
+### P1.2-T02 [BE] WhatsApp webhook: receive and reply to a test message
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.2-T02.1 Webhook endpoint with verify token handshake
+- [ ] P1.2-T02.2 Signature verification
+- [ ] P1.2-T02.3 Receive a test message and store it
+- [ ] P1.2-T02.4 Send a test reply
+
+### P1.2-T03 [BE] One Gemini product lookup via validated tool call (Zod)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.2-T03.1 Provider adapter interface
+- [ ] P1.2-T03.2 One tool definition (product search) with Zod schema
+- [ ] P1.2-T03.3 Gemini returns a tool call; server validates and runs a catalog query
+- [ ] P1.2-T03.4 Reply built from the DB result (no invented data)
+
+### P1.2-T04 [BE] JazzCash sandbox: test transaction or integration check
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.2-T04.1 JazzCash adapter interface and sandbox config
+- [ ] P1.2-T04.2 Create a sandbox payment / hosted checkout request
+- [ ] P1.2-T04.3 Handle and verify a sandbox callback (recorded event acceptable)
+
+### P1.2-T05 [BE] Freeze Prisma schema v1 and acceptance-test outline
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.2-T05.1 Review schema against SRS data requirements
+- [ ] P1.2-T05.2 Tag Prisma schema v1 (migration squash if needed)
+- [ ] P1.2-T05.3 Acceptance-test outline file in `docs/` mapping targets (BRD 4) to test types
+
+### P1.2-T06 [BE] Choose hosting plans, set monthly spending ceiling, request limits
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.2-T06.1 Decide hosting, AI, WhatsApp, domain, email plans
+- [ ] P1.2-T06.2 Set monthly spending ceiling and request limits
+- [ ] P1.2-T06.3 Record cost estimate in `status.md`
+
+### P1.2-T07 [FE] Sign-in page working on deployed build
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+- [ ] P1.2-T07.1 Auth decision made and recorded (open item)
+- [ ] P1.2-T07.2 Sign-in page works on the deployed build
+
+---
+
+## M2 — Auth, roles, staff and owner access
+**Planned:** Week 4 (29 Dec 2026 – 04 Jan 2027)  
+**Exit / done when:** role and record-access tests (start of the 40-test set) pass.  
+**Stage status:** ⬜ · **Progress:** 0% (0/6 tasks)
+
+### M2-T01 [BE] Auth.js + Prisma: register, login, email verification (Resend/Mailpit)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M2-T02 [BE] Roles: customer, sales staff, owner; permission guard used by every service
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M2-T03 [BE] Row/record access checks (customer sees only own data); audit events
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M2-T04 [BE] Verified WhatsApp account-link model (code flow), revocation
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M2-T05 [FE] Register, login, profile, delivery details pages
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M2-T06 [FE] Role-based dashboard shell (customer / staff / owner nav)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## M3 — Product and inventory records
+**Planned:** Weeks 5–6 (05 Jan – 18 Jan 2027)  
+**Exit / done when:** import and ledger unit tests pass; mock and real data kept separate.  
+**Stage status:** ⬜ · **Progress:** 0% (0/8 tasks)
+
+### M3-T01 [BE] ProductVariant (SKU, brand, model, specs, price, purchase cost, threshold)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M3-T02 [BE] Stock ledger: opening, receipt, reservation, sale, approved adjustment, inspected return
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M3-T03 [BE] Available = on-hand − active reservations; price/cost history (snapshots)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M3-T04 [BE] CSV import: validation, duplicate SKU check, preview, commit, reconciliation report
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M3-T05 [BE] Low-stock and slow-mover queries; alias list table for product names
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M3-T06 [FE] Admin: product/variant CRUD, image upload, stock receipt and adjustment forms
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M3-T07 [FE] CSV import screen with error and accepted-row preview
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M3-T08 [FE] Low-stock alert list
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## M1 — Customer web application
+**Planned:** Weeks 7–8 (19 Jan – 01 Feb 2027)  
+**Exit / done when:** a customer can browse and reach checkout summary on phone and desktop.  
+**Stage status:** ⬜ · **Progress:** 0% (0/7 tasks)
+
+### M1-T01 [FE] Product list, search, category/brand filters, comparison, product detail
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M1-T02 [FE] Store info page (timings, location, delivery, return policy)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M1-T03 [FE] Cart and checkout summary (model, qty, price, discount, delivery, total)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M1-T04 [FE] Order history, tracking page, invoice/receipt view
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M1-T05 [FE] Mobile responsive; RTL for Urdu/Punjabi
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M1-T06 [BE] Catalog/search APIs (route handlers), cart API, store policy API
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M1-T07 [BE] Invoice generation (PDF or HTML)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## M4 — Shared multilingual conversation service
+**Planned:** Weeks 9–11 (02 Feb – 22 Feb 2027)  
+**Exit / done when:** ambiguous product → asks; unknown data → never invented; early language test set runs.  
+**Stage status:** ⬜ · **Progress:** 0% (0/9 tasks)
+
+### M4-T01 [BE] `ConversationService.handleMessage(user, text, channel)`
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M4-T02 [BE] Gemini provider adapter + tool definitions: product search, availability, order preparation, authorized report
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M4-T03 [BE] Zod validation + permission check before every tool; no raw SQL, no DB credentials to the model
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M4-T04 [BE] Alias resolution for English, Urdu, Roman Urdu, Punjabi (Shahmukhi), Roman Punjabi
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M4-T05 [BE] Clarification and staff-handoff rules; timeouts and fallback
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M4-T06 [BE] Store model name and prompt version per message
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M4-T07 [BE] Conversation and Message persistence; staff takeover flag
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M4-T08 [FE] Embedded chat widget (RTL, language-aware)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M4-T09 [FE] Staff inbox with takeover and return to bot
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## M5 — WhatsApp integration and history
+**Planned:** Weeks 12–13 (23 Feb – 08 Mar 2027)  
+**Exit / done when:** catalog admin, web chat and WhatsApp adapter demoed with saved history.  
+**Stage status:** ⬜ · **Progress:** 0% (0/8 tasks)
+
+### M5-T01 [BE] Webhook verification (signature) and message-ID dedupe
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M5-T02 [BE] Normalize inbound → ConversationService; outbound sender
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M5-T03 [BE] Jobs table + worker: retries, delivery-status updates
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M5-T04 [BE] Account linking verification; merge web/WhatsApp history only after link
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M5-T05 [BE] Notification templates (order, installment) within WhatsApp rules
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M5-T06 [BE] Retention and deletion process
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M5-T07 [FE] Link-WhatsApp page (code entry); conversation history view
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M5-T08 [FE] Admin retention settings
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## M6 — Orders and payments
+**Planned:** Weeks 14–16 (09 Mar – 29 Mar 2027)  
+**Exit / done when:** replayed callbacks post one payment; last-unit race gives one winner.  
+**Stage status:** ⬜ · **Progress:** 0% (0/11 tasks)
+
+### M6-T01 [BE] Order creation after explicit confirmation: recheck price/stock, reserve in one DB transaction, unique order number
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T02 [BE] Lifecycle: pending, confirmed, processing, dispatched, delivered, cancelled, returned
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T03 [BE] Reservation expiry job; cancellation; return with staff inspection
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T04 [BE] COD flow
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T05 [BE] JazzCash adapter: hosted checkout URL, callback verification (amount, currency, reference), idempotent on event ID
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T06 [BE] Refunds and partial refunds linked to original sale
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T07 [BE] Late-payment handling (stock recheck, staff resolution)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T08 [BE] Order from WhatsApp uses the same service as web checkout
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T09 [FE] Checkout payment-method step, payment result pages
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T10 [FE] Order tracking with return/cancel request
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M6-T11 [FE] Staff order queue: fulfillment updates, tracking reference, return inspection, refund screen
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## M7 — Installments and reminders
+**Planned:** Weeks 17–18 (30 Mar – 12 Apr 2027)  
+**Exit / done when:** installment paid across two months does not double-count the sale.  
+**Stage status:** ⬜ · **Progress:** 0% (0/9 tasks)
+
+### M7-T01 [BE] Plan configuration (total, deposit, count, due dates)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M7-T02 [BE] Application, staff approve/reject, private document storage with role access
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M7-T03 [BE] Schedule generation (deposit + installments = total, rounding in last)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M7-T04 [BE] Collections, partial payments allocation, outstanding and overdue aging
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M7-T05 [BE] **Automated reminders** (WhatsApp + email) via worker; receipts; audit trail
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M7-T06 [BE] Bot explains plan terms and application status
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M7-T07 [FE] Customer: view plans, apply, upload documents, see schedule
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M7-T08 [FE] Staff: application review, record collection
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M7-T09 [FE] Owner: plan setup screen, overdue list
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## M8 — Business analytics
+**Planned:** Weeks 19–20 (13 Apr – 26 Apr 2027)  
+**Exit / done when:** totals match reference workbook on test datasets.  
+**Stage status:** ⬜ · **Progress:** 0% (0/7 tasks)
+
+### M8-T01 [BE] Expense CRUD
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M8-T02 [BE] Report queries / SQL views: sales and orders; COGS, gross and net profit; stock; payments and installments; customers and channels
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M8-T03 [BE] Rules: sale on delivery/collection; moving weighted average; Asia/Karachi boundaries
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M8-T04 [BE] Same queries used by dashboard and owner WhatsApp chat (verified session required)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M8-T05 [BE] CSV export
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M8-T06 [FE] Owner dashboard: filters (period, product, category, brand, payment, channel), Recharts charts, drill-down tables, export
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### M8-T07 [FE] Report period and last-updated labels
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## P1.11 — Integration and real-data import
+**Planned:** Week 21 (27 Apr – 03 May 2027)  
+**Exit / done when:** complete text workflows work on web and WhatsApp.  
+**Stage status:** ⬜ · **Progress:** 0% (0/2 tasks)
+
+### P1.11-T01 [BE] End-to-end flows on both channels; import real Shahmeer data, reconciliation report; permissions review
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### P1.11-T02 [FE] Fix UX gaps found while running full flows
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## P1.12 — Acceptance and evaluation
+**Planned:** Week 22 (04 May – 10 May 2027)  
+**Exit / done when:** findings recorded.  
+**Stage status:** ⬜ · **Progress:** 0% (0/3 tasks)
+
+### P1.12-T01 [BE] Language tests (5 forms × 50 unseen), 100 product/store checks, 30 order/payment scenarios, 30 replay + 10 race tests, 20 analytics datasets, 40 access tests
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### P1.12-T02 [BE] Performance (100 requests/channel, ≤10 concurrent), usability (8 of 10 testers), backup restore demo
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### P1.12-T03 [BE] Evidence sheets saved in `docs/evidence/`
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## P1.13 — Fix, freeze, handover
+**Planned:** Week 23 (11 May – 17 May 2027)  
+**Exit / done when:** see phases.md  
+**Stage status:** ⬜ · **Progress:** 0% (0/2 tasks)
+
+### P1.13-T01 [BE] Fix critical defects, rerun affected tests, **freeze build (no new features)**
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### P1.13-T02 [BE] Handover pack: source, migrations, mock data, setup guide, `.env.example`, test results, final report, customer and owner guides, live demo
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+---
+
+## P1.14 — Defence preparation
+**Planned:** Week 24 (18 May – 24 May 2027)  
+**Exit / done when:** see phases.md  
+**Stage status:** ⬜ · **Progress:** 0% (0/2 tasks)
+
+### P1.14-T01 [REQ] Rehearse defence and demo script
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+### P1.14-T02 [REQ] Essential rework only (no new features)
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+
+_Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
+
+
+---
+
+## Milestones
+| ID | Week | Milestone | Stage | Status | Date met | Evidence |
+|---|---|---|---|---|---|---|
+| MS1 | 2 | Scope and reporting rules agreed; mock data and import fields defined; account setup started | P1.1 | ⬜ | — | — |
+| MS2 | 3 | Deployed build, DB query, WhatsApp test, AI tool call, payment check | P1.2 | ⬜ | — | — |
+| MS3 | 13 | Catalog admin, web chat, WhatsApp adapter with saved history | M3, M1, M4, M5 | ⬜ | — | — |
+| MS4 | 20 | Orders, payments, installments, analytics match reference records | M6, M7, M8 | ⬜ | — | — |
+| MS5 | 21 | Complete text workflows on both channels; import and reconciliation pass | P1.11 | ⬜ | — | — |
+| MS6 | 22 | Evaluation findings recorded | P1.12 | ⬜ | — | — |
+| MS7 | 23 | Build frozen | P1.13 | ⬜ | — | — |
+| MS8 | 23 | Handover pack delivered, demo | P1.13 | ⬜ | — | — |
+| MS9 | 24 | Defence rehearsed | P1.14 | ⬜ | — | — |
+
+## Acceptance targets (BRD Sec. 4)
+| Area | Target | Result | Evidence file |
+|---|---|---|---|
+| Language understanding | ≥85% per writing form, 50 unseen requests each | — | — |
+| Product/store answers | ≥95% on 100 checks; zero invented prices/stock | — | — |
+| Ordering and payments | 30 scenarios pass | — | — |
+| Record consistency | 0 duplicates in 30 replays; 0 oversell in 10 races | — | — |
+| Owner analytics | Totals match reference workbook, ≥20 datasets | — | — |
+| Access and history | 40 role/access tests pass | — | — |
+| Response time | ≥95% under 8 s (100 req/channel, ≤10 concurrent) | — | — |
+| Usability and recovery | ≥8/10 testers; backup restore demo | — | — |
+| Voice (optional, Phase II) | ≥80% task completion | — | — |
+
+## Update log (newest first)
+Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
+```
+2026-12-09 | P1.1-T12 | shadcn/ui setup + 7 backend test console pages + Kiro skill; live smoke test green (health/catalog/store OK, auth routes 401 as designed) | Kiro | —
+2026-12-09 | P1.1-T08 | T08.2 base layout and T08.4 home page done via test console | Kiro | —
+2026-12-09 | P1.1-T03.4 | Migration verified applied against Supabase; all tables live (checked via pg pooler) | Kiro | —
+2026-12-09 | P1.1-T06 | Seed data verified in DB: 223 variants, 420 orders/1,050 lines, 85 plans, 120 expenses; script still missing | Kiro | —
+2026-12-09 | P1.1-T11 | Unplanned core API spike recorded: auth guard + 8 routes + expenses/views (uncommitted) | Kiro | —
+2026-12-09 | — | Decisions closed: Supabase (DB + auth), Prisma 7 driver adapter; P1.1-T02 scope reduced to Mailpit | Kiro | —
+2026-12-08 | P1.1-T03 | Prisma install, config, schema and initial migration reported done (not applied) | dev | —
+2026-12-08 | P1.1-T08 | Next.js + Tailwind app created | dev | —
+2026-12-08 | — | Task-level progress.md created | Claude | —
+```
