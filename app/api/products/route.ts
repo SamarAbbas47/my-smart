@@ -104,6 +104,7 @@ export async function POST(req: NextRequest) {
           variants:
             Array.isArray(variants) && variants.length > 0
               ? {
+                //format every event into database format 
                   create: variants.map((v: Record<string, unknown>) => ({
                     variant_name: v.variant_name ? String(v.variant_name) : null,
                     sku: String(v.sku ?? ''),
@@ -184,6 +185,7 @@ export async function PATCH(req: NextRequest) {
       if (Array.isArray(variants)) {
         for (const v of variants) {
           if (v.id) {
+            //current varient update 
             await tx.variants.update({
               where: { id: v.id },
               data: {
@@ -203,6 +205,7 @@ export async function PATCH(req: NextRequest) {
               },
             });
           } else {
+            //new varient 
             await tx.variants.create({
               data: {
                 product_id: id,

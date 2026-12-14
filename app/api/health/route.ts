@@ -21,7 +21,7 @@ export async function GET() {
         status: 'error',
         database: 'disconnected',
         orm: 'prisma',
-        error: err instanceof Error ? err.message : 'Database ping failed',
+        error: err instanceof Error ? err.message : 'Database ping failed(public)',
         timestamp: new Date().toISOString(),
       },
       { status: 500 }

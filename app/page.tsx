@@ -14,6 +14,12 @@ const pages = [
     desc: "GET /api/health — DB ping, latency, ORM check. No auth needed.",
     auth: "public",
   },
+    {
+    href: "/ai-chart",
+    title: "chat with ai ",
+    desc: "POST/api/chat — DB ping, latency, ORM check. No auth needed.",
+    auth: "public",
+  },
   {
     href: "/catalog",
     title: "Catalog",

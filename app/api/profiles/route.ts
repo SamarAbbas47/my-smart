@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       if (currentProfile.role !== 'owner') {
         return NextResponse.json(
           { error: 'Forbidden: Only owner can list all profiles' },
-          { status: 403 }
+          { status: 403 }//403 mean ijazt nahi 
         );
       }
 
@@ -118,7 +118,7 @@ export async function PATCH(req: NextRequest) {
         await tx.audit_events.create({
           data: {
             actor_id: currentUser.id,
-            action: 'ROLE_CHANGED',
+            action: 'ROLE_CHANGED now ',
             entity_type: 'profiles',
             entity_id: targetId,
             details: { new_role: body.role },

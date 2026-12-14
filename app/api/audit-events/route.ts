@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
     return handleApiError(err);
   }
 }
-
+//staff apni marzi ka action  lik k sakta hain 
 export async function POST(req: NextRequest) {
   try {
     const staff = await requireRole(['owner', 'sales_staff']);

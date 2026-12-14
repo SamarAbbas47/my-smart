@@ -48,6 +48,7 @@ export const metadata: Metadata = {
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/health", label: "Health" },
+   { href: "/ai-chart", label: "Chat With AI" },
   { href: "/catalog", label: "Catalog" },
   { href: "/products-admin", label: "Products Admin" },
   { href: "/inventory", label: "Inventory" },

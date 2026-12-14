@@ -26,7 +26,7 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
-
+//brevo ki api ko request 
     const brevoResponse = await fetch(
       "https://api.brevo.com/v3/smtp/email",
       {
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
             email: senderEmail,
           },
           to: [{ email }],
-          subject: "Welcome to Smart Electro!$[{email}]",
+          subject: `Welcome to Smart Electro!$[{email}]`,
           htmlContent: `
             <div style="font-family: Arial, sans-serif; padding: 20px;">
               <h2>Welcome to Smart Electro!</h2>

@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
         select: {
           id: true,
           name: true,
-          slug: true,
+          slug: true,//url wala name 
         },
       }),
       prisma.products.findMany({
@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
             : {}),
         },
         orderBy: { name: 'asc' },
-        select: {
+        select: {//elect use becauese purchase costjesi fields public ko nahijati 
           id: true,
           category_id: true,
           brand_id: true,

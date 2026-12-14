@@ -126,7 +126,7 @@ export async function POST(req: NextRequest) {
     const password = String(body.password ?? "");
     const full_name = typeof body.full_name === "string" ? body.full_name.trim() : "";
     const phone = typeof body.phone === "string" ? body.phone.trim() : "";
-
+//regex email format 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
     }
@@ -144,11 +144,11 @@ export async function POST(req: NextRequest) {
         { status: 409 }
       );
     }
-
+//owner email listed in env 
     const ownerEmails = (process.env.OWNER_EMAIL ?? "")
       .split(",")
       .map((e) => e.trim().toLowerCase())
-      .filter(Boolean);
+      .filter(Boolean);//remove empty valuee 
     const role = ownerEmails.includes(email) ? "owner" : "customer";
 
     const password_hash = await bcrypt.hash(password, 10);

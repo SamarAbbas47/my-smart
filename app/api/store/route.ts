@@ -31,10 +31,10 @@ export async function GET(req: NextRequest) {
         installment_plans: [],
       });
     }
-
+//chk role 
     const isStaff =
       profile.role === 'owner' || profile.role === 'sales_staff';
-
+//only customer k pnone no k sath hi record jai ga 
     if (!isStaff && !profile.phone) {
       return NextResponse.json({
         policies,
@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
     }
 
     const customerPhoneFilter = isStaff ? {} : { customer_phone: profile.phone! };
-
+//  prisma.all uses because ye dunooo quiers aik sath chalta hai and due to this response fast hu  jata hai 
     const [orders, installment_plans] = await Promise.all([
       prisma.orders.findMany({
         where: customerPhoneFilter,
@@ -72,7 +72,7 @@ export async function GET(req: NextRequest) {
         orderBy: { created_at: 'desc' },
       }),
     ]);
-
+//response json format me send karo 
     return NextResponse.json({
       policies,
       orders,
@@ -85,20 +85,20 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { type } = body;
+    const body = await req.json();//client json data 
+    const { type } = body;//what make todo 
 
     if (type === 'policy') {
       const owner = await requireRole(['owner']);
       const { key, title_en, title_ur, content_en, content_ur } = body;
-
+//zarori fields validation 
       if (!key || !title_en || !content_en) {
         return NextResponse.json(
-          { error: 'key, title_en, and content_en are required' },
+          { error: 'key, title_en, and content_en are required please enter data ' },
           { status: 400 }
         );
       }
-
+//transaction policy 
       const policy = await prisma.$transaction(async (tx) => {
         const created = await tx.store_policies.create({
           data: {
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
             updated_at: new Date(),
           },
         });
-
+//for record of audit log 
         await tx.audit_events.create({
           data: {
             actor_id: owner.id,
@@ -126,7 +126,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({ policy }, { status: 201 });
     }
-
+//create order 
     const user = await requireAuth();
     const {
       order_number,
@@ -137,7 +137,7 @@ export async function POST(req: NextRequest) {
       items,
       installment_plan,
     } = body;
-
+//at least 1 item hona chye
     if (!Array.isArray(items) || items.length === 0) {
       return NextResponse.json(
         { error: 'Order must include at least one item' },
@@ -167,12 +167,12 @@ export async function POST(req: NextRequest) {
           };
         }
       );
-
+//reduce() for total 
       const totalAmount = normalizedItems.reduce(
         (sum, item) => sum + item.line_total,
         0
       );
-
+//agar order nmbr na mily tu khud bana lu 
       const generatedOrderNo =
         order_number || `SE-${Date.now().toString().slice(-6)}`;
 
@@ -191,7 +191,7 @@ export async function POST(req: NextRequest) {
         },
         include: { order_items: true },
       });
-
+//qist plan (optional)
       let createdPlan = null;
       if (installment_plan) {
         createdPlan = await tx.installment_plans.create({
@@ -227,7 +227,7 @@ export async function POST(req: NextRequest) {
         },
       });
 
-      return { ...createdOrder, installment_plan: createdPlan };
+      return { ...createdOrder, installment_plan: createdPlan };//order+plan =aik object
     });
 
     return NextResponse.json({ order }, { status: 201 });
@@ -242,7 +242,7 @@ export async function PATCH(req: NextRequest) {
     const { type, id } = body;
 
     if (!id) {
-      return NextResponse.json({ error: 'id is required' }, { status: 400 });
+      return NextResponse.json({ error: 'id is required for update ' }, { status: 400 });
     }
 
     if (type === 'policy') {
@@ -252,6 +252,7 @@ export async function PATCH(req: NextRequest) {
         const policy = await tx.store_policies.update({
           where: { id },
           data: {
+            //spread es leye use keya hai jo field behji gayi hai sirf wo hi update hu 
             ...(body.key !== undefined ? { key: String(body.key) } : {}),
             ...(body.title_en !== undefined ? { title_en: String(body.title_en) } : {}),
             ...(body.title_ur !== undefined ? { title_ur: body.title_ur } : {}),
@@ -277,6 +278,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ policy: updated });
     }
 
+    //agar qist jama hu gai hai tu installment plan ko update kar 
     if (type === 'installment_plan') {
       const staff = await requireRole(['owner', 'sales_staff']);
 
@@ -348,7 +350,7 @@ export async function PATCH(req: NextRequest) {
     return handleApiError(err);
   }
 }
-
+//only owner 
 export async function DELETE(req: NextRequest) {
   try {
     const owner = await requireRole(['owner']);

@@ -11,7 +11,7 @@ const OUTBOUND_TYPES = new Set(['OUT', 'SALE', 'DAMAGE', 'ADJUSTMENT_SUB']);
 export async function GET(req: NextRequest) {
   try {
     await requireAuth();
-
+//only logged in user can view this 
     const { searchParams } = new URL(req.url);
     const variantId = searchParams.get('variantId');
     const now = new Date();
@@ -34,6 +34,7 @@ export async function GET(req: NextRequest) {
             },
           },
         }),
+        //akri reservations jo expire nahi hoi 
         prisma.stock_reservations.findMany({
           where: {
             ...(variantId ? { variant_id: variantId } : {}),
@@ -124,7 +125,7 @@ export async function POST(req: NextRequest) {
     const rawDelta = typeof qty_delta === 'number' ? qty_delta : Number(quantity);
     if (!variant_id || !movement_type || !Number.isFinite(rawDelta) || rawDelta === 0) {
       return NextResponse.json(
-        { error: 'variant_id, movement_type, and non-zero qty_delta are required' },
+        { error: 'variant_id, movement_type, and non-zero qty_delta or quantity  are required' },
         { status: 400 }
       );
     }
@@ -139,7 +140,7 @@ export async function POST(req: NextRequest) {
         data: {
           variant_id,
           movement_type: normalizedType,
-          qty_delta: Math.trunc(signedDelta),
+          qty_delta: Math.trunc(signedDelta),//remove decimal 
           unit_cost:
             unit_cost !== undefined && unit_cost !== null ? Number(unit_cost) : null,
           reference_id: reference_id ?? null,
