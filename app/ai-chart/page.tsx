@@ -45,7 +45,7 @@ const CATEGORY_OPTIONS: InteractiveOption[] = CATEGORIES.map((cat) => ({
 const createWelcomeMessage = (id: string): ChatMessage => ({
   id,
   role: 'assistant',
-  content: 'Assalam-o-Alaikum! Aap kya dekhna chahte hain?',
+  content: 'Assalam-o-Alaikum! search and buy product here .......',
   uiType: 'radio',
   options: CATEGORY_OPTIONS,
 });
@@ -234,7 +234,7 @@ export default function HaierAssistantPage() {
                 </SheetHeader>
 
                 {quoteItems.length === 0 ? (
-                  <p className="text-sm text-slate-500">Abhi koi product add nahi hua.</p>
+                  <p className="text-sm text-slate-500"> No product is add at right now .</p>
                 ) : (
                   <div className="space-y-4">
                     <ul className="divide-y">
@@ -277,7 +277,7 @@ export default function HaierAssistantPage() {
                   </div>
                 )}
 
-                <p className="mt-6 text-xs text-slate-500">UAN: 042-111-142-437</p>
+                <p className="mt-6 text-xs text-slate-500"> pk:03474254046</p>
               </SheetContent>
             </Sheet>
           </div>
@@ -451,7 +451,7 @@ export default function HaierAssistantPage() {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="English ya Urdu mein poochain..."
+              placeholder=" Ask something ...am here for help ."
               disabled={isLoading}
               className="h-11 rounded-full px-4"
             />
