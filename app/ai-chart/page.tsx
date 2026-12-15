@@ -451,7 +451,7 @@ export default function HaierAssistantPage() {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder=" Ask something ...am here for help ."
+              placeholder=" Ask something ...am here for help i can help  ."
               disabled={isLoading}
               className="h-11 rounded-full px-4"
             />
