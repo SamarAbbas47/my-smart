@@ -37,7 +37,8 @@ export class AuthError extends Error {
 /**
  * Reads the Auth.js session (HTTP-only cookie), then loads the live profile
  * from the DB so role changes (PATCH /api/profiles by owner) take effect
- * without waiting for a new token.
+ * without waiting for a new token. Also auto-promotes emails listed in
+ * OWNER_EMAIL or SEED_OWNER_EMAIL to `owner`.
  */
 export async function getCurrentProfile(): Promise<AuthenticatedProfile | null> {
   try {
@@ -58,6 +59,34 @@ export async function getCurrentProfile(): Promise<AuthenticatedProfile | null> 
     });
 
     if (!profile) return null;
+
+    // Auto-promote agar email .env ke OWNER_EMAIL ya SEED_OWNER_EMAIL se match kare
+    const ownerEmails = [
+      ...(process.env.OWNER_EMAIL ?? "").split(","),
+      process.env.SEED_OWNER_EMAIL ?? "",
+    ]
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+
+    if (
+      profile.email &&
+      ownerEmails.includes(profile.email.toLowerCase()) &&
+      profile.role !== "owner"
+    ) {
+      const promoted = await prisma.profiles.update({
+        where: { id: profile.id },
+        data: { role: "owner" },
+        select: {
+          id: true,
+          email: true,
+          full_name: true,
+          phone: true,
+          role: true,
+          preferred_language: true,
+        },
+      });
+      return { ...promoted, role: promoted.role as UserRole };
+    }
 
     return { ...profile, role: profile.role as UserRole };
   } catch {
