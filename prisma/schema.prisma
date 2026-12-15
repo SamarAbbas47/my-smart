@@ -13,21 +13,21 @@ enum user_role {
 }
 
 model profiles {
-  id                 String    @id @db.Uuid
-  email              String?   @unique
-  password_hash      String?
-  email_verified_at  DateTime? @db.Timestamptz(6)
-  full_name          String?
-  phone              String?
-  role               user_role @default(customer)
-  preferred_language String?   @default("en")
-  created_at         DateTime? @default(now()) @db.Timestamptz(6)
-  updated_at         DateTime? @default(now()) @db.Timestamptz(6)
+  id                  String                      @id @db.Uuid
+  email               String?                     @unique
+  password_hash       String?
+  email_verified_at   DateTime?                   @db.Timestamptz(6)
+  full_name           String?
+  phone               String?
+  role                user_role                   @default(customer)
+  preferred_language  String?                     @default("en")
+  created_at          DateTime?                   @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime?                   @default(now()) @db.Timestamptz(6)
   verification_tokens email_verification_tokens[]
 }
 
 model email_verification_tokens {
-  token      String   @id
+  token      String    @id
   profile_id String    @db.Uuid
   expires_at DateTime  @db.Timestamptz(6)
   created_at DateTime? @default(now()) @db.Timestamptz(6)
@@ -50,6 +50,7 @@ model brands {
 
 model products {
   id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  serial_no     Int         @default(autoincrement())
   category_id   String?     @db.Uuid
   brand_id      String?     @db.Uuid
   name          String
@@ -67,6 +68,7 @@ model products {
 
 model variants {
   id                  String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  serial_no           Int                   @default(autoincrement())
   product_id          String                @db.Uuid
   sku                 String                @unique
   model_code          String?
@@ -83,6 +85,7 @@ model variants {
 
 model inventory_movements {
   id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  serial_no     Int       @default(autoincrement())
   variant_id    String    @db.Uuid
   movement_type String
   qty_delta     Int
@@ -127,6 +130,7 @@ model store_policies {
 
 model orders {
   id                String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  serial_no         Int                 @default(autoincrement())
   order_number      String              @unique
   customer_name     String
   customer_phone    String
@@ -141,6 +145,7 @@ model orders {
 
 model order_items {
   id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  serial_no  Int       @default(autoincrement())
   order_id   String    @db.Uuid
   variant_id String    @db.Uuid
   quantity   Int

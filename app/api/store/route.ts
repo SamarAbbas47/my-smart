@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { Prisma } from '@prisma/client';
 import prisma from '@/lib/prisma';
 import {
   getCurrentProfile,
@@ -7,10 +8,15 @@ import {
   handleApiError,
 } from '@/lib/auth-guard';
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const resource = searchParams.get('resource') ?? 'all';
+    const status = searchParams.get('status')?.trim();
+    const search = searchParams.get('search')?.trim();
 
     const policies =
       resource === 'policies' || resource === 'all'
@@ -31,10 +37,10 @@ export async function GET(req: NextRequest) {
         installment_plans: [],
       });
     }
-//chk role 
+
     const isStaff =
       profile.role === 'owner' || profile.role === 'sales_staff';
-//only customer k pnone no k sath hi record jai ga 
+
     if (!isStaff && !profile.phone) {
       return NextResponse.json({
         policies,
@@ -43,12 +49,29 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    const customerPhoneFilter = isStaff ? {} : { customer_phone: profile.phone! };
-//  prisma.all uses because ye dunooo quiers aik sath chalta hai and due to this response fast hu  jata hai 
+    const customerPhoneFilter: Prisma.ordersWhereInput = isStaff
+      ? {}
+      : { customer_phone: profile.phone! };
+
+    const statusFilter: Prisma.ordersWhereInput =
+      status && status !== 'all' ? { status } : {};
+
+    const searchFilter: Prisma.ordersWhereInput = search
+      ? {
+          OR: [
+            { order_number: { contains: search, mode: 'insensitive' } },
+            { customer_name: { contains: search, mode: 'insensitive' } },
+            { customer_phone: { contains: search, mode: 'insensitive' } },
+          ],
+        }
+      : {};
+
     const [orders, installment_plans] = await Promise.all([
       prisma.orders.findMany({
-        where: customerPhoneFilter,
-        orderBy: { created_at: 'desc' },
+        where: {
+          AND: [customerPhoneFilter, statusFilter, searchFilter],
+        },
+        orderBy: { serial_no: 'desc' },
         include: {
           order_items: {
             include: {
@@ -59,7 +82,7 @@ export async function GET(req: NextRequest) {
                   sku: true,
                   model_code: true,
                   selling_price: true,
-                  products: { select: { id: true, name: true } },
+                  products: { select: { id: true, name: true, model_number: true } },
                 },
               },
             },
@@ -68,11 +91,11 @@ export async function GET(req: NextRequest) {
         },
       }),
       prisma.installment_plans.findMany({
-        where: customerPhoneFilter,
+        where: isStaff ? {} : { customer_phone: profile.phone! },
         orderBy: { created_at: 'desc' },
       }),
     ]);
-//response json format me send karo 
+
     return NextResponse.json({
       policies,
       orders,
@@ -85,20 +108,20 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();//client json data 
-    const { type } = body;//what make todo 
+    const body = await req.json();
+    const { type } = body;
 
     if (type === 'policy') {
       const owner = await requireRole(['owner']);
       const { key, title_en, title_ur, content_en, content_ur } = body;
-//zarori fields validation 
+
       if (!key || !title_en || !content_en) {
         return NextResponse.json(
-          { error: 'key, title_en, and content_en are required please enter data ' },
+          { error: 'key, title_en, and content_en are required please enter data' },
           { status: 400 }
         );
       }
-//transaction policy 
+
       const policy = await prisma.$transaction(async (tx) => {
         const created = await tx.store_policies.create({
           data: {
@@ -110,7 +133,7 @@ export async function POST(req: NextRequest) {
             updated_at: new Date(),
           },
         });
-//for record of audit log 
+
         await tx.audit_events.create({
           data: {
             actor_id: owner.id,
@@ -126,7 +149,8 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({ policy }, { status: 201 });
     }
-//create order 
+
+    // Create order
     const user = await requireAuth();
     const {
       order_number,
@@ -137,7 +161,7 @@ export async function POST(req: NextRequest) {
       items,
       installment_plan,
     } = body;
-//at least 1 item hona chye
+
     if (!Array.isArray(items) || items.length === 0) {
       return NextResponse.json(
         { error: 'Order must include at least one item' },
@@ -145,34 +169,122 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const resolvedName = customer_name || user.full_name || 'Customer';
-    const resolvedPhone = customer_phone || user.phone || '';
+    const resolvedName =
+      String(customer_name ?? user.full_name ?? '').trim() || 'Customer';
+    const resolvedPhone =
+      String(customer_phone ?? user.phone ?? '').trim();
+
+    if (!resolvedPhone) {
+      return NextResponse.json(
+        { error: 'Customer phone number is required to place an order.' },
+        { status: 400 }
+      );
+    }
+
+    const resolvedChannel = String(channel ?? '').trim() || 'web';
+    const resolvedPaymentMethod = String(payment_method ?? '').trim() || 'cash';
 
     const order = await prisma.$transaction(async (tx) => {
-      const normalizedItems = items.map(
-        (item: {
-          variant_id: string;
-          quantity: number;
-          unit_price: number;
-          unit_cost?: number;
-        }) => {
-          const qty = Number(item.quantity);
-          const price = Number(item.unit_price);
-          return {
-            variant_id: item.variant_id,
-            quantity: qty,
-            unit_price: price,
-            unit_cost: item.unit_cost !== undefined ? Number(item.unit_cost) : null,
-            line_total: qty * price,
-          };
-        }
+      const normalizedItems = await Promise.all(
+        items.map(
+          async (item: {
+            variant_id?: string;
+            model_code?: string;
+            color?: string;
+            quantity: number;
+            unit_price?: number;
+            unit_cost?: number;
+          }) => {
+            const identifier = String(
+              item.variant_id || item.model_code || ''
+            ).trim();
+            const color = item.color ? String(item.color).trim() : '';
+
+            if (!identifier) {
+              throw new Error('Item must include variant_id or model_code');
+            }
+
+            let variant = null;
+
+            if (UUID_REGEX.test(identifier)) {
+              variant = await tx.variants.findUnique({
+                where: { id: identifier },
+              });
+            } else {
+              const modelMatchCondition = {
+                OR: [
+                  { model_code: { equals: identifier, mode: 'insensitive' as const } },
+                  { sku: { equals: identifier, mode: 'insensitive' as const } },
+                  {
+                    products: {
+                      model_number: { equals: identifier, mode: 'insensitive' as const },
+                    },
+                  },
+                ],
+              };
+
+              if (color && color.toLowerCase() !== 'standard') {
+                variant = await tx.variants.findFirst({
+                  where: {
+                    AND: [
+                      modelMatchCondition,
+                      {
+                        OR: [
+                          { variant_name: { equals: color, mode: 'insensitive' } },
+                          { variant_name: { contains: color, mode: 'insensitive' } },
+                        ],
+                      },
+                    ],
+                  },
+                });
+              }
+
+              if (!variant) {
+                variant = await tx.variants.findFirst({
+                  where: modelMatchCondition,
+                });
+              }
+            }
+
+            if (!variant) {
+              throw new Error(
+                `Product variant not found for model/id: "${identifier}"${
+                  color ? ` (Color: ${color})` : ''
+                }`
+              );
+            }
+
+            const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
+
+            const dbSellingPrice = Number(variant.selling_price);
+            const price =
+              dbSellingPrice > 0
+                ? dbSellingPrice
+                : Number(item.unit_price ?? 0);
+
+            const cost =
+              item.unit_cost !== undefined && item.unit_cost !== null
+                ? Number(item.unit_cost)
+                : variant.purchase_cost !== null
+                ? Number(variant.purchase_cost)
+                : 0;
+
+            return {
+              variant_id: variant.id,
+              quantity: qty,
+              unit_price: price,
+              unit_cost: cost,
+              line_total: qty * price,
+            };
+          }
+        )
       );
-//reduce() for total 
+
       const totalAmount = normalizedItems.reduce(
         (sum, item) => sum + item.line_total,
         0
       );
-//agar order nmbr na mily tu khud bana lu 
+
       const generatedOrderNo =
         order_number || `SE-${Date.now().toString().slice(-6)}`;
 
@@ -181,8 +293,8 @@ export async function POST(req: NextRequest) {
           order_number: generatedOrderNo,
           customer_name: resolvedName,
           customer_phone: resolvedPhone,
-          channel: String(channel),
-          payment_method: String(payment_method),
+          channel: resolvedChannel,
+          payment_method: resolvedPaymentMethod,
           status: 'pending',
           total_amount: totalAmount,
           order_items: {
@@ -191,7 +303,18 @@ export async function POST(req: NextRequest) {
         },
         include: { order_items: true },
       });
-//qist plan (optional)
+
+      await tx.inventory_movements.createMany({
+        data: normalizedItems.map((item) => ({
+          variant_id: item.variant_id,
+          movement_type: 'sale',
+          qty_delta: -Math.abs(item.quantity),
+          unit_cost: item.unit_cost,
+          reference_id: createdOrder.id,
+          created_by: user.id,
+        })),
+      });
+
       let createdPlan = null;
       if (installment_plan) {
         createdPlan = await tx.installment_plans.create({
@@ -227,11 +350,14 @@ export async function POST(req: NextRequest) {
         },
       });
 
-      return { ...createdOrder, installment_plan: createdPlan };//order+plan =aik object
+      return { ...createdOrder, installment_plan: createdPlan };
     });
 
     return NextResponse.json({ order }, { status: 201 });
   } catch (err) {
+    if (err instanceof Error && err.message.includes('Product variant not found')) {
+      return NextResponse.json({ error: err.message }, { status: 400 });
+    }
     return handleApiError(err);
   }
 }
@@ -242,7 +368,7 @@ export async function PATCH(req: NextRequest) {
     const { type, id } = body;
 
     if (!id) {
-      return NextResponse.json({ error: 'id is required for update ' }, { status: 400 });
+      return NextResponse.json({ error: 'id is required for update' }, { status: 400 });
     }
 
     if (type === 'policy') {
@@ -252,7 +378,6 @@ export async function PATCH(req: NextRequest) {
         const policy = await tx.store_policies.update({
           where: { id },
           data: {
-            //spread es leye use keya hai jo field behji gayi hai sirf wo hi update hu 
             ...(body.key !== undefined ? { key: String(body.key) } : {}),
             ...(body.title_en !== undefined ? { title_en: String(body.title_en) } : {}),
             ...(body.title_ur !== undefined ? { title_ur: body.title_ur } : {}),
@@ -278,7 +403,6 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ policy: updated });
     }
 
-    //agar qist jama hu gai hai tu installment plan ko update kar 
     if (type === 'installment_plan') {
       const staff = await requireRole(['owner', 'sales_staff']);
 
@@ -332,6 +456,28 @@ export async function PATCH(req: NextRequest) {
         },
       });
 
+      if (body.status === 'cancelled') {
+        const existingDeductions = await tx.inventory_movements.findMany({
+          where: { reference_id: id, movement_type: 'sale' },
+        });
+        const alreadyRestored = await tx.inventory_movements.findFirst({
+          where: { reference_id: id, movement_type: 'order_cancelled' },
+        });
+
+        if (existingDeductions.length > 0 && !alreadyRestored) {
+          await tx.inventory_movements.createMany({
+            data: existingDeductions.map((m) => ({
+              variant_id: m.variant_id,
+              movement_type: 'order_cancelled',
+              qty_delta: Math.abs(m.qty_delta),
+              unit_cost: m.unit_cost,
+              reference_id: id,
+              created_by: staff.id,
+            })),
+          });
+        }
+      }
+
       await tx.audit_events.create({
         data: {
           actor_id: staff.id,
@@ -350,7 +496,7 @@ export async function PATCH(req: NextRequest) {
     return handleApiError(err);
   }
 }
-//only owner 
+
 export async function DELETE(req: NextRequest) {
   try {
     const owner = await requireRole(['owner']);
@@ -383,6 +529,7 @@ export async function DELETE(req: NextRequest) {
     }
 
     await prisma.$transaction(async (tx) => {
+      await tx.inventory_movements.deleteMany({ where: { reference_id: id } });
       await tx.installment_plans.deleteMany({ where: { order_id: id } });
       await tx.order_items.deleteMany({ where: { order_id: id } });
       await tx.orders.delete({ where: { id } });

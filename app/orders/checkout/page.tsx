@@ -25,6 +25,7 @@ function Checkout() {
   const [phone, setPhone] = useState('');
   const [posting, setPosting] = useState(false);
   const [placed, setPlaced] = useState(false);
+  const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (!product) {
@@ -43,15 +44,15 @@ function Checkout() {
     setPosting(true);
     setError(null);
 
-    const res = await api('/api/store', {
+    const res = await api<{ order?: { order_number?: string } }>('/api/store', {
       method: 'POST',
       body: JSON.stringify({
         customer_name: name.trim(),
         customer_phone: phone.trim(),
         items: [
           {
-            // NOTE: abhi model code ja raha hai; /api/store ko isay DB variant se map karna hoga
-            variant_id: product.id,
+            variant_id: product.id, // Model code ("HRF-346IPGA") ya UUID dono support hain
+            color: color,           // Selected color variant match karne ke liye
             quantity,
             unit_price: product.price_pkr,
           },
@@ -59,20 +60,30 @@ function Checkout() {
       }),
     });
 
-    if (res.ok) setPlaced(true);
-    else setError(unauthorizedHint(res.status) || `${res.status}: ${res.error}`);
+    if (res.ok) {
+      setOrderNumber(res.data?.order?.order_number ?? null);
+      setPlaced(true);
+    } else {
+      setError(unauthorizedHint(res.status) || `${res.status}: ${res.error}`);
+    }
     setPosting(false);
   };
 
   if (placed) {
     return (
-      <div className="space-y-3 text-sm">
-        <p className="text-lg font-semibold">Aap ka order place ho gaya.</p>
+      <div className="space-y-3 rounded-xl border p-4 text-sm">
+        <p className="text-lg font-semibold text-green-700"> Your order is confirmed ...Thank you for placing order !</p>
+        {orderNumber && (
+          <p className="font-mono text-xs text-muted-foreground">
+            Order No: <span className="font-semibold text-foreground">{orderNumber}</span>
+          </p>
+        )}
         <p>
           {quantity} × {product.name} ({color})
         </p>
-        <Link href="/ai-chart" className="text-blue-700 underline">
-           Back to chat
+        <p className="font-medium">Total: {formatPKR(product.price_pkr * quantity)}</p>
+        <Link href="/ai-chart" className="inline-block text-blue-700 underline">
+          Back to chat
         </Link>
       </div>
     );
@@ -81,7 +92,7 @@ function Checkout() {
   return (
     <div className="space-y-6">
       <Link href="/ai-chart" className="text-sm text-blue-700">
-         Go to chat 
+        Go to chat
       </Link>
 
       {/* Product specification */}
