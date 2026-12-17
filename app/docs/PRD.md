@@ -4,9 +4,9 @@
 | Field | Value |
 |---|---|
 | Document ID | PRD-SEA-001 |
-| Version | 0.1 (Draft) |
-| Date | 2026-12-08 |
-| Product owner | TBD |
+| Version | 0.2 (Implementation-aligned draft) |
+| Date | 2026-12-17 |
+| Product owner | Mr. Tayyab Shamsher |
 | Development | Solo developer |
 | Related docs | BRD-SEA-001, SRS-SEA-001, rules.md, status.md, progress.md |
 
@@ -16,6 +16,9 @@
 
 ## 1. Product Vision
 One conversational assistant that lets Shahmeer Electronics customers learn, order and pay in their own language on web or WhatsApp, and lets the owner understand the business by asking questions.
+
+### 1.1 Implementation status at 2026-12-17
+Web catalog, product administration, inventory, order pages, staff order verification, authentication, email verification, audit records and Gemini-backed chat are implemented. WhatsApp, JazzCash, worker-backed reminders, full customer checkout, complete role shells and owner analytics are not yet implemented.
 
 ## 2. Product Goals
 1. Accurate, consistent answers from live catalog, stock and policy records.
@@ -149,7 +152,7 @@ Multi-branch, native apps, custom model training, automated credit approval, tax
 | R3 (optional) | W17–18 | Voice prototype if core is stable |
 
 ## 11. Open Questions
-1. Final auth provider (Supabase Auth vs Auth.js/custom)?
+1. Confirmed auth implementation: Auth.js credentials provider; no open provider switch planned.
 2. Which staff roles may see costs/profit?
 3. Delivery charge rules and delivery coverage?
 4. Installment eligibility criteria and document list?

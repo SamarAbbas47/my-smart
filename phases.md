@@ -100,6 +100,8 @@ Each stage lists: goal, **lean scope (in)**, **deferred (out)**, tasks (IDs as i
 
 **Exit / done when:** Mailpit receives a test email; `npm run db:seed` prints the expected counts; `npm run test` green; MS1 criteria met.
 
+**Implementation status (2026-12-17):** Supabase, Prisma 7, Auth.js credentials, live seeded mock data, core API routes and shadcn operational pages exist. `.env.example`, Mailpit Compose setup, repository seed script, money/time helpers, tests and store-meeting evidence remain open. The empty duplicate `app/Home/page.tsx` route was removed.
+
 ### P1.2 — Architecture and integration checks
 **Week 3 (22 Dec – 28 Dec 2026)** · Budget 15–20 h · Milestone: MS2
 

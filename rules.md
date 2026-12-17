@@ -2,7 +2,7 @@
 ## SmartElectro Assistant for Shahmeer Electronics
 
 Binding rules for every person and every AI tool working in this repository. If a rule must be broken, record it in `docs/decisions.md` first. Companion files: `AGENTS.md` (how to work), `phases.md` (plan), `status.md`, `progress.md`.
-Stack: Next.js (App Router, TypeScript, Tailwind, Recharts), **Prisma 7**, PostgreSQL on **Supabase (database host only)**, **Auth.js** (Prisma adapter), Mailpit (dev email), Resend (production email), Zod, Vitest, Playwright, Gemini API, WhatsApp Cloud API, JazzCash.
+Stack: Next.js (App Router, TypeScript, Tailwind, Recharts), **Prisma 7**, PostgreSQL on **Supabase (database host only)**, **Auth.js v5 credentials**, Brevo (implemented email provider), Zod, Vitest, Playwright, Gemini API, WhatsApp Cloud API (planned), JazzCash (planned).
 
 > **Roman Urdu note:** Har rule ke baad chhota note hai jahan zaroori tha. Rules English mein hain taake AI tools aur supervisor dono samajh sakein.
 
@@ -72,7 +72,7 @@ Stack: Next.js (App Router, TypeScript, Tailwind, Recharts), **Prisma 7**, Postg
 ## F. Security and privacy
 - **F1** Role-based access: `CUSTOMER`, `SALES_STAFF`, `OWNER`. One permission guard used by every service; record-ownership checks for customer data.
 - **F2 Cost and profit data are restricted.** Cost price, margin and profit reports are visible to `OWNER` only (and to staff only if an ADR says so). Never in customer APIs, customer chat or logs.
-- **F3** Auth.js with the Prisma adapter. Passwords hashed (argon2 or bcrypt); email must be verified before sign-in; sessions are HTTP-only cookies.
+- **F3** Auth.js credentials provider with Prisma profile storage. Passwords hashed with bcrypt; email must be verified before sign-in; sessions are HTTP-only JWT cookies. Switch to a Prisma Auth adapter only through an ADR.
 - **F4** Rate-limit sign-in, chat and webhook endpoints.
 - **F5 Webhooks.** Verify the WhatsApp **signature**; **deduplicate by message ID**; return 200 quickly and do work in jobs.
 - **F6 Secrets** (Supabase URLs, Gemini, WhatsApp, JazzCash, Resend keys) only in environment variables; different values per environment; rotate if leaked.

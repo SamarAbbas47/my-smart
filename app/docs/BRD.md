@@ -4,12 +4,12 @@
 | Field | Value |
 |---|---|
 | Document ID | BRD-SEA-001 |
-| Version | 0.1 (Draft) |
-| Date | 2026-12-08 |
+| Version | 0.2 (Implementation-aligned draft) |
+| Date | 2026-12-17 |
 | Project type | Final Year Project, Department of Software Engineering, University of Gujrat |
 | Development | Solo developer |
 | Supervisor | Mr. Adeel Shahzad |
-| Business owner | Shahmeer Electronics (owner name: TBD) |
+| Business owner | Shahmeer Electronics (Mr. Tayyab Shamsher) |
 | Status | Draft for supervisor and store-owner review |
 
 > **Note (Roman Urdu):** Jahan "TBD" likha hai, wahan store owner se asli maloomat leni hain. Proposal mein wo figures maujood nahi.
@@ -37,6 +37,9 @@ _Current-state baseline (daily inquiries, order volume, staff count, current too
 
 ## 3. Business Opportunity and Vision
 Make store information and ordering available through ordinary conversation, while giving the owner one consistent record of products, stock, orders and payments across web and WhatsApp.
+
+### 3.1 Implementation status at 2026-12-17
+Catalog, products, inventory, orders, policies/installments, audit, registration, login, email verification and Gemini-backed chat have implementation. WhatsApp, JazzCash, worker jobs, full analytics, CSV reconciliation and real-data import remain planned.
 
 ## 4. Business Goals and Objectives
 | ID | Business objective | Success measure (from proposal Sec. 1.4) |
@@ -137,7 +140,7 @@ Both channels show accurate product answers, confirmed orders and authenticated 
 | Name | Role | Signature | Date |
 |---|---|---|---|
 | Mr. Adeel Shahzad | Supervisor | | |
-| Store owner (TBD) | Business owner | | |
+| Mr. Tayyab Shamsher | Business owner | | |
 | Solo developer | Developer | | |
 
 ## 15. References

@@ -28,7 +28,6 @@ import {
   Send,
   ShoppingBag,
   ShoppingCart,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 

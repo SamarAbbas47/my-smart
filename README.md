@@ -1,6 +1,8 @@
 # SmartElectro Assistant
 
-SmartElectro Assistant for Shahmeer Electronics is a multilingual sales and store-management assistant (Phase I: conversational commerce and store operations). The repo currently contains a Next.js 16 App Router project with a Prisma 7 backend against Supabase PostgreSQL and a shadcn/ui frontend test console.
+SmartElectro Assistant is the Shahmeer Electronics sales and store-management application. The repository contains a Next.js 16 App Router application, an Auth.js/NextAuth credentials implementation, Prisma 7 against Supabase PostgreSQL, Gemini-backed chat, and a shadcn/ui operational console.
+
+_Documentation status updated: 2026-12-17._
 
 ## Local setup
 
@@ -13,14 +15,29 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Required environment (`.env.local`): `DATABASE_URL` (Supabase transaction pooler), `DIRECT_URL` (session pooler, for migrations), `AUTH_SECRET`, and — **still missing, needed by the auth guard** — `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+Core environment variables currently used by the app are `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, database/seed variables, Brevo email variables, and `GEMINI_API_KEY`. `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are not required by the current credentials-based Auth.js implementation.
 
-## What exists (2026-12-09)
+## Implemented so far
 
-- **Database:** Supabase PostgreSQL, migration applied, seeded with mock data (223 variants, 420 orders / 1,050 lines, 85 installment plans, 120 expenses, 8 profiles, 4 store policies).
-- **Schema:** 13 Prisma models (profiles, categories, brands, products, variants, inventory_movements, stock_reservations, audit_events, store_policies, orders, order_items, installment_plans). Known drift: the live DB also has an `expenses` table and `v_stock_status` / `v_stock_summary` views that are not in the schema yet.
-- **Backend:** `lib/prisma.ts` (Prisma 7 + `@prisma/adapter-pg`), `lib/auth-guard.ts` (Supabase SSR auth, `requireAuth`/`requireRole`), and 8 role-guarded API routes with audit events: `health`, `auth`, `catalog`, `products`, `inventory`, `store`, `audit-events`, `api-spike`.
-- **Frontend:** shadcn/ui (new-york/neutral, Tailwind v4) test console — `/` home plus `/health`, `/catalog`, `/products-admin`, `/inventory`, `/orders`, `/audit`, `/spike`. Public routes show data; guarded routes show the API's own 401/403 until Supabase env keys and a session exist.
+- **Database:** Supabase-hosted PostgreSQL with Prisma 7 and the `@prisma/adapter-pg` driver adapter.
+- **Seeded data:** live mock data includes 223 variants, 195 products, 420 orders, 1,050 order items, 85 installment plans, 120 expenses, 222 inventory movements, profiles and 4 store policies.
+- **Schema:** Prisma models cover profiles, verification tokens, categories, brands, products, variants, inventory movements, reservations, audit events, store policies, orders, order items and installment plans.
+- **Authentication:** Auth.js v5 credentials provider with bcrypt passwords, email verification, JWT HTTP-only sessions, role checks, rate limiting and sign-in audit events.
+- **Email:** Brevo API/SMTP implementation for account verification and email sending.
+- **AI chat:** Gemini-backed `/api/chat` with product/catalog context and an AI assistant UI.
+- **Commerce:** catalog browsing, product/variant admin, inventory movements and low-stock data, order creation/listing/status updates, checkout UI and installment-plan creation through existing APIs.
+- **Frontend:** shadcn/ui and Tailwind v4 pages for health, chat, catalog, products, inventory, orders, staff order verification, audit, API spike and login.
+- **API surface:** health, auth, registration, email verification, profiles, chat, catalog, products, inventory, store/orders, audit events, email and API metrics routes.
+
+## Known implementation gaps
+
+- The empty duplicate `app/Home/page.tsx` route was removed; rebuild `.next` before typecheck if a stale validator cache remains.
+- No project test files exist outside dependencies.
+- No `.env.example`, Docker Compose/Mailpit setup, seed script or worker process is present.
+- WhatsApp Cloud API and JazzCash live/sandbox integrations are not implemented.
+- The live database has an `expenses` table and stock views that are not fully represented in `prisma/schema.prisma`.
+- RTL styling, real CSV import, PDF invoices, email reminders, worker jobs and the full owner analytics module are not complete.
+- The direct migration pooler may be unreachable; runtime Prisma queries use `DATABASE_URL`.
 
 ## Available scripts
 
@@ -31,9 +48,9 @@ Required environment (`.env.local`): `DATABASE_URL` (Supabase transaction pooler
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run the TypeScript compiler without emitting files |
-| `npm run test` | Run Vitest (test files have not been added yet) |
+| `npm run test` | Run Vitest |
 | `npm run format` | Format project files with Prettier |
-| `npm run services:up` | Start Docker Compose services (Compose file not added yet) |
+| `npm run services:up` | Reserved Docker Compose command (Compose file not present) |
 | `npm run db:generate` | Generate the Prisma client from the current schema |
 | `npm run db:migrate` | Run Prisma development migrations (requires reachable `DIRECT_URL`; currently P1001) |
 | `npm run db:studio` | Open Prisma Studio |
@@ -49,4 +66,4 @@ Required environment (`.env.local`): `DATABASE_URL` (Supabase transaction pooler
 
 ## Not implemented yet
 
-Docker Compose (Mailpit), email wrapper, worker, WhatsApp/Gemini/JazzCash integrations, real auth flows (env keys missing), Vitest tests, seed script in repo, RTL/Urdu styles, and the customer-facing store front.
+Docker Compose/Mailpit, repository seed script, money/time helpers and tests, WhatsApp integration, JazzCash integration, worker/jobs, full role-based customer application, CSV reconciliation, RTL storefront, analytics and deployment evidence.

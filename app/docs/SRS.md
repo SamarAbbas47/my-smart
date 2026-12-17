@@ -5,8 +5,8 @@ Structured following ISO/IEC/IEEE 29148:2018
 | Field | Value |
 |---|---|
 | Document ID | SRS-SEA-001 |
-| Version | 0.1 (Draft) |
-| Date | 2026-12-08 |
+| Version | 0.2 (Implementation-aligned draft) |
+| Date | 2026-12-17 |
 | Authoring/development | Solo developer |
 | Supervisor | Mr. Adeel Shahzad |
 | Related | BRD-SEA-001, PRD-SEA-001 |
@@ -44,6 +44,9 @@ SmartElectro Assistant is a web application and WhatsApp bot with a shared multi
 
 ### 1.5 Overview
 Section 2 describes context; Section 3 lists requirements; Section 4 covers verification; Section 5 gives traceability; Appendices hold models and open issues.
+
+### 1.6 Implementation status at 2026-12-17
+Implemented areas include Prisma/Supabase access, Auth.js credentials, catalog, product CRUD, inventory movements, order/store operations, audit events, Brevo email, and Gemini chat. External WhatsApp/JazzCash integrations, worker jobs, project test files, CSV reconciliation, complete analytics and RTL storefront work remain to be verified or added.
 
 ---
 
@@ -113,7 +116,7 @@ Modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge; Android and i
 - Schedule: 24 weeks, one solo developer.
 
 ### 2.7 Assumptions and Dependencies
-Mock data for development; real data after field mapping; Meta onboarding, JazzCash merchant credentials, Gemini quota and Resend domain obtained in time; stable internet; auth provider decision pending (Supabase Auth vs alternative). A change in any of these may affect requirements.
+Mock data exists for development; real data after field mapping remains open. Meta onboarding and JazzCash sandbox credentials remain open. Gemini chat is implemented using the configured API key; Brevo is the implemented email provider. Auth uses Auth.js v5 credentials with Prisma profiles.
 
 ---
 
@@ -406,7 +409,7 @@ Evaluation uses a seeded catalog of at least 200 variants and 1,000 mock sales l
 ## Appendix B: Open Issues (TBD)
 | # | Issue |
 |---|---|
-| 1 | Auth provider (Supabase Auth vs Auth.js/custom) |
+| 1 | Auth provider (resolved: Auth.js v5 credentials + Prisma; no provider switch pending) |
 | 2 | Which staff may see costs/profit |
 | 3 | Delivery charge rules and coverage |
 | 4 | Installment eligibility criteria and required documents |

@@ -1,7 +1,6 @@
-
 'use client';
 
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { Suspense, useEffect, useState, useCallback, useMemo } from 'react';
 import {
   RefreshCw,
   Search,
@@ -91,13 +90,6 @@ const statusOptions = [
   'cancelled',
 ];
 
-const statusColors: Record<string, string> = {
-  pending: '#f59e0b',
-  confirmed: '#3b82f6',
-  completed: '#10b981',
-  cancelled: '#ef4444',
-};
-
 const lineChartConfig = {
   orders: {
     label: 'Orders',
@@ -124,16 +116,28 @@ const pieChartConfig = {
   },
 } satisfies ChartConfig;
 
-export default function StaffOrdersNotificationPage() {
+function StaffOrdersContent() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [today, setToday] = useState<Date | null>(null);
   const [toast, setToast] = useState<{
     type: 'success' | 'error';
     message: string;
   } | null>(null);
+
+  // Set current date on the client only (avoids Next.js prerender error & sync setState lint rule)
+  useEffect(() => {
+    const id = setTimeout(() => {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      setToday(now);
+    }, 0);
+
+    return () => clearTimeout(id);
+  }, []);
 
   const showToast = useCallback(
     (type: 'success' | 'error', message: string) => {
@@ -286,9 +290,10 @@ export default function StaffOrdersNotificationPage() {
   }, [orders]);
 
   const lineChartData = useMemo(() => {
+    if (!today) return [];
+
     const days = Array.from({ length: 7 }, (_, index) => {
-      const date = new Date();
-      date.setHours(0, 0, 0, 0);
+      const date = new Date(today);
       date.setDate(date.getDate() - (6 - index));
 
       return {
@@ -318,7 +323,7 @@ export default function StaffOrdersNotificationPage() {
       date: label,
       orders: count,
     }));
-  }, [orders]);
+  }, [orders, today]);
 
   const pieChartData = useMemo(
     () =>
@@ -486,44 +491,48 @@ export default function StaffOrdersNotificationPage() {
             </CardHeader>
 
             <CardContent className="pt-2">
-              <ChartContainer
-                config={lineChartConfig}
-                className="h-65 w-full"
-              >
-                <LineChart
-                  accessibilityLayer
-                  data={lineChartData}
-                  margin={{ left: 4, right: 12, top: 12, bottom: 0 }}
+              {today ? (
+                <ChartContainer
+                  config={lineChartConfig}
+                  className="h-65 w-full"
                 >
-                  <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                  <XAxis
-                    dataKey="date"
-                    tickLine={false}
-                    axisLine={false}
-                    tickMargin={10}
-                    fontSize={12}
-                  />
-                  <YAxis
-                    allowDecimals={false}
-                    tickLine={false}
-                    axisLine={false}
-                    width={30}
-                    fontSize={12}
-                  />
-                  <ChartTooltip
-                    cursor={false}
-                    content={<ChartTooltipContent />}
-                  />
-                  <Line
-                    dataKey="orders"
-                    type="monotone"
-                    stroke="var(--color-orders)"
-                    strokeWidth={3}
-                    dot={{ r: 4, fill: 'var(--color-orders)' }}
-                    activeDot={{ r: 6 }}
-                  />
-                </LineChart>
-              </ChartContainer>
+                  <LineChart
+                    accessibilityLayer
+                    data={lineChartData}
+                    margin={{ left: 4, right: 12, top: 12, bottom: 0 }}
+                  >
+                    <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                    <XAxis
+                      dataKey="date"
+                      tickLine={false}
+                      axisLine={false}
+                      tickMargin={10}
+                      fontSize={12}
+                    />
+                    <YAxis
+                      allowDecimals={false}
+                      tickLine={false}
+                      axisLine={false}
+                      width={30}
+                      fontSize={12}
+                    />
+                    <ChartTooltip
+                      cursor={false}
+                      content={<ChartTooltipContent />}
+                    />
+                    <Line
+                      dataKey="orders"
+                      type="monotone"
+                      stroke="var(--color-orders)"
+                      strokeWidth={3}
+                      dot={{ r: 4, fill: 'var(--color-orders)' }}
+                      activeDot={{ r: 6 }}
+                    />
+                  </LineChart>
+                </ChartContainer>
+              ) : (
+                <div className="h-65 w-full animate-pulse rounded-xl bg-slate-100" />
+              )}
             </CardContent>
           </Card>
 
@@ -538,7 +547,7 @@ export default function StaffOrdersNotificationPage() {
             </CardHeader>
 
             <CardContent>
-              {pieChartData.length > 0 ? (
+              {today && pieChartData.length > 0 ? (
                 <ChartContainer
                   config={pieChartConfig}
                   className="mx-auto h-65 w-full"
@@ -852,5 +861,19 @@ export default function StaffOrdersNotificationPage() {
         </p>
       </div>
     </main>
+  );
+}
+
+export default function StaffOrdersNotificationPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-slate-50/80">
+          <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+        </main>
+      }
+    >
+      <StaffOrdersContent />
+    </Suspense>
   );
 }

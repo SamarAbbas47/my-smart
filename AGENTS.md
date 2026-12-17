@@ -19,7 +19,7 @@ Development is handled by **one solo developer**. 24 weeks from 2026-12-08: hand
 | WhatsApp | Meta WhatsApp Cloud API |
 | Payments | JazzCash (sandbox first), behind a gateway adapter interface |
 | Validation / tests | Zod, Vitest, Playwright, Postman |
-| Auth | TBD — confirm before building Module 2 (see `status.md`, open decisions) |
+| Auth | Auth.js v5 credentials + Prisma `profiles` + bcrypt + JWT sessions — implemented |
 
 **Version policy:** use the versions already in `package.json`. Do not upgrade a major version (Next.js, Prisma, React, Tailwind, Vitest) without asking, and if you do, record it in `status.md` decisions.
 
@@ -54,7 +54,7 @@ npm run db:generate
 npm run db:migrate         # requires a reachable database and DIRECT_URL
 npm run db:studio
 ```
-**Current state snapshot (2026-12-09, keep this paragraph accurate):** Supabase PostgreSQL is live (transaction pooler works; `DIRECT_URL` session pooler currently unreachable, P1001). Migration applied and DB seeded (223 variants, 420 orders/1,050 lines, 85 installment plans, 120 expenses, 8 profiles). Prisma 7 with `@prisma/adapter-pg` in `lib/prisma.ts`; schema has 13 models and drifts from DB (`expenses` table + `v_stock_status`/`v_stock_summary` views not in schema). Supabase auth guard `lib/auth-guard.ts` exists but `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` are missing from `.env.local`. 8 API routes exist under `app/api/`, all role-guarded. **Frontend: shadcn/ui (new-york/neutral, Tailwind v4) is set up** (`components.json`, `components/ui/`, theme in `app/globals.css`, skill in `.kiro/skills/shadcn-ui/`) **and a 7-page backend test console exists** (`app/{health,catalog,products-admin,inventory,orders,audit,spike}`), smoke-tested live 2026-12-09. No Docker Compose, worker, or test files yet. `.env.example` missing. All work is uncommitted. Mailpit UI (once configured): http://localhost:8025 (SMTP 1025).
+**Current state snapshot (2026-12-17):** Supabase PostgreSQL is live through `DATABASE_URL`; `DIRECT_URL` migration access is currently unreachable (P1001). Migration and seeded mock data exist (223 variants, 195 products, 420 orders/1,050 lines, 85 installment plans, 120 expenses, 222 movements, 8 profiles, 4 policies). Prisma 7 uses `@prisma/adapter-pg` and has 13 models; live `expenses` plus `v_stock_status`/`v_stock_summary` still need schema reconciliation. Auth.js v5 credentials, bcrypt registration/verification, JWT sessions, role guards and 13 API route modules are implemented. shadcn/ui and Tailwind pages cover health, chat, catalog, products, inventory, orders, staff verification, audit and spike, plus login/checkout. No Docker Compose/Mailpit, worker, project test files, `.env.example`, repository seed script or full reference workbook exists. The duplicate empty `app/Home/page.tsx` route was removed; inventory page lint passes.
 When any of these facts change, edit this paragraph in the same commit.
 
 ---
@@ -191,7 +191,7 @@ Implementation sequence and weeks: `phases.md`. Task-level tracking and acceptan
 ## Notes (Roman Urdu)
 - Section 6.6 table sab se zaroori hai: har subtask, task ya milestone ke baad `progress.md` aur `status.md` usi commit mein update hon.
 - Naya stage shuru karne se pehle uske tasks ko subtasks mein tor lein (6.3), phir code likhein.
-- Auth ka faisla abhi baqi hai (Supabase Auth ya Prisma + Auth.js). Module 2 se pehle decide karein.
+- Auth implementation now uses Auth.js v5 credentials with Prisma profiles, bcrypt and JWT sessions; keep that architecture unless a logged ADR changes it.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

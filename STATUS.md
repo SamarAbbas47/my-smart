@@ -1,13 +1,13 @@
 # status.md — Current Status
 
-_Last updated: 2026-12-09 · Update rules: `AGENTS.md` Section 6.6_
+_Last updated: 2026-12-17 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T12 · Subtask: done (test console) · next: T01.3 .env.example + auth env keys · Since: 2026-12-09 · Blocked: NEXT_PUBLIC_SUPABASE_URL/ANON_KEY missing (auth pages untestable live); DIRECT_URL pooler unreachable (P1001)
+Stage: P1.1 · Task: P1.1-T12 · Subtask: implementation recorded · next: P1.1-T01.3 `.env.example` and repository cleanup · Since: 2026-12-17 · Blocked: no migration pooler, Mailpit, seed script or test suite
 ```
-**Last completed (2026-12-09):** shadcn/ui frontend test console — 7 pages wired to all 8 API routes, live smoke test green (health/catalog/products/store return data; inventory/spike/audit correctly 401 unauthenticated). Typecheck + lint clean.
-**Next up (in order):** add `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` to `.env.local` → create `.env.example` (P1.1-T01.3) → fix `DIRECT_URL` session pooler (P1001) → add `expenses` model + views to Prisma schema (drift) → P1.1-T02 Mailpit (Docker Compose, email only) → P1.1-T04 money/time helpers + tests → seed script into repo → commit all uncommitted work (backend + frontend).
+**Last completed (2026-12-17):** full project/documentation audit, inventory lint/effect fixes, removal of the empty duplicate `app/Home/page.tsx`, CommonJS diagnostic-script lint directives, and unused import cleanup. `npm run lint` and `npm run typecheck` now pass.
+**Next up (in order):** verify project-wide typecheck after route cleanup → create `.env.example` → add an automated test suite → add `expenses` and stock views to Prisma/schema → Docker Compose/Mailpit → seed script → money/time helpers and tests.
 
 ## Snapshot
 | Item | Value |
@@ -15,8 +15,8 @@ Stage: P1.1 · Task: P1.1-T12 · Subtask: done (test console) · next: T01.3 .en
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 1 of 24 |
-| Stage progress | 22/58 subtasks ≈ 38% (see `progress.md` Dashboard; includes unplanned tasks T11/T12) |
-| Phase I overall | ~2% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 23/58 subtasks ≈ 40% (see `progress.md` Dashboard; includes unplanned tasks T11/T12) |
+| Phase I overall | ~3.6% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
@@ -24,26 +24,26 @@ Stage: P1.1 · Task: P1.1-T12 · Subtask: done (test console) · next: T01.3 .en
 ## Environment facts (keep in sync with AGENTS.md Section 5)
 | Fact | State |
 |---|---|
-| Next.js 16.5.1 + Tailwind app | exists (`app/`, default home page) |
+| Next.js 16.5.1 + Tailwind app | exists (`app/`; 13 page files and 13 API route modules) |
 | Prisma 7.10.1 + `@prisma/adapter-pg` driver adapter | exists (`lib/prisma.ts`, pg Pool) |
 | Prisma schema and config | exists — 13 models; **drift**: DB has `expenses` table + `v_stock_status`/`v_stock_summary` views not in schema; planned models Payment, Refund, Expense, Conversation, Message, Job, InstallmentSchedule not yet in schema |
 | Database | Supabase PostgreSQL (pooler `aws-0-ap-northeast-2`); transaction pooler (DATABASE_URL) reachable and queryable |
 | Initial migration | **applied** — verified 2026-12-09 (all schema tables live in `public`) |
 | Seed data | present in DB: 223 variants, 10 categories, 8 brands, 195 products, 420 orders / 1,050 order items, 85 installment plans, 120 expenses (6 months), 222 inventory movements, 8 profiles (2 owner, 6 customer), 4 store policies; **no seed script in repo** |
-| Auth guard | `lib/auth-guard.ts` (Supabase SSR, `requireAuth`/`requireRole`/`handleApiError`) — **needs `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local` (currently missing)** |
-| API routes | 8 exist: health, auth (profiles), catalog, products, inventory, store (policies/orders/installments), audit-events, api-spike — all role-guarded with audit events |
-| Frontend | **shadcn/ui test console live**: 7 pages (health, catalog, products-admin, inventory, orders, audit, spike) + new base layout/home; `components/ui/` primitives; `.kiro/skills/shadcn-ui/` Kiro skill. Smoke-tested 2026-12-09 on dev server port 3000 (public routes render/data; guarded routes 401 as designed) |
+| Authentication | Auth.js v5 credentials + bcrypt + JWT, registration, verification, profile roles and guard helpers are implemented |
+| API routes | Implemented: health, chat, auth, register, verify-email, profiles, catalog, products, inventory, store, audit-events, send-email and api-spike |
+| Frontend | shadcn/ui operational console: home, chat, health, catalog, products, inventory, orders, staff order verification, audit and spike pages; login and checkout pages are also present |
 | Docker Compose (Mailpit) | not added (Postgres no longer needed locally) |
 | Worker | not added |
 | Test files | none yet (Vitest 3 configured in `package.json`) |
 | `.env.example` | missing |
-| Git | 4 commits on `master` w/ `origin`; **all API/lib/schema work uncommitted** |
+| Git | 15 commits on `HEAD`; worktree clean as of 2026-12-17 |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
 |---|---|---|---|---|---|
 | 1 | `DIRECT_URL` (session pooler, port 5432) unreachable — `prisma migrate status` fails P1001; transaction pooler works | 2026-12-09 | future migrations via CLI | dev | check Supabase project status / pooler host+port in `DIRECT_URL` |
-| 2 | `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` missing from `.env.local` though used by `lib/auth-guard.ts` | 2026-12-09 | all authenticated API routes | dev | add both vars (Supabase project settings) |
+| 2 | Automated test suite is absent | 2026-12-17 | Definition of Done and acceptance evidence | dev | add Vitest coverage for critical helpers/routes |
 | 3 | WhatsApp Business / Meta account not requested | 2026-12-08 | P1.2-T02, M5 | dev | P1.1-T10 |
 | 4 | JazzCash sandbox access not requested | 2026-12-08 | P1.2-T04, M6 | dev | P1.1-T10 |
 | 5 | Real store data format unknown | 2026-12-08 | M3 import, P1.11 | dev | P1.1-T09 |
@@ -59,9 +59,9 @@ Stage: P1.1 · Task: P1.1-T12 · Subtask: done (test console) · next: T01.3 .en
 
 ## Decisions made
 - Client store: Shahmeer Electronics (Mr. Tayyab Shamsher, Bhagtanwala, Sargodha).
-- Stack: Next.js 16, Prisma, PostgreSQL, Mailpit (dev), Resend (prod).
+- Stack: Next.js 16, Prisma, PostgreSQL, Brevo email (implemented), Mailpit/Resend (planned).
 - **Database: Supabase PostgreSQL (region ap-northeast-2) via poolers — decided by implementation 2026-12-09; local Docker Postgres dropped from P1.1-T02.**
-- **Authentication: Supabase Auth (`@supabase/ssr` + `profiles` table) — decided by implementation 2026-12-09; open item closed.**
+- **Authentication: Auth.js v5 credentials provider with Prisma profiles, bcrypt and JWT sessions — implemented 2026-12-17.**
 - **Prisma major: 7.10.1 with `@prisma/adapter-pg` driver adapter in `lib/prisma.ts` — open item closed 2026-12-09.**
 - **UI library: shadcn/ui (new-york, neutral, Tailwind v4) — decided 2026-12-09; CLI init not usable in this shell, files hand-created from official source.**
 - Solo developer plan; module order in `phases.md`; handover Week 23.
@@ -82,7 +82,7 @@ Stage: P1.1 · Task: P1.1-T12 · Subtask: done (test console) · next: T01.3 .en
 | Risk | Mitigation |
 |---|---|
 | Single developer, every module on the critical path | Weekly demo, small commits, keep progress current, use cut list early |
-| Large body of uncommitted work (all API/lib files) | commit in small slices after typecheck/lint pass |
+| Large setup/integration surface with many planned modules still incomplete | complete one task at a time; update this file and progress.md together |
 | Schema drift (DB has `expenses` + views not in Prisma schema) | introspect and reconcile before next migration |
 | Wrong or invented AI answers | Tools only, Zod validation, clarify or hand off |
 | Schedule slip | Cut list (`phases.md` Section 9) |

@@ -1,4 +1,9 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 import {
   Card,
   CardDescription,
@@ -6,6 +11,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ThemeProvider } from "@/components/ui/themeprovider";
 
 const pages = [
   {
@@ -66,17 +73,58 @@ const pages = [
 
 export default function Home() {
   return (
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <HomeContent />
+    </ThemeProvider>
+  );
+}
+
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  if (!mounted) {
+    return (
+      <Button variant="outline" size="icon" aria-label="Toggle theme" disabled>
+        <Sun className="h-4 w-4" />
+      </Button>
+    );
+  }
+
+  const isDark = resolvedTheme === "dark";
+
+  return (
+    <Button
+      variant="outline"
+      size="icon"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+    >
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </Button>
+  );
+}
+
+function HomeContent() {
+  return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Backend Test Console
-        </h1>
-        <p className="text-sm text-muted-foreground max-w-2xl">
-          Simple shadcn/ui pages wired to the existing Next.js API routes —
-          catalog, products, inventory, orders/installments, audit and health.
-          Pages that need a role will show the API&apos;s own 401/403 response
-          until Supabase env keys and a session exist.
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Backend Test Console
+          </h1>
+          <p className="text-sm text-muted-foreground max-w-2xl">
+            Simple shadcn/ui pages wired to the existing Next.js API routes —
+            catalog, products, inventory, orders/installments, audit and health.
+            Pages that need a role will show the API&apos;s own 401/403 response
+            until a session exists.
+          </p>
+        </div>
+        <ThemeToggle />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
