@@ -4,8 +4,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Search, RefreshCw, Package, Boxes, Warehouse, AlertTriangle,
-  TrendingUp, TrendingDown, Plus, ArrowDownToLine, ArrowUpFromLine,
-  ChevronLeft, ChevronRight, Activity, Clock, Filter, X,
+  TrendingUp, TrendingDown, Plus, ArrowDownToLine,
+  ChevronLeft, ChevronRight, Activity, X,
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -89,8 +89,6 @@ type InventoryResponse = {
 
 const PAGE_SIZE = 20;
 
-const COLORS = ['#2563eb', '#0d9488', '#f59e0b', '#8b5cf6', '#ef4444'];
-
 const money = (value: number | string) =>
   `Rs. ${Number(value || 0).toLocaleString('en-PK', {
     maximumFractionDigits: 2,
@@ -127,10 +125,10 @@ export default function InventoryPage() {
   const [movementNote, setMovementNote] = useState('');
 
   const loadData = useCallback(async (manual = false) => {
-    if (manual) setRefreshing(true);
-    else setLoading(true);
-
-    setError('');
+    if (manual) {
+      setRefreshing(true);
+      setError('');
+    }
 
     try {
       const [catalogRes, inventoryRes] = await Promise.all([
@@ -165,7 +163,11 @@ export default function InventoryPage() {
   }, []);
 
   useEffect(() => {
-    void loadData();
+    const timeoutId = window.setTimeout(() => {
+      void loadData();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [loadData]);
 
   const stockMap = useMemo(
@@ -249,10 +251,6 @@ export default function InventoryPage() {
     page * PAGE_SIZE
   );
 
-  useEffect(() => {
-    setPage(1);
-  }, [search, categoryFilter, brandFilter, stockFilter]);
-
   const categoryChart = useMemo(() => {
     return categories.map((category) => ({
       name: category.name,
@@ -317,6 +315,7 @@ export default function InventoryPage() {
     setCategoryFilter('all');
     setBrandFilter('all');
     setStockFilter('all');
+    setPage(1);
   };
 
   const hasFilters =
@@ -654,7 +653,10 @@ export default function InventoryPage() {
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(1);
+                  }}
                   placeholder="Search product, SKU, model..."
                   className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                 />
@@ -662,7 +664,10 @@ export default function InventoryPage() {
 
               <select
                 value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
+                onChange={(e) => {
+                  setCategoryFilter(e.target.value);
+                  setPage(1);
+                }}
                 className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500"
               >
                 <option value="all">All Categories</option>
@@ -673,7 +678,10 @@ export default function InventoryPage() {
 
               <select
                 value={brandFilter}
-                onChange={(e) => setBrandFilter(e.target.value)}
+                onChange={(e) => {
+                  setBrandFilter(e.target.value);
+                  setPage(1);
+                }}
                 className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500"
               >
                 <option value="all">All Brands</option>
@@ -684,7 +692,10 @@ export default function InventoryPage() {
 
               <select
                 value={stockFilter}
-                onChange={(e) => setStockFilter(e.target.value)}
+                onChange={(e) => {
+                  setStockFilter(e.target.value);
+                  setPage(1);
+                }}
                 className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500"
               >
                 <option value="all">All Stock Status</option>
