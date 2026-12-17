@@ -45,9 +45,10 @@ const CATEGORY_OPTIONS: InteractiveOption[] = CATEGORIES.map((cat) => ({
 const createWelcomeMessage = (id: string): ChatMessage => ({
   id,
   role: 'assistant',
-  content: 'Assalam-o-Alaikum! search and buy product here .......',
+  content: 'Assalam-o-Alaikum! search and buy product here you can talk with AI in every language  .......',
   uiType: 'radio',
   options: CATEGORY_OPTIONS,
+
 });
 
 const QUICK_PROMPTS = ['1.5 Ton Solar AC', 'Best Selling Fridge', '55 Inch 4K TV'];
