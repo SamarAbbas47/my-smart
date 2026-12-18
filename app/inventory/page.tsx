@@ -322,20 +322,20 @@ export default function InventoryPage() {
     search || categoryFilter !== 'all' || brandFilter !== 'all' || stockFilter !== 'all';
 
   return (
-    <main className="min-h-screen bg-slate-50 px-3 py-5 sm:px-5 lg:px-8 lg:py-8">
+    <main className="min-h-screen bg-muted px-3 py-5 sm:px-5 lg:px-8 lg:py-8">
       <div className="mx-auto max-w-[1500px] space-y-6">
 
         {/* Header */}
-        <section className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:flex-row lg:items-center">
+        <section className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6 lg:flex-row lg:items-center">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-blue-600">
-              <span className="h-2 w-2 rounded-full bg-blue-600" />
+            <div className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-primary">
+              <span className="h-2 w-2 rounded-full bg-primary" />
               SHAHMEER ELECTRONICS
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Inventory Management
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
               Monitor product stock, reservations, availability and inventory movements.
             </p>
           </div>
@@ -343,7 +343,7 @@ export default function InventoryPage() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setShowMovementForm(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
             >
               <Plus className="h-4 w-4" />
               Record Movement
@@ -351,7 +351,7 @@ export default function InventoryPage() {
             <button
               onClick={() => void loadData(true)}
               disabled={refreshing}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted disabled:opacity-50"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               Refresh
@@ -377,14 +377,14 @@ export default function InventoryPage() {
               value: number(stats.products),
               detail: `${number(stats.variants)} variants`,
               icon: Package,
-              color: 'bg-blue-50 text-blue-600',
+              color: 'bg-muted text-primary',
             },
             {
               label: 'Physical Stock',
               value: number(stats.physical),
               detail: 'Total recorded quantity',
               icon: Warehouse,
-              color: 'bg-violet-50 text-violet-600',
+              color: 'bg-muted text-primary',
             },
             {
               label: 'Reserved Stock',
@@ -403,14 +403,14 @@ export default function InventoryPage() {
           ].map((item) => {
             const Icon = item.icon;
             return (
-              <Card key={item.label} className="rounded-2xl border-slate-200 shadow-sm">
+              <Card key={item.label} className="rounded-2xl border-border shadow-sm">
                 <CardContent className="flex items-center justify-between p-5">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-slate-500">{item.label}</p>
-                    <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+                    <p className="text-sm font-medium text-muted-foreground">{item.label}</p>
+                    <p className="mt-2 text-3xl font-bold tracking-tight text-foreground">
                       {loading ? '—' : item.value}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">{item.detail}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{item.detail}</p>
                   </div>
                   <div className={`rounded-xl p-3 ${item.color}`}>
                     <Icon className="h-6 w-6" />
@@ -424,7 +424,7 @@ export default function InventoryPage() {
         {/* Alerts */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex items-center gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-4">
-            <div className="rounded-xl bg-white p-3 text-amber-600">
+            <div className="rounded-xl bg-card p-3 text-amber-600">
               <AlertTriangle className="h-6 w-6" />
             </div>
             <div>
@@ -435,7 +435,7 @@ export default function InventoryPage() {
           </div>
 
           <div className="flex items-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-4">
-            <div className="rounded-xl bg-white p-3 text-red-600">
+            <div className="rounded-xl bg-card p-3 text-red-600">
               <TrendingDown className="h-6 w-6" />
             </div>
             <div>
@@ -448,9 +448,9 @@ export default function InventoryPage() {
 
         {/* Charts */}
         <section className="grid grid-cols-1 gap-5 xl:grid-cols-5">
-          <Card className="rounded-2xl border-slate-200 shadow-sm xl:col-span-3">
+          <Card className="rounded-2xl border-border shadow-sm xl:col-span-3">
             <CardHeader>
-              <CardTitle className="text-base font-bold text-slate-900">
+              <CardTitle className="text-base font-bold text-foreground">
                 Products by Category
               </CardTitle>
               <CardDescription>Number of active products in each category</CardDescription>
@@ -468,7 +468,7 @@ export default function InventoryPage() {
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="flex h-full items-center justify-center text-sm text-slate-400">
+                  <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                     No category data available
                   </div>
                 )}
@@ -476,9 +476,9 @@ export default function InventoryPage() {
             </CardContent>
           </Card>
 
-          <Card className="rounded-2xl border-slate-200 shadow-sm xl:col-span-2">
+          <Card className="rounded-2xl border-border shadow-sm xl:col-span-2">
             <CardHeader>
-              <CardTitle className="text-base font-bold text-slate-900">
+              <CardTitle className="text-base font-bold text-foreground">
                 Stock Distribution
               </CardTitle>
               <CardDescription>Available, reserved and out-of-stock units/variants</CardDescription>
@@ -505,7 +505,7 @@ export default function InventoryPage() {
                     </PieChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="flex h-full items-center justify-center text-sm text-slate-400">
+                  <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                     No stock data available
                   </div>
                 )}
@@ -516,7 +516,7 @@ export default function InventoryPage() {
 
         {/* Movement form */}
         {showMovementForm && (
-          <Card className="rounded-2xl border-blue-200 shadow-sm">
+          <Card className="rounded-2xl border-border shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <div>
                 <CardTitle className="text-base font-bold">Record Stock Movement</CardTitle>
@@ -530,7 +530,7 @@ export default function InventoryPage() {
                   setMovementMessage('');
                 }}
                 aria-label="Close movement form"
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                className="rounded-lg p-2 text-muted-foreground hover:bg-muted"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -538,14 +538,14 @@ export default function InventoryPage() {
             <CardContent>
               <form onSubmit={handleMovementSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  <label className="mb-2 block text-sm font-semibold text-foreground">
                     Product Variant *
                   </label>
                   <select
                     required
                     value={variantId}
                     onChange={(e) => setVariantId(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    className="h-11 w-full rounded-xl border border-border bg-card px-3 text-sm outline-none focus:border-primary/30 focus:ring-4 focus:ring-ring/10"
                   >
                     <option value="">Select variant</option>
                     {products.flatMap((product) =>
@@ -559,13 +559,13 @@ export default function InventoryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  <label className="mb-2 block text-sm font-semibold text-foreground">
                     Movement Type *
                   </label>
                   <select
                     value={movementType}
                     onChange={(e) => setMovementType(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    className="h-11 w-full rounded-xl border border-border bg-card px-3 text-sm outline-none focus:border-primary/30 focus:ring-4 focus:ring-ring/10"
                   >
                     <option value="IN">Stock In</option>
                     <option value="OUT">Stock Out</option>
@@ -576,7 +576,7 @@ export default function InventoryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  <label className="mb-2 block text-sm font-semibold text-foreground">
                     Quantity *
                   </label>
                   <input
@@ -587,12 +587,12 @@ export default function InventoryPage() {
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
                     placeholder="Enter quantity"
-                    className="h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    className="h-11 w-full rounded-xl border border-border px-3 text-sm outline-none focus:border-primary/30 focus:ring-4 focus:ring-ring/10"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  <label className="mb-2 block text-sm font-semibold text-foreground">
                     Unit Cost (optional)
                   </label>
                   <input
@@ -602,24 +602,24 @@ export default function InventoryPage() {
                     value={unitCost}
                     onChange={(e) => setUnitCost(e.target.value)}
                     placeholder="Rs. 0.00"
-                    className="h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    className="h-11 w-full rounded-xl border border-border px-3 text-sm outline-none focus:border-primary/30 focus:ring-4 focus:ring-ring/10"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="mb-2 block text-sm font-semibold text-slate-700">
+                  <label className="mb-2 block text-sm font-semibold text-foreground">
                     Note (optional)
                   </label>
                   <input
                     value={movementNote}
                     onChange={(e) => setMovementNote(e.target.value)}
                     placeholder="Add a note about this movement"
-                    className="h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    className="h-11 w-full rounded-xl border border-border px-3 text-sm outline-none focus:border-primary/30 focus:ring-4 focus:ring-ring/10"
                   />
                 </div>
 
                 {movementMessage && (
-                  <p className="text-sm font-medium text-blue-700 md:col-span-2 xl:col-span-3">
+                  <p className="text-sm font-medium text-primary md:col-span-2 xl:col-span-3">
                     {movementMessage}
                   </p>
                 )}
@@ -628,7 +628,7 @@ export default function InventoryPage() {
                   <button
                     type="submit"
                     disabled={savingMovement}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-50"
                   >
                     {savingMovement ? 'Saving...' : 'Save Movement'}
                     <ArrowDownToLine className="h-4 w-4" />
@@ -640,7 +640,7 @@ export default function InventoryPage() {
         )}
 
         {/* Product filters */}
-        <Card className="rounded-2xl border-slate-200 shadow-sm">
+        <Card className="rounded-2xl border-border shadow-sm">
           <CardHeader>
             <CardTitle className="text-base font-bold">Product Inventory</CardTitle>
             <CardDescription>
@@ -650,7 +650,7 @@ export default function InventoryPage() {
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   value={search}
                   onChange={(e) => {
@@ -658,7 +658,7 @@ export default function InventoryPage() {
                     setPage(1);
                   }}
                   placeholder="Search product, SKU, model..."
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                  className="h-11 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary/30 focus:ring-4 focus:ring-ring/10"
                 />
               </div>
 
@@ -668,7 +668,7 @@ export default function InventoryPage() {
                   setCategoryFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500"
+                className="h-11 rounded-xl border border-border bg-card px-3 text-sm outline-none focus:border-primary/30"
               >
                 <option value="all">All Categories</option>
                 {categories.map((item) => (
@@ -682,7 +682,7 @@ export default function InventoryPage() {
                   setBrandFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500"
+                className="h-11 rounded-xl border border-border bg-card px-3 text-sm outline-none focus:border-primary/30"
               >
                 <option value="all">All Brands</option>
                 {brands.map((item) => (
@@ -696,7 +696,7 @@ export default function InventoryPage() {
                   setStockFilter(e.target.value);
                   setPage(1);
                 }}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500"
+                className="h-11 rounded-xl border border-border bg-card px-3 text-sm outline-none focus:border-primary/30"
               >
                 <option value="all">All Stock Status</option>
                 <option value="available">Available</option>
@@ -708,7 +708,7 @@ export default function InventoryPage() {
             {hasFilters && (
               <button
                 onClick={clearFilters}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary"
               >
                 <X className="h-4 w-4" /> Clear filters
               </button>
@@ -720,12 +720,12 @@ export default function InventoryPage() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">Inventory Products</h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <h2 className="text-lg font-bold text-foreground">Inventory Products</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
                 {filteredProducts.length} matching products · Maximum 20 per page
               </p>
             </div>
-            <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+            <span className="rounded-lg bg-muted px-3 py-1.5 text-xs font-semibold text-primary">
               Page {page} of {totalPages}
             </span>
           </div>
@@ -733,18 +733,18 @@ export default function InventoryPage() {
           {loading ? (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 6 }).map((_, index) => (
-                <div key={index} className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+                <div key={index} className="h-64 animate-pulse rounded-2xl border border-border bg-card" />
               ))}
             </div>
           ) : currentProducts.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-16 text-center">
-              <Package className="mx-auto mb-3 h-10 w-10 text-slate-300" />
-              <h3 className="font-semibold text-slate-800">No products found</h3>
-              <p className="mt-1 text-sm text-slate-500">
+            <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-16 text-center">
+              <Package className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
+              <h3 className="font-semibold text-foreground">No products found</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Try changing your search or filters.
               </p>
               {hasFilters && (
-                <button onClick={clearFilters} className="mt-4 text-sm font-semibold text-blue-600">
+                <button onClick={clearFilters} className="mt-4 text-sm font-semibold text-primary">
                   Clear filters
                 </button>
               )}
@@ -752,9 +752,9 @@ export default function InventoryPage() {
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
               {currentProducts.map((product) => (
-                <Card key={product.id} className="overflow-hidden rounded-2xl border-slate-200 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <Card key={product.id} className="overflow-hidden rounded-2xl border-border shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                   <div className="flex gap-4 p-4">
-                    <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100">
+                    <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted">
                       {product.image_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -763,34 +763,34 @@ export default function InventoryPage() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <Package className="h-9 w-9 text-slate-300" />
+                        <Package className="h-9 w-9 text-muted-foreground" />
                       )}
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap gap-1.5">
-                        <span className="rounded-md bg-blue-50 px-2 py-1 text-[10px] font-bold uppercase text-blue-700">
+                        <span className="rounded-md bg-muted px-2 py-1 text-[10px] font-bold uppercase text-primary">
                           {product.brands?.name || 'No brand'}
                         </span>
-                        <span className="rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600">
+                        <span className="rounded-md bg-muted px-2 py-1 text-[10px] font-bold text-foreground">
                           {product.categories?.name || 'Uncategorized'}
                         </span>
                       </div>
-                      <h3 className="line-clamp-2 font-bold text-slate-900">{product.name}</h3>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <h3 className="line-clamp-2 font-bold text-foreground">{product.name}</h3>
+                      <p className="mt-1 text-xs text-muted-foreground">
                         Model: {product.model_number || 'N/A'}
                       </p>
-                      <p className="mt-2 text-sm font-bold text-slate-900">
+                      <p className="mt-2 text-sm font-bold text-foreground">
                         {money(product.price)}
                       </p>
                     </div>
                   </div>
 
-                  <CardContent className="space-y-3 border-t border-slate-100 pt-4">
+                  <CardContent className="space-y-3 border-t border-border pt-4">
                     <div className="grid grid-cols-3 gap-2">
-                      <div className="rounded-lg bg-slate-50 p-2">
-                        <p className="text-[10px] text-slate-500">Physical</p>
-                        <p className="mt-1 text-lg font-bold text-slate-800">{number(product.physical)}</p>
+                      <div className="rounded-lg bg-muted p-2">
+                        <p className="text-[10px] text-muted-foreground">Physical</p>
+                        <p className="mt-1 text-lg font-bold text-foreground">{number(product.physical)}</p>
                       </div>
                       <div className="rounded-lg bg-amber-50 p-2">
                         <p className="text-[10px] text-amber-700">Reserved</p>
@@ -803,7 +803,7 @@ export default function InventoryPage() {
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-muted-foreground">
                         {product.variants.length} variant(s)
                       </span>
                       {product.out ? (
@@ -822,8 +822,8 @@ export default function InventoryPage() {
                     </div>
 
                     {product.variants.length > 0 && (
-                      <div className="space-y-2 border-t border-slate-100 pt-3">
-                        <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                      <div className="space-y-2 border-t border-border pt-3">
+                        <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                           Variant stock details
                         </p>
                         {product.variants.map((variant) => {
@@ -831,18 +831,18 @@ export default function InventoryPage() {
                           return (
                             <div key={variant.id} className="flex items-center justify-between gap-3 text-xs">
                               <div className="min-w-0">
-                                <p className="truncate font-semibold text-slate-700">
+                                <p className="truncate font-semibold text-foreground">
                                   {variant.variant_name || variant.model_code || 'Variant'}
                                 </p>
-                                <p className="truncate text-slate-400">
+                                <p className="truncate text-muted-foreground">
                                   SKU: {variant.sku || 'N/A'}
                                 </p>
                               </div>
                               <div className="shrink-0 text-right">
-                                <p className="font-bold text-slate-800">
+                                <p className="font-bold text-foreground">
                                   {stock ? number(stock.available_stock) : '—'} available
                                 </p>
-                                <p className="text-slate-400">
+                                <p className="text-muted-foreground">
                                   {stock ? `${stock.physical_stock} physical · ${stock.reserved_stock} reserved` : 'Stock unavailable'}
                                 </p>
                               </div>
@@ -859,8 +859,8 @@ export default function InventoryPage() {
 
           {/* Pagination */}
           {!loading && filteredProducts.length > 0 && (
-            <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row">
-              <p className="text-sm text-slate-500">
+            <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row">
+              <p className="text-sm text-muted-foreground">
                 Showing{' '}
                 <strong>{(page - 1) * PAGE_SIZE + 1}</strong>
                 {' '}to{' '}
@@ -872,7 +872,7 @@ export default function InventoryPage() {
                 <button
                   disabled={page <= 1}
                   onClick={() => setPage((current) => Math.max(1, current - 1))}
-                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-semibold text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft className="h-4 w-4" /> Previous
                 </button>
@@ -886,14 +886,14 @@ export default function InventoryPage() {
                   .map((pageNumber, index, visiblePages) => (
                     <span key={pageNumber} className="contents">
                       {index > 0 && visiblePages[index - 1] !== pageNumber - 1 && (
-                        <span className="px-1 text-slate-400">…</span>
+                        <span className="px-1 text-muted-foreground">…</span>
                       )}
                       <button
                         onClick={() => setPage(pageNumber)}
                         className={`h-9 min-w-9 rounded-lg px-2 text-sm font-semibold ${
                           page === pageNumber
-                            ? 'bg-blue-600 text-white'
-                            : 'border border-slate-200 text-slate-700 hover:bg-slate-50'
+                            ? 'bg-primary text-primary-foreground'
+                            : 'border border-border text-foreground hover:bg-muted'
                         }`}
                       >
                         {pageNumber}
@@ -904,7 +904,7 @@ export default function InventoryPage() {
                 <button
                   disabled={page >= totalPages}
                   onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
-                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-semibold text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next <ChevronRight className="h-4 w-4" />
                 </button>
@@ -914,32 +914,32 @@ export default function InventoryPage() {
         </section>
 
         {/* Recent movements */}
-        <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm">
-          <CardHeader className="border-b border-slate-100">
+        <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
+          <CardHeader className="border-b border-border">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <CardTitle className="text-base font-bold text-slate-900">
+                <CardTitle className="text-base font-bold text-foreground">
                   Recent Inventory Movements
                 </CardTitle>
                 <CardDescription className="mt-1">
                   Latest stock changes recorded in the inventory system.
                 </CardDescription>
               </div>
-              <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">
+              <span className="rounded-lg bg-muted px-3 py-1.5 text-xs font-semibold text-foreground">
                 Latest {movements.length} records
               </span>
             </div>
           </CardHeader>
 
           {movements.length === 0 ? (
-            <div className="p-10 text-center text-sm text-slate-400">
-              <Activity className="mx-auto mb-2 h-8 w-8 text-slate-300" />
+            <div className="p-10 text-center text-sm text-muted-foreground">
+              <Activity className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
               No inventory movements recorded yet.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                <thead className="bg-muted text-xs uppercase text-muted-foreground">
                   <tr>
                     <th className="px-5 py-3">Product / Variant</th>
                     <th className="px-5 py-3">Movement</th>
@@ -950,17 +950,17 @@ export default function InventoryPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {movements.slice(0, 20).map((movement) => (
-                    <tr key={movement.id} className="hover:bg-slate-50">
+                    <tr key={movement.id} className="hover:bg-muted">
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-slate-800">
+                        <p className="font-semibold text-foreground">
                           {movement.variants?.products?.name || 'Product'}
                         </p>
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-1 text-xs text-muted-foreground">
                           {movement.variants?.variant_name || movement.variants?.sku || movement.variant_id}
                         </p>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                        <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">
                           {movement.movement_type}
                         </span>
                       </td>
@@ -969,10 +969,10 @@ export default function InventoryPage() {
                       }`}>
                         {movement.qty_delta > 0 ? '+' : ''}{movement.qty_delta}
                       </td>
-                      <td className="px-5 py-4 text-slate-600">
+                      <td className="px-5 py-4 text-foreground">
                         {movement.unit_cost == null ? '—' : money(movement.unit_cost)}
                       </td>
-                      <td className="px-5 py-4 text-xs text-slate-500">
+                      <td className="px-5 py-4 text-xs text-muted-foreground">
                         {new Date(movement.created_at).toLocaleString('en-PK', {
                           dateStyle: 'medium',
                           timeStyle: 'short',
@@ -986,7 +986,7 @@ export default function InventoryPage() {
           )}
         </Card>
 
-        <p className="pb-2 text-center text-xs text-slate-400">
+        <p className="pb-2 text-center text-xs text-muted-foreground">
           Shahmeer Electronics · Inventory Management
         </p>
       </div>

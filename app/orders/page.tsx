@@ -115,7 +115,7 @@ function OrderStatusBadge({ status }: { status: string }) {
     s === "active"
   ) {
     return (
-      <Badge className="gap-1 bg-blue-600/15 text-blue-700 hover:bg-blue-600/15 dark:text-blue-400">
+      <Badge className="gap-1 bg-primary/15 text-primary hover:bg-primary/15 dark:text-primary">
         <Clock className="h-3 w-3" />
         <span className="capitalize">{status}</span>
       </Badge>

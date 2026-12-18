@@ -32,7 +32,7 @@ function Checkout() {
     return (
       <p className="text-sm">
         Product nahi mila.{' '}
-        <Link href="/ai-chart" className="text-blue-700 underline">
+        <Link href="/ai-chart" className="text-primary underline">
           Chat par wapas jayein
         </Link>
       </p>
@@ -82,7 +82,7 @@ function Checkout() {
           {quantity} × {product.name} ({color})
         </p>
         <p className="font-medium">Total: {formatPKR(product.price_pkr * quantity)}</p>
-        <Link href="/ai-chart" className="inline-block text-blue-700 underline">
+        <Link href="/ai-chart" className="inline-block text-primary underline">
           Back to chat
         </Link>
       </div>
@@ -91,7 +91,7 @@ function Checkout() {
 
   return (
     <div className="space-y-6">
-      <Link href="/ai-chart" className="text-sm text-blue-700">
+      <Link href="/ai-chart" className="text-sm text-primary">
         Go to chat
       </Link>
 

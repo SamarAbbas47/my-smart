@@ -144,29 +144,29 @@ function LoginInner() {
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-5xl items-center justify-center px-4 py-8 sm:px-6 lg:py-12">
       <div className="grid w-full overflow-hidden rounded-2xl border border-border/60 bg-card shadow-xl shadow-black/5 lg:grid-cols-12">
         {/* Left Branding Panel (Hidden on small screens, compact header shown on mobile) */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-slate-950 p-10 text-slate-50 lg:col-span-5 lg:flex">
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-primary p-10 text-primary-foreground lg:col-span-5 lg:flex">
           {/* Subtle architectural accent */}
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl" />
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
 
           <div className="relative z-10 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md shadow-blue-600/30">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-black/5">
 <ShoppingCart className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold tracking-wide text-white">
+              <p className="text-sm font-semibold tracking-wide text-primary-foreground">
                 Shahmeer Electronics
               </p>
-              <p className="text-xs text-slate-400">SmartElectro Assistant</p>
+              <p className="text-xs text-muted-foreground">SmartElectro Assistant</p>
             </div>
           </div>
 
           <div className="relative z-10 my-10 space-y-6">
             <div className="space-y-2">
-              <h2 className="text-2xl font-semibold leading-snug tracking-tight text-white">
+              <h2 className="text-2xl font-semibold leading-snug tracking-tight text-primary-foreground">
                 Precision commerce for modern electronics.
               </h2>
-              <p className="text-sm leading-relaxed text-slate-400">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 Sign in to place orders, track inventory, and manage store
                 reports—all inside one streamlined workspace.
               </p>
@@ -174,42 +174,42 @@ function LoginInner() {
 
             <div className="space-y-3.5 pt-2">
               <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-blue-400 ring-1 ring-slate-800">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary ring-1 ring-ring">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-slate-100">
+                  <p className="text-sm font-medium text-primary-foreground">
                     SmartElectro Assistant
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-muted-foreground">
                     Fast access to product specs, orders, and stock insights.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-blue-400 ring-1 ring-slate-800">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary ring-1 ring-ring">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-slate-100">
+                  <p className="text-sm font-medium text-primary-foreground">
                     Verified Account Security
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-muted-foreground">
                     Email verification and role-based access for customers and staff.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-blue-400 ring-1 ring-slate-800">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary ring-1 ring-ring">
                   <Store className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-slate-100">
+                  <p className="text-sm font-medium text-primary-foreground">
                     Open Catalog Browsing
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-muted-foreground">
                     Guests can explore the full catalog before creating an account.
                   </p>
                 </div>
@@ -217,7 +217,7 @@ function LoginInner() {
             </div>
           </div>
 
-          <div className="relative z-10 border-t border-slate-800/80 pt-5 text-xs text-slate-500">
+          <div className="relative z-10 border-t border-border/80 pt-5 text-xs text-muted-foreground">
             © {new Date().getFullYear()} Shahmeer Electronics. All rights reserved.
           </div>
         </div>
@@ -226,7 +226,7 @@ function LoginInner() {
         <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-7">
           {/* Mobile Brand Header */}
           <div className="mb-6 flex items-center justify-center gap-2.5 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
               <Cpu className="h-5 w-5" />
             </div>
             <div className="text-left">
@@ -330,7 +330,7 @@ function LoginInner() {
                       type="email"
                       placeholder="you@example.com"
                       autoComplete="email"
-                      className="h-11 rounded-lg pl-10 transition-colors focus-visible:ring-blue-600/30"
+                      className="h-11 rounded-lg pl-10 transition-colors focus-visible:ring-ring/30"
                       value={form.email}
                       onChange={(e) =>
                         setForm({ ...form, email: e.target.value })
@@ -358,7 +358,7 @@ function LoginInner() {
                       autoComplete={
                         mode === "signin" ? "current-password" : "new-password"
                       }
-                      className="h-11 rounded-lg pl-10 pr-10 transition-colors focus-visible:ring-blue-600/30"
+                      className="h-11 rounded-lg pl-10 pr-10 transition-colors focus-visible:ring-ring/30"
                       value={form.password}
                       onChange={(e) =>
                         setForm({ ...form, password: e.target.value })
@@ -393,7 +393,7 @@ function LoginInner() {
                           id="fullname"
                           placeholder="Ali Ahmed"
                           autoComplete="name"
-                          className="h-11 rounded-lg pl-10 transition-colors focus-visible:ring-blue-600/30"
+                          className="h-11 rounded-lg pl-10 transition-colors focus-visible:ring-ring/30"
                           value={form.full_name}
                           onChange={(e) =>
                             setForm({ ...form, full_name: e.target.value })
@@ -413,7 +413,7 @@ function LoginInner() {
                           type="tel"
                           placeholder="0300 1234567"
                           autoComplete="tel"
-                          className="h-11 rounded-lg pl-10 transition-colors focus-visible:ring-blue-600/30"
+                          className="h-11 rounded-lg pl-10 transition-colors focus-visible:ring-ring/30"
                           value={form.phone}
                           onChange={(e) =>
                             setForm({ ...form, phone: e.target.value })
@@ -428,7 +428,7 @@ function LoginInner() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="mt-2 h-11 w-full rounded-lg bg-blue-600 font-medium text-white shadow-sm transition-all hover:bg-blue-700 active:scale-[0.99] disabled:opacity-60"
+                  className="mt-2 h-11 w-full rounded-lg bg-primary font-medium text-primary-foreground shadow-sm transition-all hover:bg-primary/90 active:scale-[0.99] disabled:opacity-60"
                   disabled={busy || !form.email || !form.password}
                 >
                   {busy ? (

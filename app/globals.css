@@ -108,7 +108,75 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+  }
   body {
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > * {
+  animation: page-enter 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+main [data-slot="card"],
+.service-reveal {
+  animation: page-enter 550ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.home-appliance-image {
+  animation: appliance-float 5s ease-in-out infinite;
+}
+
+.home-heading-motion {
+  animation: home-heading-drift 7s ease-in-out infinite;
+}
+
+@keyframes home-heading-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes appliance-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > *,
+  main [data-slot="card"],
+  .service-reveal,
+  .home-appliance-image,
+  .home-heading-motion {
+    animation: none;
   }
 }
