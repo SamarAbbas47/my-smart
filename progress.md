@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 30/63 | 48% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 32/63 | 51% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -38,7 +38,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## P1.1 — Setup and requirements
 **Planned:** Weeks 1–2 (08 Dec – 21 Dec 2026)  
 **Exit / done when:** scope and reporting rules agreed; mock data and import fields defined; account setup started.  
-**Stage status:** 🟨 · **Progress:** 48% (30/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
+**Stage status:** 🟨 · **Progress:** 51% (32/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
 
 ### P1.1-T01 [BE] Create repo, Git, `.env.example`, `.gitignore` (no secrets)
 **Status:** ✅ · **Started:** 2026-12-08 · **Done:** 2026-12-24 · **Commit / PR:** c94e2d3, 8335767 · **Evidence:** `.env.example`, `.gitignore`, remote `https://github.com/SamarAbbas47/my-smart.git`, secret-history scan`
@@ -53,8 +53,8 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 **Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
 _Note 2026-12-09: database decision changed to Supabase (see status.md); only Mailpit is still needed from this task. `services:up` script already exists in `package.json` but no compose file yet._
 
-- [ ] P1.1-T02.1 Write `docker-compose.yml` with `postgres` (or Supabase URL instead) and `mailpit` services
-- [ ] P1.1-T02.2 Add `npm run services:up` / `services:down` scripts
+- [x] P1.1-T02.1 Write Mailpit-only `docker-compose.yml` with SMTP 1025 and UI 8025 — done 2026-12-24
+- [x] P1.1-T02.2 Add `npm run services:up` / `services:down` scripts — done 2026-12-24
 - [ ] P1.1-T02.3 Start services; open Mailpit UI http://localhost:8025
 - [ ] P1.1-T02.4 Verify SMTP on port 1025 accepts a test mail
 - [ ] P1.1-T02.5 Document ports and commands in README

@@ -4,10 +4,10 @@ _Last updated: 2026-12-24 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.1 (Mailpit Compose path) · next: P1.1-T02.2 · Since: 2026-12-24 · Blocked: no
+Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (start Mailpit) · next: P1.1-T02.4 · Since: 2026-12-24 · Blocked: yes, Docker CLI unavailable on this machine
 ```
-**Last completed (2026-12-24):** P1.1-T01.5 GitHub origin confirmed reachable; P1.1-T01 repository task is complete, with branch protection left for GitHub settings confirmation.
-**Next up:** P1.1-T02.1 add Mailpit-only Docker Compose setup. Existing Vitest no-tests blocker remains open.
+**Last completed (2026-12-24):** P1.1-T02.2 compose up/down scripts added.
+**Next up:** P1.1-T02.3 start Mailpit after Docker CLI/daemon is available. Existing Vitest no-tests blocker remains open.
 
 ## Snapshot
 | Item | Value |
@@ -15,7 +15,7 @@ Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.1 (Mailpit Compose path) · n
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 30/63 subtasks ≈ 48% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Stage progress | 32/63 subtasks ≈ 51% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
 | Phase I overall | ~3.5% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
