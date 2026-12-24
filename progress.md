@@ -1,6 +1,6 @@
 # progress.md — Progress Tracker (task level)
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-23_
 Owner of updates: whoever (human or AI agent) completes work. Rules for updating are in `AGENTS.md` Section 6 and Section 7.
 
 Legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⏸ Blocked · ❌ Dropped (with reason)
@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 2/12 | 23/58 | 40% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 22/63 | 35% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -38,7 +38,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## P1.1 — Setup and requirements
 **Planned:** Weeks 1–2 (08 Dec – 21 Dec 2026)  
 **Exit / done when:** scope and reporting rules agreed; mock data and import fields defined; account setup started.  
-**Stage status:** 🟨 · **Progress:** 38% (22/58 subtasks; includes unplanned tasks P1.1-T11 and P1.1-T12, see below)
+**Stage status:** 🟨 · **Progress:** 35% (22/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
 
 ### P1.1-T01 [BE] Create repo, Git, `.env.example`, `.gitignore` (no secrets)
 **Status:** 🟨 · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
@@ -149,6 +149,19 @@ _Reason recorded in `status.md` deviations: backend needed a UI to test against.
 - [x] P1.1-T12.3 Operational pages: home, chat, health, catalog, products-admin, inventory, orders, staff order verification, audit and spike; login and checkout are also implemented — recorded 2026-12-17
 - [x] P1.1-T12.4 Kiro skill `.kiro/skills/shadcn-ui/SKILL.md` added (project conventions for shadcn usage) — done 2026-12-09
 - [x] P1.1-T12.5 Verified live on dev server (port 3000): home 200 with new UI; `/api/health` ok (DB connected, 1505 ms); `/api/catalog`, `/api/products`, `/api/store` return data; `/api/inventory`, `/api/api-spike`, `/api/audit-events` correctly 401 without a session. `tsc --noEmit` exit 0, `eslint` clean after fixes — done 2026-12-09
+
+### P1.1-T13 [FE] *(user-approved, added 2026-12-23)* Front-end performance optimization and verification
+**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+_Scope: target a Lighthouse Performance score of 100 on all 13 application page routes on mobile and desktop. Scores are environment-dependent; report measured results and ask before accepting any unmet target. Do not change API routes, services, database behavior, or other backend logic. Added with user approval; prioritized ahead of P1.1-T01.3._
+
+**Done when:** all 13 app routes have recorded mobile and desktop before/after performance results, frontend behavior is preserved, and the 100-point target is met or any remaining gap is explicitly reviewed with the user.
+**Tests:** production build; Lighthouse measurements for every app page route at mobile and desktop settings; route smoke checks; `npm run lint`, `npm run typecheck`, and `npm run test` (currently no test files exist).
+
+- [ ] P1.1-T13.1 Establish a reproducible Lighthouse baseline for all 13 app routes on mobile and desktop; save results as evidence
+- [ ] P1.1-T13.2 Optimize shared layout and frontend payload using the measured baseline; preserve navigation, session UI, and page behavior
+- [ ] P1.1-T13.3 Optimize image delivery and page-level largest-contentful-paint assets where measurements identify an issue
+- [ ] P1.1-T13.4 Reduce route-specific JavaScript and rendering work where measurements identify an issue; preserve page and API behavior
+- [ ] P1.1-T13.5 Re-measure every route on mobile and desktop, document before/after results, and verify no backend files or behavior changed
 
 ---
 
@@ -696,6 +709,8 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-23 11:27 | P1.1-T13.1 | Lighthouse 13.9.1 declared and locked for reproducible audit; installation and measurement pending confirmation | Copilot | —
+2026-12-23 11:27 | P1.1-T13 | User-approved frontend performance task added; mobile and desktop target; backend logic excluded | Copilot | —
 2026-12-17 | P1.1-T12 | Documentation audit: shadcn/ui operational UI expanded beyond the original test console; inventory lint issue fixed | Copilot | f3105b3
 2026-12-17 | P1.1-T12 | Removed empty duplicate Home route, cleared stale Next cache, fixed project lint findings, and reconciled implementation docs | Copilot | —
 2026-12-09 | P1.1-T08 | T08.2 base layout and T08.4 home page done via test console | Kiro | —
