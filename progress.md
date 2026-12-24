@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 35/63 | 56% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 36/63 | 57% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -38,7 +38,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## P1.1 — Setup and requirements
 **Planned:** Weeks 1–2 (08 Dec – 21 Dec 2026)  
 **Exit / done when:** scope and reporting rules agreed; mock data and import fields defined; account setup started.  
-**Stage status:** 🟨 · **Progress:** 56% (35/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
+**Stage status:** 🟨 · **Progress:** 57% (36/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
 
 ### P1.1-T01 [BE] Create repo, Git, `.env.example`, `.gitignore` (no secrets)
 **Status:** ✅ · **Started:** 2026-12-08 · **Done:** 2026-12-24 · **Commit / PR:** c94e2d3, 8335767 · **Evidence:** `.env.example`, `.gitignore`, remote `https://github.com/SamarAbbas47/my-smart.git`, secret-history scan`
@@ -70,9 +70,9 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 - [ ] P1.1-T03.6 Document schema decisions (money Decimal, snapshots, ledger) in `docs/`
 
 ### P1.1-T04 [BE] Money as `Decimal`; UTC timestamps; Asia/Karachi helpers
-**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+**Status:** 🟨 · **Started:** 2026-12-24 · **Done:** — · **Commit / PR:** — · **Evidence:** —
 
-- [ ] P1.1-T04.1 `src/lib/money.ts`: Decimal helpers, PKR formatter, round half-up, installment split (rounding in last), weighted average cost
+- [x] P1.1-T04.1 `src/lib/money.ts`: Decimal helpers, PKR formatter, round half-up, installment split (rounding in last), weighted average cost — done 2026-12-24
 - [ ] P1.1-T04.2 `src/lib/time.ts`: Asia/Karachi day and month boundaries, formatter (store UTC)
 - [ ] P1.1-T04.3 Vitest tests for money (float errors, installment sum, WAC)
 - [ ] P1.1-T04.4 Vitest tests for time (day/month boundaries)
