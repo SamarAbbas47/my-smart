@@ -33,7 +33,7 @@ Core environment variables currently used by the app are `DATABASE_URL`, `DIRECT
 
 - The empty duplicate `app/Home/page.tsx` route was removed; rebuild `.next` before typecheck if a stale validator cache remains.
 - No project test files exist outside dependencies.
-- No `.env.example`, Docker Compose/Mailpit setup, seed script or worker process is present.
+- No Docker Compose/Mailpit setup or worker process is present; use Brevo for email.
 - WhatsApp Cloud API and JazzCash live/sandbox integrations are not implemented.
 - The live database has an `expenses` table and stock views that are not fully represented in `prisma/schema.prisma`.
 - RTL styling, real CSV import, PDF invoices, email reminders, worker jobs and the full owner analytics module are not complete.
@@ -50,7 +50,6 @@ Core environment variables currently used by the app are `DATABASE_URL`, `DIRECT
 | `npm run typecheck` | Run the TypeScript compiler without emitting files |
 | `npm run test` | Run Vitest |
 | `npm run format` | Format project files with Prettier |
-| `npm run services:up` | Reserved Docker Compose command (Compose file not present) |
 | `npm run db:generate` | Generate the Prisma client from the current schema |
 | `npm run db:migrate` | Run Prisma development migrations (requires reachable `DIRECT_URL`; currently P1001) |
 | `npm run db:studio` | Open Prisma Studio |
@@ -66,4 +65,4 @@ Core environment variables currently used by the app are `DATABASE_URL`, `DIRECT
 
 ## Not implemented yet
 
-Docker Compose/Mailpit, repository seed script, money/time helpers and tests, WhatsApp integration, JazzCash integration, worker/jobs, full role-based customer application, CSV reconciliation, RTL storefront, analytics and deployment evidence.
+Repository seed script, money/time helpers and tests, WhatsApp integration, JazzCash integration, worker/jobs, full role-based customer application, CSV reconciliation, RTL storefront, analytics and deployment evidence.

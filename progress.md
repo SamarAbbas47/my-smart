@@ -49,15 +49,15 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 - [x] P1.1-T01.4 Confirm no secret is committed (`git log -p` search for keys) — done 2026-12-24, tracked source and full git history returned no common API-key/private-key pattern matches
 - [x] P1.1-T01.5 First commit and remote (GitHub) — done 2026-12-24, origin reachable at `SamarAbbas47/my-smart`; master ahead of origin; branch protection requires GitHub settings confirmation
 
-### P1.1-T02 [BE] `docker-compose.yml`: Mailpit (UI :8025, SMTP :1025) — Postgres replaced by Supabase
-**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
-_Note 2026-12-09: database decision changed to Supabase (see status.md); only Mailpit is still needed from this task. `services:up` script already exists in `package.json` but no compose file yet._
+### P1.1-T02 [BE] Brevo email-service setup and verification — Docker/Mailpit removed
+**Status:** 🟨 · **Started:** 2026-12-24 · **Done:** — · **Commit / PR:** — · **Evidence:** `lib/mailer.ts`, `app/api/send-email/route.ts`
+_Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is already hosted and Brevo is the implemented email provider._
 
-- [x] P1.1-T02.1 Write Mailpit-only `docker-compose.yml` with SMTP 1025 and UI 8025 — done 2026-12-24
-- [x] P1.1-T02.2 Add `npm run services:up` / `services:down` scripts — done 2026-12-24
-- [ ] P1.1-T02.3 Start services; open Mailpit UI http://localhost:8025
-- [ ] P1.1-T02.4 Verify SMTP on port 1025 accepts a test mail
-- [ ] P1.1-T02.5 Document ports and commands in README
+- [x] P1.1-T02.1 Remove Docker/Mailpit infrastructure; PostgreSQL remains hosted on Supabase — done 2026-12-24
+- [x] P1.1-T02.2 Remove Docker Compose npm scripts — done 2026-12-24
+- [ ] P1.1-T02.3 Verify a test email through `/api/send-email` using Brevo
+- [ ] P1.1-T02.4 Verify verification-email delivery through `lib/mailer.ts`
+- [ ] P1.1-T02.5 Document Brevo environment variables and setup in README
 
 ### P1.1-T03 [BE] Prisma init; first schema draft from the Domain Model (User, ProductVariant, InventoryMovement, Reservation, Order, OrderItem, Payment, Refund, InstallmentPlan, InstallmentSchedule, Expense, Conversation, Message, Job, AuditEvent, StorePolicy)
 **Status:** 🟨 · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
@@ -78,14 +78,14 @@ _Note 2026-12-09: database decision changed to Supabase (see status.md); only Ma
 - [ ] P1.1-T04.4 Vitest tests for time (day/month boundaries)
 - [ ] P1.1-T04.5 `npm run test` passes with these tests (currently no test files exist)
 
-### P1.1-T05 [BE] Email wrapper `src/lib/email`: Mailpit (SMTP) in dev, Resend in prod
+### P1.1-T05 [BE] Email wrapper `src/lib/email`: Brevo API/SMTP
 **Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
 
 - [ ] P1.1-T05.1 `src/lib/env.ts`: Zod-validated environment
 - [ ] P1.1-T05.2 `src/lib/email/index.ts` `sendEmail()` with provider switch
-- [ ] P1.1-T05.3 Mailpit path (nodemailer, SMTP 1025) works
-- [ ] P1.1-T05.4 Resend path coded (API key from env; not called in dev)
-- [ ] P1.1-T05.5 Dev-only test route/script; email visible in Mailpit UI
+- [ ] P1.1-T05.3 Brevo SMTP path (`lib/mailer.ts`) works
+- [ ] P1.1-T05.4 Brevo API test route works
+- [ ] P1.1-T05.5 Email evidence recorded without exposing credentials
 
 ### P1.1-T06 [BE] Seed script: ≥200 variants, ≥1,000 mock sales lines, expenses, installment records
 **Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
@@ -230,7 +230,7 @@ _Scope: target a Lighthouse Performance score of 100 on all 13 application page 
 **Exit / done when:** role and record-access tests (start of the 40-test set) pass.  
 **Stage status:** ⬜ · **Progress:** 0% (0/6 tasks)
 
-### M2-T01 [BE] Auth.js + Prisma: register, login, email verification (Resend/Mailpit)
+### M2-T01 [BE] Auth.js + Prisma: register, login, Brevo email verification
 **Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
 
 _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
@@ -721,7 +721,7 @@ Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 2026-12-09 | P1.1-T03.4 | Migration verified applied against Supabase; all tables live (checked via pg pooler) | Kiro | —
 2026-12-09 | P1.1-T06 | Seed data verified in DB: 223 variants, 420 orders/1,050 lines, 85 plans, 120 expenses; script still missing | Kiro | —
 2026-12-17 | P1.1-T11 | Core API implementation reconciled: Auth.js guard, 13 API route modules and live schema drift recorded | Copilot | —
-2026-12-09 | — | Decisions closed: Supabase (DB + auth), Prisma 7 driver adapter; P1.1-T02 scope reduced to Mailpit | Kiro | —
+2026-12-24 | P1.1-T02 | Docker/Mailpit removed; P1.1-T02 scope changed to Brevo API/SMTP verification | Copilot | —
 2026-12-08 | P1.1-T03 | Prisma install, config, schema and initial migration reported done (not applied) | dev | —
 2026-12-08 | P1.1-T08 | Next.js + Tailwind app created | dev | —
 2026-12-08 | — | Task-level progress.md created | Claude | —

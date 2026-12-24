@@ -66,7 +66,7 @@ flowchart LR
   API --> AI[LLM via provider adapter]
   API --> DB[(PostgreSQL via Prisma)]
   API --> PAY[JazzCash hosted payment]
-  API --> MAIL[Resend email / Mailpit in dev]
+  API --> MAIL[Brevo email API / SMTP]
   Q[Worker: jobs, retries, reminders] --> DB
   Q --> WA
   PAY -->|callback| API
@@ -108,7 +108,7 @@ Modern desktop and mobile browsers (Chrome, Safari, Firefox, Edge; Android and i
 
 ### 2.6 Design and Implementation Constraints
 - Stack: Next.js, React, TypeScript, Tailwind, Node.js, PostgreSQL, Prisma, Zod; Recharts; Vitest, Playwright, Postman.
-- Email: Resend (production), Mailpit (development).
+- Email: Brevo API/SMTP.
 - WhatsApp only through Meta Cloud API; gateway behind adapter interface.
 - LLM has no DB credentials and cannot produce unrestricted SQL.
 - Money in fixed-precision decimal, PKR; Asia/Karachi reporting boundaries.
@@ -139,7 +139,7 @@ Priority: **M** Must, **S** Should, **C** Could. Each requirement is atomic and 
 | EI-011 | The system shall verify the authenticity of every incoming WhatsApp webhook before processing. | M | T |
 | EI-012 | The system shall integrate JazzCash through an adapter interface using its sandbox in development. | M | T |
 | EI-013 | The system shall call the LLM through a provider adapter that exposes only approved tools. | M | I |
-| EI-014 | The system shall send email through Resend in production and Mailpit in development. | S | D |
+| EI-014 | The system shall send email through the Brevo API or SMTP service. | S | D |
 | EI-015 | The system shall access PostgreSQL only through Prisma-managed schema and migrations. | M | I |
 | EI-016 | (Optional) The system may call a speech-to-text service for voice messages. | C | D |
 

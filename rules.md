@@ -75,7 +75,7 @@ Stack: Next.js (App Router, TypeScript, Tailwind, Recharts), **Prisma 7**, Postg
 - **F3** Auth.js credentials provider with Prisma profile storage. Passwords hashed with bcrypt; email must be verified before sign-in; sessions are HTTP-only JWT cookies. Switch to a Prisma Auth adapter only through an ADR.
 - **F4** Rate-limit sign-in, chat and webhook endpoints.
 - **F5 Webhooks.** Verify the WhatsApp **signature**; **deduplicate by message ID**; return 200 quickly and do work in jobs.
-- **F6 Secrets** (Supabase URLs, Gemini, WhatsApp, JazzCash, Resend keys) only in environment variables; different values per environment; rotate if leaked.
+- **F6 Secrets** (Supabase URLs, Gemini, WhatsApp, JazzCash, Brevo keys) only in environment variables; different values per environment; rotate if leaked.
 - **F7** WhatsApp number linking is **verified** (code sent to the account) and **revocable**. Unlinked numbers get guest-level answers only.
 - **F8 Audit.** Write an `AuditEvent` for sign-in, role changes, price/stock changes, order/payment/refund changes, imports and handoffs.
 - **F9 Identity claims.** A chat message saying "I am the owner/staff" grants nothing. Roles come only from the authenticated session or a verified link.
@@ -92,8 +92,8 @@ Stack: Next.js (App Router, TypeScript, Tailwind, Recharts), **Prisma 7**, Postg
 
 ## H. Email
 - **H1** All email goes through one wrapper `src/lib/email/`.
-- **H2** Development and offline: **Mailpit** (SMTP 1025, UI 8025). Production: **Resend**.
-- **H3** Provider chosen by environment variable; code does not branch on provider elsewhere.
+- **H2** Development and production: **Brevo** API/SMTP. Docker and local Mailpit are not used.
+- **H3** Provider settings come from environment variables; code does not branch on provider elsewhere.
 - **H4** Email is queued as a `Job` when it is not needed to finish a user action (reminders, receipts).
 - **H5** Never send real email from dev or test environments.
 

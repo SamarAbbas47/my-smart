@@ -28,7 +28,7 @@ Stage and task IDs here are the same as in `progress.md` (e.g. `P1.1`, `M4`, `M4
 | Auth | **Auth.js + Prisma adapter**; credentials + email verification (decided 2026-12-09, ADR-010) |
 | Database | PostgreSQL on **Supabase as a database host only** (no Supabase Auth or JS client) |
 | ORM | **Prisma 7** (driver adapter; URLs in `prisma.config.ts`), see `rules.md` A |
-| Email | Mailpit (local/offline), Resend (production) behind one wrapper |
+| Email | Brevo API/SMTP behind one wrapper |
 | Jobs | PostgreSQL `Job` table + worker (`FOR UPDATE SKIP LOCKED`) |
 | Integrations | Meta WhatsApp Cloud API, JazzCash (sandbox first), Gemini API |
 | Weekly rhythm | See Section 8 |
@@ -84,23 +84,23 @@ Each stage lists: goal, **lean scope (in)**, **deferred (out)**, tasks (IDs as i
 
 **In (lean scope):** Env, Supabase connection, migration applied, money/time helpers with tests, email wrapper, lean seed (≥200 variants, ≥1,000 sale lines, expenses, installments, policies, aliases), store meeting, WhatsApp/JazzCash/Gemini access requests.
 
-**Deferred / out:** Reference workbook (P1.1-T07) moves to the start of M8; Docker Compose runs **Mailpit only** (database is on Supabase).
+**Deferred / out:** Reference workbook (P1.1-T07) moves to the start of M8. Docker Compose/Mailpit are excluded; PostgreSQL remains hosted on Supabase and email uses Brevo.
 
 **Tasks:**
 - `P1.1-T01` **[BE]** Create repo, Git, `.env.example`, `.gitignore` (no secrets)
-- `P1.1-T02` **[BE]** `docker-compose.yml`: PostgreSQL + Mailpit (UI :8025, SMTP :1025)
+- `P1.1-T02` **[BE]** Brevo email-service setup and verification (no Docker/Mailpit)
 - `P1.1-T03` **[BE]** Prisma init; first schema draft from the Domain Model (User, ProductVariant, InventoryMovement, Reservation, Order, OrderItem, Payment, Refund, InstallmentPlan, InstallmentSchedule, Expense, Conversation, Message, Job, AuditEvent, StorePolicy)
 - `P1.1-T04` **[BE]** Money as `Decimal`; UTC timestamps; Asia/Karachi helpers
-- `P1.1-T05` **[BE]** Email wrapper `src/lib/email`: Mailpit (SMTP) in dev, Resend in prod
+- `P1.1-T05` **[BE]** Email wrapper `src/lib/email`: Brevo API/SMTP
 - `P1.1-T06` **[BE]** Seed script: ≥200 variants, ≥1,000 mock sales lines, expenses, installment records
 - `P1.1-T07` **[BE]** Reference workbook (Excel) for report totals
 - `P1.1-T08` **[FE]** Next.js app, Tailwind, base layout, RTL-ready CSS
 - `P1.1-T09` **[REQ]** Meet Mr. Tayyab Shamsher: confirm reporting rules, installment plans/eligibility, CSV fields, delivery rules
 - `P1.1-T10` **[REQ]** Apply for WhatsApp Business and JazzCash sandbox access
 
-**Exit / done when:** Mailpit receives a test email; `npm run db:seed` prints the expected counts; `npm run test` green; MS1 criteria met.
+**Exit / done when:** Brevo accepts a test email; `npm run db:seed` prints the expected counts; `npm run test` green; MS1 criteria met.
 
-**Implementation status (2026-12-17):** Supabase, Prisma 7, Auth.js credentials, live seeded mock data, core API routes and shadcn operational pages exist. `.env.example`, Mailpit Compose setup, repository seed script, money/time helpers, tests and store-meeting evidence remain open. The empty duplicate `app/Home/page.tsx` route was removed.
+**Implementation status (2026-12-24):** Supabase, Prisma 7, Auth.js credentials, live seeded mock data, Brevo email, core API routes and shadcn operational pages exist. Docker Compose/Mailpit are removed. Repository seed script, money/time helpers, tests and store-meeting evidence remain open. The empty duplicate `app/Home/page.tsx` route was removed.
 
 ### P1.2 — Architecture and integration checks
 **Week 3 (22 Dec – 28 Dec 2026)** · Budget 15–20 h · Milestone: MS2
@@ -123,12 +123,12 @@ Each stage lists: goal, **lean scope (in)**, **deferred (out)**, tasks (IDs as i
 ### M2 — Auth, roles, staff and owner access
 **Week 4 (29 Dec 2026 – 04 Jan 2027)** · Budget 15–20 h · Milestone: —
 
-**In (lean scope):** Auth.js (credentials) with Prisma adapter, email verification via Resend/Mailpit, roles, one permission guard used by every service, record-ownership checks, audit events, minimal register/login/profile pages, role-based nav shell.
+**In (lean scope):** Auth.js (credentials) with Prisma adapter, Brevo email verification, roles, one permission guard used by every service, record-ownership checks, audit events, minimal register/login/profile pages, role-based nav shell.
 
 **Deferred / out:** WhatsApp link **verification flow UI** may be a simple code page; social login, password-reset polish, 2FA.
 
 **Tasks:**
-- `M2-T01` **[BE]** Auth.js + Prisma: register, login, email verification (Resend/Mailpit)
+- `M2-T01` **[BE]** Auth.js + Prisma: register, login, Brevo email verification
 - `M2-T02` **[BE]** Roles: customer, sales staff, owner; permission guard used by every service
 - `M2-T03` **[BE]** Row/record access checks (customer sees only own data); audit events
 - `M2-T04` **[BE]** Verified WhatsApp account-link model (code flow), revocation
@@ -366,7 +366,7 @@ Drop from the top. Never cut: orders and stock reservation, payment verification
 6. Image upload (use URLs); alias admin UI; slow-mover report
 7. PDF invoice (HTML receipt only); owner plan-setup screen (seeded templates)
 8. Extra language tuning rounds beyond the baseline set
-**Progress.md changes to apply for deferred items:** mark the affected tasks/subtasks ❌ with the reason "lean scope (phases.md Sec. 9)"; move `P1.1-T07` (reference workbook) under M8 and change `P1.1-T02` wording to "Mailpit only (database on Supabase)".
+**Progress.md changes to apply for deferred items:** mark the affected tasks/subtasks ❌ with the reason "lean scope (phases.md Sec. 9)"; move `P1.1-T07` (reference workbook) under M8 and keep `P1.1-T02` scoped to Brevo email without Docker.
 
 ## 10. Phase I completion gate and handover pack
 **Gate (Phase I done):**
@@ -394,4 +394,4 @@ Drop from the top. Never cut: orders and stock reservation, payment verification
 | 3 | Hosting for app and worker (database is Supabase) | Week 3 |
 | 4 | Monthly spending ceiling | Week 3 |
 | 5 | Gemini model after multilingual benchmark | Week 3–9 |
-| 6 | Confirm production email provider (stack says Resend; wrapper allows swapping) | Week 3 |
+| 6 | Confirm Brevo sender/domain and production sending limits | Week 3 |

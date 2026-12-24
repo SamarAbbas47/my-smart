@@ -136,7 +136,7 @@ Details in SRS.
 Same as acceptance targets in BRD Section 4. Additional product metrics to log: cost per 100 test conversations, handoff rate, unresolved-conversation count, clarification rate.
 
 ## 8. Assumptions and Dependencies
-Mock data available; WhatsApp Business and JazzCash sandbox access obtained in Weeks 1–3; Gemini API available; Resend for email (Mailpit in dev); stack: Next.js, TypeScript, Prisma, PostgreSQL, Node worker. Auth provider is an open decision.
+Mock data available; WhatsApp Business and JazzCash sandbox access obtained in Weeks 1–3; Gemini API available; Brevo for email; stack: Next.js, TypeScript, Prisma, PostgreSQL, Node worker.
 
 ## 9. Out of Scope
 Multi-branch, native apps, custom model training, automated credit approval, tax/statutory accounting, multi-courier control, extra gateways, voice output, phone calls.

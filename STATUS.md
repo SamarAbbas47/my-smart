@@ -4,10 +4,10 @@ _Last updated: 2026-12-24 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (start Mailpit) · next: P1.1-T02.4 · Since: 2026-12-24 · Blocked: yes, Docker CLI unavailable on this machine
+Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (Brevo test email) · next: P1.1-T02.4 · Since: 2026-12-24 · Blocked: no code blocker; real delivery requires Brevo credentials
 ```
-**Last completed (2026-12-24):** P1.1-T02.2 compose up/down scripts added.
-**Next up:** P1.1-T02.3 start Mailpit after Docker CLI/daemon is available. Existing Vitest no-tests blocker remains open.
+**Last completed (2026-12-24):** P1.1-T02.1 and T02.2 removed Docker/Mailpit infrastructure and scripts; Brevo remains the configured email provider.
+**Next up:** P1.1-T02.3 verify test email via `/api/send-email`; P1.1-T02.4 verify verification-email SMTP delivery. Existing Vitest no-tests blocker remains open.
 
 ## Snapshot
 | Item | Value |
@@ -33,7 +33,7 @@ Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (start Mailpit) · next: P1
 | Authentication | Auth.js v5 credentials + bcrypt + JWT, registration, verification, profile roles and guard helpers are implemented |
 | API routes | Implemented: health, chat, auth, register, verify-email, profiles, catalog, products, inventory, store, audit-events, send-email and api-spike |
 | Frontend | shadcn/ui operational console: home, chat, health, catalog, products, inventory, orders, staff order verification, audit and spike pages; login and checkout pages are also present |
-| Docker Compose (Mailpit) | not added (Postgres no longer needed locally) |
+| Docker Compose / Mailpit | removed; PostgreSQL remains hosted on Supabase |
 | Worker | not added |
 | Test files | none yet (Vitest 3 configured in `package.json`) |
 | `.env.example` | missing |
@@ -60,7 +60,7 @@ Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (start Mailpit) · next: P1
 
 ## Decisions made
 - Client store: Shahmeer Electronics (Mr. Tayyab Shamsher, Bhagtanwala, Sargodha).
-- Stack: Next.js 16, Prisma, PostgreSQL, Brevo email (implemented), Mailpit/Resend (planned).
+- Stack: Next.js 16, Prisma, PostgreSQL, Brevo email (implemented).
 - **Database: Supabase PostgreSQL (region ap-northeast-2) via poolers — decided by implementation 2026-12-09; local Docker Postgres dropped from P1.1-T02.**
 - **Authentication: Auth.js v5 credentials provider with Prisma profiles, bcrypt and JWT sessions — implemented 2026-12-17.**
 - **Prisma major: 7.10.1 with `@prisma/adapter-pg` driver adapter in `lib/prisma.ts` — open item closed 2026-12-09.**
@@ -80,7 +80,7 @@ Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (start Mailpit) · next: P1
 | 2026-12-08 | Solo plan: contingency removed, evaluation 1 week, handover Week 23 (original plan: Week 22) | pending supervisor |
 | 2026-12-09 | Unplanned early build of full API surface + auth guard + seeded DB (P1.1-T11) instead of staying on T03.4/T04/T05 order | dev (log-only) |
 | 2026-12-09 | Unplanned shadcn/ui test console (P1.1-T12) built ahead of T04/T05 to make the backend testable in a browser | dev (log-only) |
-| 2026-12-09 | Supabase replaces local Docker Postgres; P1.1-T02 scope reduced to Mailpit only | dev (log-only) |
+| 2026-12-24 | Docker Compose/Mailpit removed; Brevo is the implemented email service | dev (log-only) |
 | 2026-12-09 | Seed data loaded directly into DB without a repo script; P1.1-T06.6 remains open | dev (log-only) |
 | 2026-12-23 | Added user-approved P1.1-T13 performance task and prioritized it ahead of P1.1-T01.3; frontend only, no backend changes | user |
 | 2026-12-23 | Continue Lighthouse-based frontend optimization while `npm run test` remains blocked by absent project test files | user |

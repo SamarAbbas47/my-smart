@@ -14,7 +14,7 @@ Development is handled by **one solo developer**. 24 weeks from 2026-12-08: hand
 | Web | Next.js (App Router), React, TypeScript, Tailwind CSS, Recharts |
 | Backend | Next.js route handlers + separate Node.js worker (durable jobs in a PostgreSQL `Job` table, `FOR UPDATE SKIP LOCKED`) |
 | Database | PostgreSQL + Prisma (migrations via `prisma migrate`) |
-| Email | Resend (production), Mailpit (local dev SMTP inbox) |
+| Email | Brevo API/SMTP (implemented) |
 | AI | Gemini API behind a provider adapter (function calling) |
 | WhatsApp | Meta WhatsApp Cloud API |
 | Payments | JazzCash (sandbox first), behind a gateway adapter interface |
@@ -49,12 +49,11 @@ Routes and UI never contain business logic; they call `src/services`.
 ```
 npm install
 npm run dev | build | start | lint | typecheck | test | format
-npm run services:up        # requires a Docker Compose file
 npm run db:generate
 npm run db:migrate         # requires a reachable database and DIRECT_URL
 npm run db:studio
 ```
-**Current state snapshot (2026-12-17):** Supabase PostgreSQL is live through `DATABASE_URL`; `DIRECT_URL` migration access is currently unreachable (P1001). Migration and seeded mock data exist (223 variants, 195 products, 420 orders/1,050 lines, 85 installment plans, 120 expenses, 222 movements, 8 profiles, 4 policies). Prisma 7 uses `@prisma/adapter-pg` and has 13 models; live `expenses` plus `v_stock_status`/`v_stock_summary` still need schema reconciliation. Auth.js v5 credentials, bcrypt registration/verification, JWT sessions, role guards and 13 API route modules are implemented. shadcn/ui and Tailwind pages cover health, chat, catalog, products, inventory, orders, staff verification, audit and spike, plus login/checkout. No Docker Compose/Mailpit, worker, project test files, `.env.example`, repository seed script or full reference workbook exists. The duplicate empty `app/Home/page.tsx` route was removed; inventory page lint passes.
+**Current state snapshot (2026-12-24):** Supabase PostgreSQL is live through `DATABASE_URL`; `DIRECT_URL` migration access is currently unreachable (P1001). Migration and seeded mock data exist (223 variants, 195 products, 420 orders/1,050 lines, 85 installment plans, 120 expenses, 222 movements, 8 profiles, 4 policies). Prisma 7 uses `@prisma/adapter-pg` and has 13 models; live `expenses` plus `v_stock_status`/`v_stock_summary` still need schema reconciliation. Auth.js v5 credentials, bcrypt registration/verification, JWT sessions, role guards and 13 API route modules are implemented. Brevo API/SMTP email integration is implemented. shadcn/ui and Tailwind pages cover health, chat, catalog, products, inventory, orders, staff verification, audit and spike, plus login/checkout. Docker Compose and Mailpit are removed; PostgreSQL remains hosted on Supabase. No worker, project test files, repository seed script or full reference workbook exists. The duplicate empty `app/Home/page.tsx` route was removed; inventory page lint passes.
 When any of these facts change, edit this paragraph in the same commit.
 
 ---
@@ -133,7 +132,7 @@ Rule of thumb: **if you finished or changed something that the next person would
 ```
 **status.md Current pointer:**
 ```
-Stage: P1.1 · Task: P1.1-T05 · Subtask: P1.1-T05.2 (Mailpit path) · Since: 2026-12-09 · Blocked: no
+Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (Brevo test email) · Since: 2026-12-24 · Blocked: no code blocker
 ```
 Use dates in `YYYY-MM-DD` (Asia/Karachi). Never write a percentage you did not compute.
 
@@ -167,7 +166,7 @@ Use dates in `YYYY-MM-DD` (Asia/Karachi). Never write a percentage you did not c
 ## 7. Module guardrails (what is specific to each stage)
 | Stage | Code lives in | Must follow (`rules.md`) | Minimum tests before ✅ |
 |---|---|---|---|
-| P1.1 Setup | repo root, `prisma/`, `src/lib/`, `docker-compose.yml` | A, B, F6, H | money and time unit tests; `db:seed` counts; Mailpit receives test mail |
+| P1.1 Setup | repo root, `prisma/`, `src/lib/` | A, B, F6, H | money and time unit tests; `db:seed` counts; Brevo accepts test email |
 | P1.2 Integration checks | `src/app/api/*`, `src/ai/`, `src/payments/` | D, E, F | one end-to-end check per integration, recorded in `docs/evidence/` |
 | M2 Auth and roles | `src/lib/auth`, `src/services/users` | F (all) | role/record-access tests (start the 40-test set); unverified email cannot sign in |
 | M3 Product and inventory | `src/services/products`, `src/services/inventory`, `prisma/` | B, C, G | ledger math; import validation (duplicate SKU, bad qty); snapshot not changed by later price edit |

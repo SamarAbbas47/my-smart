@@ -76,7 +76,7 @@ Additional branches, native mobile apps, custom model training, automated credit
 | Customers | End users | Fast accurate answers, easy ordering, installment options |
 | Solo developer | Design, implementation, testing, and handover | Deliver accepted prototype on time |
 | Supervisor (Mr. Adeel Shahzad) | Academic approver | Quality, evidence, schedule adherence |
-| External providers | Meta (WhatsApp), JazzCash, Gemini API, Resend | Terms, limits, onboarding |
+| External providers | Meta (WhatsApp), JazzCash, Gemini API, Brevo | Terms, limits, onboarding |
 
 ## 7. High-Level Business Requirements
 | ID | Business requirement | Objective | Priority |
@@ -113,7 +113,7 @@ Additional branches, native mobile apps, custom model training, automated credit
 ## 9. Assumptions, Constraints, Dependencies
 **Assumptions:** mock data available for development; real store data obtainable later; store agrees to reporting rules; service affordability and budget are confirmed before enabling paid usage.
 **Constraints:** 24-week schedule for one solo developer; one branch; one gateway; one WhatsApp business integration; no fixed provider prices assumed.
-**Dependencies:** Meta WhatsApp Business onboarding; JazzCash merchant sandbox and later live credentials; Gemini API access and quota; Resend account and domain; managed PostgreSQL and hosting.
+**Dependencies:** Meta WhatsApp Business onboarding; JazzCash merchant sandbox and later live credentials; Gemini API access and quota; Brevo account and verified sender; managed PostgreSQL and hosting.
 
 ## 10. Risks
 | ID | Risk | Likelihood | Impact | Mitigation |
