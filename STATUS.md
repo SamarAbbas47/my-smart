@@ -4,10 +4,10 @@ _Last updated: 2026-12-24 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T01 · Subtask: P1.1-T01.4 (secret-history check) · next: P1.1-T01.5 · Since: 2026-12-24 · Blocked: no
+Stage: P1.1 · Task: P1.1-T01 · Subtask: P1.1-T01.5 (remote and branch protection) · next: P1.1-T02 · Since: 2026-12-24 · Blocked: no
 ```
-**Last completed (2026-12-24):** P1.1-T01.3 placeholder `.env.example` created; P1.1-T13 performance evidence was completed and remaining Lighthouse gaps accepted by the user.
-**Next up:** P1.1-T01.4 secret-history check, then P1.1-T01.5 remote/branch protection confirmation. Existing Vitest no-tests blocker remains open.
+**Last completed (2026-12-24):** P1.1-T01.4 secret scan found no common provider-key or private-key matches in tracked source or git history.
+**Next up:** P1.1-T01.5 confirm GitHub remote and branch protection; P1.1-T02 Mailpit setup remains queued. Existing Vitest no-tests blocker remains open.
 
 ## Snapshot
 | Item | Value |
@@ -15,7 +15,7 @@ Stage: P1.1 · Task: P1.1-T01 · Subtask: P1.1-T01.4 (secret-history check) · n
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 28/63 subtasks ≈ 44% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Stage progress | 29/63 subtasks ≈ 46% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
 | Phase I overall | ~3.5% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
