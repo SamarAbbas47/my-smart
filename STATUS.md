@@ -16,7 +16,7 @@ Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (start Mailpit) · next: P1
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
 | Stage progress | 32/63 subtasks ≈ 51% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~3.5% (weighted rule, AGENTS.md 6.8) |
+| Phase I overall | ~4.4% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
