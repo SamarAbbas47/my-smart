@@ -4,10 +4,10 @@ _Last updated: 2026-12-24 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (Brevo test email) · next: P1.1-T02.4 · Since: 2026-12-24 · Blocked: no code blocker; real delivery requires Brevo credentials
+Stage: P1.1 · Task: P1.1-T04 · Subtask: P1.1-T04.1 (money and Decimal helpers) · next: P1.1-T04.2 · Since: 2026-12-24 · Blocked: no
 ```
-**Last completed (2026-12-24):** P1.1-T02.1 and T02.2 removed Docker/Mailpit infrastructure and scripts; Brevo remains the configured email provider.
-**Next up:** P1.1-T02.3 verify test email via `/api/send-email`; P1.1-T02.4 verify verification-email SMTP delivery. Existing Vitest no-tests blocker remains open.
+**Last completed (2026-12-24):** P1.1-T02 Brevo API and SMTP test deliveries were accepted; evidence saved and README setup documented.
+**Next up:** P1.1-T04.1 add money/Decimal helpers. P1.1-T02.3 and P1.1-T02.4 email evidence are complete. Existing Vitest no-tests blocker remains open.
 
 ## Snapshot
 | Item | Value |
@@ -15,8 +15,8 @@ Stage: P1.1 · Task: P1.1-T02 · Subtask: P1.1-T02.3 (Brevo test email) · next:
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 32/63 subtasks ≈ 51% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~4.4% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 35/63 subtasks ≈ 56% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Phase I overall | ~4.8% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |

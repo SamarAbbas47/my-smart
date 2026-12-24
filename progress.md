@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 32/63 | 51% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 35/63 | 56% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -38,7 +38,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## P1.1 — Setup and requirements
 **Planned:** Weeks 1–2 (08 Dec – 21 Dec 2026)  
 **Exit / done when:** scope and reporting rules agreed; mock data and import fields defined; account setup started.  
-**Stage status:** 🟨 · **Progress:** 51% (32/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
+**Stage status:** 🟨 · **Progress:** 56% (35/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
 
 ### P1.1-T01 [BE] Create repo, Git, `.env.example`, `.gitignore` (no secrets)
 **Status:** ✅ · **Started:** 2026-12-08 · **Done:** 2026-12-24 · **Commit / PR:** c94e2d3, 8335767 · **Evidence:** `.env.example`, `.gitignore`, remote `https://github.com/SamarAbbas47/my-smart.git`, secret-history scan`
@@ -50,14 +50,14 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 - [x] P1.1-T01.5 First commit and remote (GitHub) — done 2026-12-24, origin reachable at `SamarAbbas47/my-smart`; master ahead of origin; branch protection requires GitHub settings confirmation
 
 ### P1.1-T02 [BE] Brevo email-service setup and verification — Docker/Mailpit removed
-**Status:** 🟨 · **Started:** 2026-12-24 · **Done:** — · **Commit / PR:** — · **Evidence:** `lib/mailer.ts`, `app/api/send-email/route.ts`
+**Status:** ✅ · **Started:** 2026-12-24 · **Done:** 2026-12-24 · **Commit / PR:** — · **Evidence:** `lib/mailer.ts`, `app/api/send-email/route.ts`, `docs/evidence/brevo-email-verification-2026-12-24.md`
 _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is already hosted and Brevo is the implemented email provider._
 
 - [x] P1.1-T02.1 Remove Docker/Mailpit infrastructure; PostgreSQL remains hosted on Supabase — done 2026-12-24
 - [x] P1.1-T02.2 Remove Docker Compose npm scripts — done 2026-12-24
-- [ ] P1.1-T02.3 Verify a test email through `/api/send-email` using Brevo
-- [ ] P1.1-T02.4 Verify verification-email delivery through `lib/mailer.ts`
-- [ ] P1.1-T02.5 Document Brevo environment variables and setup in README
+- [x] P1.1-T02.3 Verify a test email through `/api/send-email` using Brevo — done 2026-12-24
+- [x] P1.1-T02.4 Verify verification-email delivery through `lib/mailer.ts` SMTP transport — done 2026-12-24
+- [x] P1.1-T02.5 Document Brevo environment variables and setup in README — done 2026-12-24
 
 ### P1.1-T03 [BE] Prisma init; first schema draft from the Domain Model (User, ProductVariant, InventoryMovement, Reservation, Order, OrderItem, Payment, Refund, InstallmentPlan, InstallmentSchedule, Expense, Conversation, Message, Job, AuditEvent, StorePolicy)
 **Status:** 🟨 · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —

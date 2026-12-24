@@ -42,7 +42,7 @@ export async function POST(request: Request) {
             email: senderEmail,
           },
           to: [{ email }],
-          subject: `Welcome to Smart Electro!$[{email}]`,
+          subject: "Welcome to SmartElectro — Email Integration Test",
           htmlContent: `
             <div style="font-family: Arial, sans-serif; padding: 20px;">
               <h2>Welcome to Smart Electro!</h2>

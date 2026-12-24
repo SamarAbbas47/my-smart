@@ -15,6 +15,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Brevo email setup
+
+- Set `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME` for the API test route.
+- Set `BREVO_SMTP_HOST`, `BREVO_SMTP_PORT`, `BREVO_SMTP_USER`, `BREVO_SMTP_PASS` for SMTP verification emails.
+- The test route is `POST /api/send-email` and accepts `{ "email": "recipient@example.com" }`.
+- No Docker or Mailpit service is required.
+
 Core environment variables currently used by the app are `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, database/seed variables, Brevo email variables, and `GEMINI_API_KEY`. `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are not required by the current credentials-based Auth.js implementation.
 
 ## Implemented so far
