@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import {
   Search,
   SlidersHorizontal,
@@ -354,10 +355,13 @@ function ProductCard({ product, onInspect }: ProductCardProps) {
         className="relative aspect-4/3 w-full cursor-pointer overflow-hidden bg-muted/50"
       >
         {activeImageSrc ? (
-          <img
+          <Image
             src={activeImageSrc}
             alt={product.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             loading="lazy"
+            unoptimized
             onError={() => setImgFailed(true)}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -1054,13 +1058,17 @@ export default function ElectronicsCatalogPage() {
                 {(inspectedProduct.image_url ||
                   getFallbackImage(inspectedProduct)) && (
                   <div className="overflow-hidden rounded-xl border bg-muted/40">
-                    <img
+                    <Image
                       src={
                         inspectedProduct.image_url ||
                         getFallbackImage(inspectedProduct) ||
                         ''
                       }
                       alt={inspectedProduct.name}
+                      width={672}
+                      height={288}
+                      sizes="(max-width: 640px) 90vw, 672px"
+                      unoptimized
                       className="max-h-72 w-full object-contain"
                     />
                   </div>

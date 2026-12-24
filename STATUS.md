@@ -4,10 +4,10 @@ _Last updated: 2026-12-24 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.2 (shared frontend payload) · next: P1.1-T01.3 remains queued · Since: 2026-12-23 · Blocked: no for Lighthouse-based FE work; project-wide test suite still absent
+Stage: P1.1 · Task: P1.1-T01 · Subtask: P1.1-T01.4 (secret-history check) · next: P1.1-T01.5 · Since: 2026-12-24 · Blocked: no
 ```
-**Last completed (2026-12-23):** P1.1-T13.1 mobile/desktop Lighthouse baseline for all 13 app routes, recorded in `docs/evidence/performance-baseline-2026-12-23.md`.
-**Next up:** P1.1-T13.2 front-end-only work; zero-margin chart deferral is retained for now, with mixed Lighthouse results documented in `docs/evidence/performance-followup-2026-12-24.md`. Ask the user before the next optimization step. Existing Vitest no-tests blocker remains open. P1.1-T01.3 `.env.example` remains queued.
+**Last completed (2026-12-24):** P1.1-T13 performance task completed with measured 13-route evidence; the remaining Lighthouse gaps were accepted by the user.
+**Next up:** P1.1-T01.4 secret-history check, then P1.1-T01.5 remote/branch protection confirmation. Existing Vitest no-tests blocker remains open.
 
 ## Snapshot
 | Item | Value |
@@ -15,7 +15,7 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.2 (shared frontend payload) �
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 23/63 subtasks ≈ 37% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Stage progress | 28/63 subtasks ≈ 44% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
 | Phase I overall | ~3.5% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |

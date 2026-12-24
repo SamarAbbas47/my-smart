@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import {
   Search, RefreshCw, Package, Boxes, Warehouse, AlertTriangle,
   TrendingUp, TrendingDown, Plus, ArrowDownToLine,
@@ -741,10 +742,13 @@ export default function InventoryPage() {
                   <div className="flex gap-4 p-4">
                     <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted">
                       {product.image_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                           src={product.image_url}
                           alt={product.name}
+                          width={96}
+                          height={96}
+                          sizes="96px"
+                          unoptimized
                           className="h-full w-full object-cover"
                         />
                       ) : (

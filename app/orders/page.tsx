@@ -586,7 +586,10 @@ export default function OrdersPage() {
     return filteredOrders.slice(start, start + ORDERS_PAGE_SIZE);
   }, [filteredOrders, safeOrdersPage]);
 
-  const plansList = data?.installment_plans ?? [];
+  const plansList = useMemo(
+    () => data?.installment_plans ?? [],
+    [data?.installment_plans]
+  );
   const totalPlanPages = Math.max(
     1,
     Math.ceil(plansList.length / PLANS_PAGE_SIZE)

@@ -71,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border bg-background/95 px-4 py-3 shadow-sm backdrop-blur-md">
                 <Link
                   href="/"
+                  prefetch={false}
                   className="shrink-0 rounded-xl px-2 py-1 font-semibold tracking-tight transition-colors hover:bg-accent"
                 >
                   Shahmeer Electronics
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={false}
                       className={cn(
                         "rounded-lg px-2.5 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground"
                       )}
