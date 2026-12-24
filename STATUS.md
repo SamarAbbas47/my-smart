@@ -1,13 +1,13 @@
 # status.md — Current Status
 
-_Last updated: 2026-12-23 · Update rules: `AGENTS.md` Section 6.6_
+_Last updated: 2026-12-24 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
 Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.2 (shared frontend payload) · next: P1.1-T01.3 remains queued · Since: 2026-12-23 · Blocked: no for Lighthouse-based FE work; project-wide test suite still absent
 ```
 **Last completed (2026-12-23):** P1.1-T13.1 mobile/desktop Lighthouse baseline for all 13 app routes, recorded in `docs/evidence/performance-baseline-2026-12-23.md`.
-**Next up:** P1.1-T13.2 front-end-only work; user approved Lighthouse, lint and typecheck validation while the existing Vitest no-tests blocker remains open. P1.1-T01.3 `.env.example` remains queued.
+**Next up:** P1.1-T13.2 front-end-only work; zero-margin chart deferral is retained for now, with mixed Lighthouse results documented in `docs/evidence/performance-followup-2026-12-24.md`. Ask the user before the next optimization step. Existing Vitest no-tests blocker remains open. P1.1-T01.3 `.env.example` remains queued.
 
 ## Snapshot
 | Item | Value |
@@ -66,6 +66,7 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.2 (shared frontend payload) �
 - **Prisma major: 7.10.1 with `@prisma/adapter-pg` driver adapter in `lib/prisma.ts` — open item closed 2026-12-09.**
 - **UI library: shadcn/ui (new-york, neutral, Tailwind v4) — decided 2026-12-09; CLI init not usable in this shell, files hand-created from official source.**
 - **2026-12-23:** Lighthouse 13.9.1 selected as a dev-only audit tool; added to `package.json` and lockfile with user approval, then installed with separate approval. Baseline measured locally for 13 routes in mobile and desktop modes.
+- **2026-12-24:** Authenticated smoke checks confirmed deferred charts render after scrolling. A stricter observer threshold had lower single-run Lighthouse scores and was reverted to zero margin; results are in `docs/evidence/performance-followup-2026-12-24.md`. Backend unchanged.
 - **2026-12-23:** User approved continuing front-end performance work using Lighthouse, lint and typecheck validation while the pre-existing `npm run test` no-files blocker remains open.
 - Solo developer plan; module order in `phases.md`; handover Week 23.
 - Automated reminders are Phase I; Phase II is voice only.
@@ -107,6 +108,7 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.2 (shared frontend payload) �
 2026-12-23 | P1.1-T13.1 | 13-route Lighthouse baseline saved; tests, lint, typecheck results recorded; no app/backend code changed | Copilot | —
 2026-12-23 | P1.1-T13.1 | Lighthouse 13.9.1 declared and locked for repeatable audits; installation/run still pending user confirmation | Copilot | —
 2026-12-23 | P1.1-T13 | User-approved frontend performance scope and mobile/desktop target recorded; no source code changed | Copilot | —
+2026-12-24 | P1.1-T13.2 | Recorded mixed chart-deferral measurements; stricter margin reverted to zero after lower scores; no backend changes | Copilot | —
 2026-12-09 | frontend test console (shadcn/ui) recorded: 7 pages, live smoke test, Kiro skill; T12 added; progress 22/58 (38%) | Kiro
 2026-12-09 | full refresh: migration verified applied, DB seeded, API+auth recorded, decisions closed, blockers re-checked against live DB | Kiro
 2026-12-08 | pointer set to P1.1-T03.4; blockers and environment facts refreshed from AGENTS.md | Claude

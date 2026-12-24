@@ -1,6 +1,6 @@
 # progress.md — Progress Tracker (task level)
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-24_
 Owner of updates: whoever (human or AI agent) completes work. Rules for updating are in `AGENTS.md` Section 6 and Section 7.
 
 Legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⏸ Blocked · ❌ Dropped (with reason)
@@ -713,6 +713,7 @@ Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 2026-12-23 11:40 | P1.1-T13.1 | Lighthouse mobile/desktop baseline recorded for 13 routes; `npm run test` remains blocked by absent test files; no app/backend code changed | Copilot | —
 2026-12-23 11:27 | P1.1-T13.1 | Lighthouse 13.9.1 declared and locked for reproducible audit; installation and measurement pending confirmation | Copilot | —
 2026-12-23 11:27 | P1.1-T13 | User-approved frontend performance task added; mobile and desktop target; backend logic excluded | Copilot | —
+2026-12-24 | P1.1-T13.2 | Deferred charts verified after scrolling; recorded mobile/desktop Lighthouse results and rejected the stricter observer threshold; zero margin restored. T13.2 remains in progress because desktop scores regressed and 100 is unmet; backend unchanged | Copilot | —
 2026-12-17 | P1.1-T12 | Documentation audit: shadcn/ui operational UI expanded beyond the original test console; inventory lint issue fixed | Copilot | f3105b3
 2026-12-17 | P1.1-T12 | Removed empty duplicate Home route, cleared stale Next cache, fixed project lint findings, and reconciled implementation docs | Copilot | —
 2026-12-09 | P1.1-T08 | T08.2 base layout and T08.4 home page done via test console | Kiro | —
