@@ -31,7 +31,7 @@ export function DeferredRender({
           observer.disconnect();
         }
       },
-      { rootMargin: "0px" }
+      { rootMargin: "0px 0px -240px 0px" }
     );
 
     observer.observe(container);
