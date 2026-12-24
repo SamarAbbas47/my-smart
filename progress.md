@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 29/63 | 46% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 2/13 | 30/63 | 48% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -38,16 +38,16 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## P1.1 — Setup and requirements
 **Planned:** Weeks 1–2 (08 Dec – 21 Dec 2026)  
 **Exit / done when:** scope and reporting rules agreed; mock data and import fields defined; account setup started.  
-**Stage status:** 🟨 · **Progress:** 46% (29/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
+**Stage status:** 🟨 · **Progress:** 48% (30/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
 
 ### P1.1-T01 [BE] Create repo, Git, `.env.example`, `.gitignore` (no secrets)
-**Status:** 🟨 · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+**Status:** ✅ · **Started:** 2026-12-08 · **Done:** 2026-12-24 · **Commit / PR:** c94e2d3, 8335767 · **Evidence:** `.env.example`, `.gitignore`, remote `https://github.com/SamarAbbas47/my-smart.git`, secret-history scan`
 
 - [x] P1.1-T01.1 Git repository initialised (reported in AGENTS.md 2026-12-08, verify)
 - [x] P1.1-T01.2 `.gitignore` covers `.env*`, `node_modules`, `.next`
 - [x] P1.1-T01.3 Create `.env.example` with every variable name and NO secrets — done 2026-12-24, placeholder-only environment template added
 - [x] P1.1-T01.4 Confirm no secret is committed (`git log -p` search for keys) — done 2026-12-24, tracked source and full git history returned no common API-key/private-key pattern matches
-- [ ] P1.1-T01.5 First commit and remote (GitHub) — repository has 15 commits and a clean worktree; branch protection rules remain to be confirmed
+- [x] P1.1-T01.5 First commit and remote (GitHub) — done 2026-12-24, origin reachable at `SamarAbbas47/my-smart`; master ahead of origin; branch protection requires GitHub settings confirmation
 
 ### P1.1-T02 [BE] `docker-compose.yml`: Mailpit (UI :8025, SMTP :1025) — Postgres replaced by Supabase
 **Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
