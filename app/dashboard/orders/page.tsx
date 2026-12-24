@@ -1,6 +1,7 @@
 'use client';
 
 import React, { Suspense, useEffect, useState, useCallback, useMemo } from 'react';
+import dynamic from 'next/dynamic';
 import {
   RefreshCw,
   Search,
@@ -12,9 +13,9 @@ import {
   Phone,
   XCircle,
   Loader2,
-  ClipboardList,
 } from 'lucide-react';
 
+import { DeferredRender } from '@/components/deferred-render';
 import {
   Card,
   CardContent,
@@ -22,26 +23,6 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card';
-
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-  type ChartConfig,
-} from '@/components/ui/chart';
-
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  PieChart,
-  Pie,
-  Cell,
-} from 'recharts';
 
 interface OrderItem {
   id: string;
@@ -90,31 +71,51 @@ const statusOptions = [
   'cancelled',
 ];
 
-const lineChartConfig = {
-  orders: {
-    label: 'Orders',
-    color: '#2563eb',
-  },
-} satisfies ChartConfig;
+function OrdersChartsFallback() {
+  return (
+    <section className="grid grid-cols-1 gap-5 xl:grid-cols-5">
+      <Card className="rounded-2xl border-border shadow-sm xl:col-span-3">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base font-bold text-foreground">
+            Order Activity
+          </CardTitle>
+          <CardDescription>Orders received over the last 7 days</CardDescription>
+        </CardHeader>
+        <CardContent className="pt-2">
+          <div
+            aria-hidden="true"
+            className="h-65 w-full animate-pulse rounded-xl bg-muted"
+          />
+        </CardContent>
+      </Card>
 
-const pieChartConfig = {
-  pending: {
-    label: 'Pending',
-    color: '#f59e0b',
-  },
-  confirmed: {
-    label: 'Confirmed',
-    color: '#3b82f6',
-  },
-  completed: {
-    label: 'Completed',
-    color: '#10b981',
-  },
-  cancelled: {
-    label: 'Cancelled',
-    color: '#ef4444',
-  },
-} satisfies ChartConfig;
+      <Card className="rounded-2xl border-border shadow-sm xl:col-span-2">
+        <CardHeader className="pb-1">
+          <CardTitle className="text-base font-bold text-foreground">
+            Order Status Distribution
+          </CardTitle>
+          <CardDescription>
+            Breakdown of currently loaded orders
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div
+            aria-hidden="true"
+            className="h-65 w-full animate-pulse rounded-xl bg-muted"
+          />
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
+
+const OrdersDashboardCharts = dynamic(
+  () =>
+    import('@/components/charts/orders-dashboard-charts').then(
+      (module) => module.OrdersDashboardCharts
+    ),
+  { loading: OrdersChartsFallback }
+);
 
 function StaffOrdersContent() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -478,117 +479,13 @@ function StaffOrdersContent() {
           </Card>
         </section>
 
-        {/* Charts */}
-        <section className="grid grid-cols-1 gap-5 xl:grid-cols-5">
-          <Card className="rounded-2xl border-border shadow-sm xl:col-span-3">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-base font-bold text-foreground">
-                Order Activity
-              </CardTitle>
-              <CardDescription>
-                Orders received over the last 7 days
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent className="pt-2">
-              {today ? (
-                <ChartContainer
-                  config={lineChartConfig}
-                  className="h-65 w-full"
-                >
-                  <LineChart
-                    accessibilityLayer
-                    data={lineChartData}
-                    margin={{ left: 4, right: 12, top: 12, bottom: 0 }}
-                  >
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                    <XAxis
-                      dataKey="date"
-                      tickLine={false}
-                      axisLine={false}
-                      tickMargin={10}
-                      fontSize={12}
-                    />
-                    <YAxis
-                      allowDecimals={false}
-                      tickLine={false}
-                      axisLine={false}
-                      width={30}
-                      fontSize={12}
-                    />
-                    <ChartTooltip
-                      cursor={false}
-                      content={<ChartTooltipContent />}
-                    />
-                    <Line
-                      dataKey="orders"
-                      type="monotone"
-                      stroke="var(--color-orders)"
-                      strokeWidth={3}
-                      dot={{ r: 4, fill: 'var(--color-orders)' }}
-                      activeDot={{ r: 6 }}
-                    />
-                  </LineChart>
-                </ChartContainer>
-              ) : (
-                <div className="h-65 w-full animate-pulse rounded-xl bg-muted" />
-              )}
-            </CardContent>
-          </Card>
-
-          <Card className="rounded-2xl border-border shadow-sm xl:col-span-2">
-            <CardHeader className="pb-1">
-              <CardTitle className="text-base font-bold text-foreground">
-                Order Status Distribution
-              </CardTitle>
-              <CardDescription>
-                Breakdown of currently loaded orders
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent>
-              {today && pieChartData.length > 0 ? (
-                <ChartContainer
-                  config={pieChartConfig}
-                  className="mx-auto h-65 w-full"
-                >
-                  <PieChart>
-                    <ChartTooltip
-                      content={<ChartTooltipContent nameKey="status" />}
-                    />
-                    <Pie
-                      data={pieChartData}
-                      dataKey="count"
-                      nameKey="status"
-                      innerRadius={58}
-                      outerRadius={88}
-                      paddingAngle={4}
-                      strokeWidth={3}
-                    >
-                      {pieChartData.map((entry) => (
-                        <Cell key={entry.status} fill={entry.fill} />
-                      ))}
-                    </Pie>
-                    <ChartLegend
-                      content={<ChartLegendContent nameKey="status" />}
-                      verticalAlign="bottom"
-                    />
-                  </PieChart>
-                </ChartContainer>
-              ) : (
-                <div className="flex h-65 flex-col items-center justify-center text-center">
-                  <ClipboardList className="mb-3 h-10 w-10 text-muted-foreground" />
-                  <p className="text-sm font-semibold text-foreground">
-                    No order data available
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Status distribution will appear here.
-                  </p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </section>
+        <DeferredRender fallback={<OrdersChartsFallback />}>
+          <OrdersDashboardCharts
+            ready={Boolean(today)}
+            lineChartData={lineChartData}
+            pieChartData={pieChartData}
+          />
+        </DeferredRender>
 
         {/* Order status quick summary */}
         <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
