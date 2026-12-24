@@ -4,10 +4,10 @@ _Last updated: 2026-12-23 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.1 (Lighthouse baseline, not started) · next: P1.1-T01.3 remains queued · Since: 2026-12-23 · Blocked: Lighthouse declared; install/run pending user confirmation
+Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.2 (shared frontend payload) · next: P1.1-T01.3 remains queued · Since: 2026-12-23 · Blocked: no for Lighthouse-based FE work; project-wide test suite still absent
 ```
-**Last completed (2026-12-23):** read-only performance audit and successful production build; browser smoke-tested the 13 app routes. The integrated browser did not provide reliable Lighthouse scores, so no score is claimed.
-**Next up:** obtain approval to install Lighthouse, then run P1.1-T13.1 reproducible mobile/desktop baseline; P1.1-T01.3 `.env.example` remains queued.
+**Last completed (2026-12-23):** P1.1-T13.1 mobile/desktop Lighthouse baseline for all 13 app routes, recorded in `docs/evidence/performance-baseline-2026-12-23.md`.
+**Next up:** P1.1-T13.2 front-end-only work; user approved Lighthouse, lint and typecheck validation while the existing Vitest no-tests blocker remains open. P1.1-T01.3 `.env.example` remains queued.
 
 ## Snapshot
 | Item | Value |
@@ -15,8 +15,8 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.1 (Lighthouse baseline, not s
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 22/63 subtasks ≈ 35% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~3.3% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 23/63 subtasks ≈ 37% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Phase I overall | ~3.5% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
@@ -37,18 +37,17 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.1 (Lighthouse baseline, not s
 | Worker | not added |
 | Test files | none yet (Vitest 3 configured in `package.json`) |
 | `.env.example` | missing |
-| Git | 15 commits on `HEAD`; documentation updates pending (2026-12-23) |
+| Git | HEAD `3fc1009` contains the Lighthouse dependency/task update; baseline evidence and follow-up tracking are uncommitted |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
 |---|---|---|---|---|---|
 | 1 | `DIRECT_URL` (session pooler, port 5432) unreachable — `prisma migrate status` fails P1001; transaction pooler works | 2026-12-09 | future migrations via CLI | dev | check Supabase project status / pooler host+port in `DIRECT_URL` |
-| 2 | Automated test suite is absent | 2026-12-17 | Definition of Done and acceptance evidence | dev | add Vitest coverage for critical helpers/routes |
+| 2 | Automated test suite is absent; `npm run test` exits 1 with "No test files found" | 2026-12-17 | Project-wide test gate and acceptance evidence | dev | Add Vitest coverage separately; user approved Lighthouse-based FE work while this stays open |
 | 3 | WhatsApp Business / Meta account not requested | 2026-12-08 | P1.2-T02, M5 | dev | P1.1-T10 |
 | 4 | JazzCash sandbox access not requested | 2026-12-08 | P1.2-T04, M6 | dev | P1.1-T10 |
 | 5 | Real store data format unknown | 2026-12-08 | M3 import, P1.11 | dev | P1.1-T09 |
 | 6 | Reporting rules/installment eligibility not confirmed by store | 2026-12-08 | M7, M8 | dev | P1.1-T09 |
-| 7 | Lighthouse is declared as a dev dependency but is not installed | 2026-12-23 | Cannot reproduce or verify the requested score yet | dev | Ask before installing and running the local audit |
 
 ## Open decisions
 | Decision | Options | Needed by |
@@ -57,6 +56,7 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.1 (Lighthouse baseline, not s
 | Monthly spending ceiling, request limits | not decided | Week 3 |
 | Gemini model | after multilingual benchmark | Week 3–9 |
 | Weekly hours available | plan needs about 38–40 h/week | Week 1 |
+| Performance test gate | Add focused Lighthouse regression test(s) or first establish project Vitest suite | Before P1.1-T13.2 |
 
 ## Decisions made
 - Client store: Shahmeer Electronics (Mr. Tayyab Shamsher, Bhagtanwala, Sargodha).
@@ -65,7 +65,8 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.1 (Lighthouse baseline, not s
 - **Authentication: Auth.js v5 credentials provider with Prisma profiles, bcrypt and JWT sessions — implemented 2026-12-17.**
 - **Prisma major: 7.10.1 with `@prisma/adapter-pg` driver adapter in `lib/prisma.ts` — open item closed 2026-12-09.**
 - **UI library: shadcn/ui (new-york, neutral, Tailwind v4) — decided 2026-12-09; CLI init not usable in this shell, files hand-created from official source.**
-- **2026-12-23:** Lighthouse 13.9.1 selected as a dev-only audit tool; added to `package.json` and lockfile with user approval. Package installation and execution are still awaiting confirmation.
+- **2026-12-23:** Lighthouse 13.9.1 selected as a dev-only audit tool; added to `package.json` and lockfile with user approval, then installed with separate approval. Baseline measured locally for 13 routes in mobile and desktop modes.
+- **2026-12-23:** User approved continuing front-end performance work using Lighthouse, lint and typecheck validation while the pre-existing `npm run test` no-files blocker remains open.
 - Solo developer plan; module order in `phases.md`; handover Week 23.
 - Automated reminders are Phase I; Phase II is voice only.
 - Week 1 = 2026-12-08.
@@ -81,6 +82,7 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.1 (Lighthouse baseline, not s
 | 2026-12-09 | Supabase replaces local Docker Postgres; P1.1-T02 scope reduced to Mailpit only | dev (log-only) |
 | 2026-12-09 | Seed data loaded directly into DB without a repo script; P1.1-T06.6 remains open | dev (log-only) |
 | 2026-12-23 | Added user-approved P1.1-T13 performance task and prioritized it ahead of P1.1-T01.3; frontend only, no backend changes | user |
+| 2026-12-23 | Continue Lighthouse-based frontend optimization while `npm run test` remains blocked by absent project test files | user |
 
 ## Risks (top)
 | Risk | Mitigation |
@@ -101,6 +103,8 @@ Stage: P1.1 · Task: P1.1-T13 · Subtask: P1.1-T13.1 (Lighthouse baseline, not s
 
 ## Change log of this file (newest first)
 ```
+2026-12-23 | P1.1-T13.1 | Baseline subtask completed with all-route Lighthouse evidence; proceed with FE work under user-approved test-gate deviation | Copilot | —
+2026-12-23 | P1.1-T13.1 | 13-route Lighthouse baseline saved; tests, lint, typecheck results recorded; no app/backend code changed | Copilot | —
 2026-12-23 | P1.1-T13.1 | Lighthouse 13.9.1 declared and locked for repeatable audits; installation/run still pending user confirmation | Copilot | —
 2026-12-23 | P1.1-T13 | User-approved frontend performance scope and mobile/desktop target recorded; no source code changed | Copilot | —
 2026-12-09 | frontend test console (shadcn/ui) recorded: 7 pages, live smoke test, Kiro skill; T12 added; progress 22/58 (38%) | Kiro
