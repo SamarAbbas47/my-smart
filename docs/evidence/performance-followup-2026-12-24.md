@@ -26,6 +26,7 @@ Authenticated browser smoke checks confirmed that chart SVGs are absent at the t
 
 ## Validation
 
-- Production build: passed with the tested threshold; rebuild after restoring zero margin is pending.
-- Lint and typecheck: run after the final threshold is restored.
+- Production build after restoring zero margin: passed.
+- `npm run lint`: passed with 3 existing warnings (two catalog `<img>` warnings and one orders hook-dependency warning).
+- `npm run typecheck`: passed.
 - `npm run test`: existing blocker; the repository has no Vitest test files.
