@@ -6,7 +6,7 @@ _Last updated: 2026-12-24 · Update rules: `AGENTS.md` Section 6.6_
 ```
 Stage: P1.1 · Task: P1.1-T01 · Subtask: P1.1-T01.4 (secret-history check) · next: P1.1-T01.5 · Since: 2026-12-24 · Blocked: no
 ```
-**Last completed (2026-12-24):** P1.1-T13 performance task completed with measured 13-route evidence; the remaining Lighthouse gaps were accepted by the user.
+**Last completed (2026-12-24):** P1.1-T01.3 placeholder `.env.example` created; P1.1-T13 performance evidence was completed and remaining Lighthouse gaps accepted by the user.
 **Next up:** P1.1-T01.4 secret-history check, then P1.1-T01.5 remote/branch protection confirmation. Existing Vitest no-tests blocker remains open.
 
 ## Snapshot
