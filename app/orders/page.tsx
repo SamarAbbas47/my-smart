@@ -40,7 +40,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { api, formatPkr, unauthorizedHint } from "@/lib/api-client";
-import { clampPage, getAdjacentPage } from "@/lib/pagination";
+import {
+  clampPage,
+  getAdjacentPage,
+  getPaginationItems,
+} from "@/lib/pagination";
 
 interface StoreOrder {
   id: string;
@@ -1006,10 +1010,16 @@ export default function OrdersPage() {
                       <ChevronLeft className="mr-1 h-4 w-4" />
                       Prev
                     </Button>
-                    {Array.from(
-                      { length: totalOrderPages },
-                      (_, idx) => idx + 1
-                    ).map((pageNum) => (
+                    {getPaginationItems(safeOrdersPage, totalOrderPages).map(
+                      (pageNum, index) =>
+                        pageNum === "ellipsis" ? (
+                          <span
+                            key={`orders-ellipsis-${index}`}
+                            className="px-1 text-xs text-muted-foreground"
+                          >
+                            …
+                          </span>
+                        ) : (
                       <Button
                         key={pageNum}
                         type="button"
@@ -1018,11 +1028,15 @@ export default function OrdersPage() {
                         }
                         size="sm"
                         onClick={() => setOrdersPage(pageNum)}
+                        aria-current={
+                          pageNum === safeOrdersPage ? "page" : undefined
+                        }
                         className="h-8 w-8 rounded-lg p-0 text-xs"
                       >
                         {pageNum}
                       </Button>
-                    ))}
+                        )
+                    )}
                     <Button
                       type="button"
                       variant="outline"
@@ -1171,10 +1185,16 @@ export default function OrdersPage() {
                       <ChevronLeft className="mr-1 h-4 w-4" />
                       Prev
                     </Button>
-                    {Array.from(
-                      { length: totalPlanPages },
-                      (_, idx) => idx + 1
-                    ).map((pageNum) => (
+                    {getPaginationItems(safePlansPage, totalPlanPages).map(
+                      (pageNum, index) =>
+                        pageNum === "ellipsis" ? (
+                          <span
+                            key={`plans-ellipsis-${index}`}
+                            className="px-1 text-xs text-muted-foreground"
+                          >
+                            …
+                          </span>
+                        ) : (
                       <Button
                         key={pageNum}
                         type="button"
@@ -1183,11 +1203,15 @@ export default function OrdersPage() {
                         }
                         size="sm"
                         onClick={() => setPlansPage(pageNum)}
+                        aria-current={
+                          pageNum === safePlansPage ? "page" : undefined
+                        }
                         className="h-8 w-8 rounded-lg p-0 text-xs"
                       >
                         {pageNum}
                       </Button>
-                    ))}
+                        )
+                    )}
                     <Button
                       type="button"
                       variant="outline"

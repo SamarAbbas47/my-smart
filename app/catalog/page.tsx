@@ -38,6 +38,11 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import {
+  clampPage,
+  getAdjacentPage,
+  getPaginationItems,
+} from '@/lib/pagination';
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -172,22 +177,6 @@ function renderSpecsEntries(
     ]);
   }
   return [];
-}
-
-function getPageNumbers(currentPage: number, totalPages: number): Array<number | 'ellipsis'> {
-  if (totalPages <= 7) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-  const pages: Array<number | 'ellipsis'> = [1];
-  const start = Math.max(2, currentPage - 1);
-  const end = Math.min(totalPages - 1, currentPage + 1);
-
-  if (start > 2) pages.push('ellipsis');
-  for (let i = start; i <= end; i++) pages.push(i);
-  if (end < totalPages - 1) pages.push('ellipsis');
-
-  pages.push(totalPages);
-  return pages;
 }
 
 // --- Filter Sidebar Content (reused in Desktop & Mobile Sheet) ---
@@ -589,7 +578,7 @@ export default function ElectronicsCatalogPage() {
 
   // Pagination slice
   const totalPages = Math.max(1, Math.ceil(sortedProducts.length / ITEMS_PER_PAGE));
-  const safePage = Math.min(currentPage, totalPages);
+  const safePage = clampPage(currentPage, totalPages);
   const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
   const paginatedProducts = useMemo(
     () => sortedProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE),
@@ -627,8 +616,7 @@ export default function ElectronicsCatalogPage() {
   };
 
   const goToPage = (page: number) => {
-    const clamped = Math.max(1, Math.min(totalPages, page));
-    setCurrentPage(clamped);
+    setCurrentPage(clampPage(page, totalPages));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -970,14 +958,16 @@ export default function ElectronicsCatalogPage() {
                         variant="outline"
                         size="sm"
                         disabled={safePage <= 1}
-                        onClick={() => goToPage(safePage - 1)}
+                        onClick={() =>
+                          goToPage(getAdjacentPage(currentPage, totalPages, -1))
+                        }
                         className="h-8 rounded-lg px-2.5"
                       >
                         <ChevronLeft className="mr-1 h-4 w-4" />
                         <span className="hidden sm:inline">Previous</span>
                       </Button>
 
-                      {getPageNumbers(safePage, totalPages).map((item, idx) =>
+                      {getPaginationItems(safePage, totalPages).map((item, idx) =>
                         item === 'ellipsis' ? (
                           <span
                             key={`ellipsis-${idx}`}
@@ -1005,7 +995,9 @@ export default function ElectronicsCatalogPage() {
                         variant="outline"
                         size="sm"
                         disabled={safePage >= totalPages}
-                        onClick={() => goToPage(safePage + 1)}
+                        onClick={() =>
+                          goToPage(getAdjacentPage(currentPage, totalPages, 1))
+                        }
                         className="h-8 rounded-lg px-2.5"
                       >
                         <span className="hidden sm:inline">Next</span>

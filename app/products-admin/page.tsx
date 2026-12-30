@@ -38,6 +38,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { api, formatPkr, unauthorizedHint } from "@/lib/api-client";
+import {
+  clampPage,
+  getAdjacentPage,
+  getPaginationItems,
+} from "@/lib/pagination";
 
 interface AdminProduct {
   id: string;
@@ -450,27 +455,16 @@ export default function ProductsAdminPage() {
     1,
     Math.ceil(filteredProducts.length / PRODUCTS_PAGE_SIZE)
   );
-  const safePage = Math.min(page, totalPages);
+  const safePage = clampPage(page, totalPages);
   const paginatedProducts = useMemo(() => {
     const start = (safePage - 1) * PRODUCTS_PAGE_SIZE;
     return filteredProducts.slice(start, start + PRODUCTS_PAGE_SIZE);
   }, [filteredProducts, safePage]);
 
-  const pageNumbers = useMemo(() => {
-    const pages: (number | "...")[] = [];
-    if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      pages.push(1);
-      if (safePage > 3) pages.push("...");
-      const start = Math.max(2, safePage - 1);
-      const end = Math.min(totalPages - 1, safePage + 1);
-      for (let i = start; i <= end; i++) pages.push(i);
-      if (safePage < totalPages - 2) pages.push("...");
-      pages.push(totalPages);
-    }
-    return pages;
-  }, [totalPages, safePage]);
+  const pageNumbers = useMemo(
+    () => getPaginationItems(safePage, totalPages),
+    [totalPages, safePage]
+  );
 
   const totalVariants = useMemo(
     () => products.reduce((acc, p) => acc + p.variants.length, 0),
@@ -836,14 +830,18 @@ export default function ProductsAdminPage() {
                     variant="outline"
                     size="sm"
                     disabled={safePage <= 1}
-                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    onClick={() =>
+                      setPage((current) =>
+                        getAdjacentPage(current, totalPages, -1)
+                      )
+                    }
                     className="h-8 rounded-lg"
                   >
                     <ChevronLeft className="mr-1 h-4 w-4" />
                     Prev
                   </Button>
                   {pageNumbers.map((item, idx) =>
-                    item === "..." ? (
+                    item === "ellipsis" ? (
                       <span
                         key={`ellipsis-${idx}`}
                         className="px-1 text-xs text-muted-foreground"
@@ -857,6 +855,7 @@ export default function ProductsAdminPage() {
                         variant={item === safePage ? "default" : "outline"}
                         size="sm"
                         onClick={() => setPage(item)}
+                        aria-current={item === safePage ? "page" : undefined}
                         className="h-8 min-w-8 rounded-lg px-2 text-xs"
                       >
                         {item}
@@ -868,7 +867,11 @@ export default function ProductsAdminPage() {
                     variant="outline"
                     size="sm"
                     disabled={safePage >= totalPages}
-                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    onClick={() =>
+                      setPage((current) =>
+                        getAdjacentPage(current, totalPages, 1)
+                      )
+                    }
                     className="h-8 rounded-lg"
                   >
                     Next

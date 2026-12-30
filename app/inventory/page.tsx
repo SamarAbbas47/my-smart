@@ -13,6 +13,11 @@ import { DeferredRender } from '@/components/deferred-render';
 import {
   Card, CardContent, CardDescription, CardHeader, CardTitle,
 } from '@/components/ui/card';
+import {
+  clampPage,
+  getAdjacentPage,
+  getPaginationItems,
+} from '@/lib/pagination';
 
 type Category = { id: string; name: string; slug: string };
 type Brand = { id: string; name: string; slug: string };
@@ -292,10 +297,11 @@ export default function InventoryPage() {
   }, [enrichedProducts, search, categoryFilter, brandFilter, stockFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const safePage = clampPage(page, totalPages);
 
   const currentProducts = filteredProducts.slice(
-    (page - 1) * PAGE_SIZE,
-    page * PAGE_SIZE
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
   );
 
   const categoryChart = useMemo(() => {
@@ -712,7 +718,7 @@ export default function InventoryPage() {
               </p>
             </div>
             <span className="rounded-lg bg-muted px-3 py-1.5 text-xs font-semibold text-primary">
-              Page {page} of {totalPages}
+              Page {safePage} of {totalPages}
             </span>
           </div>
 
@@ -851,48 +857,55 @@ export default function InventoryPage() {
             <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row">
               <p className="text-sm text-muted-foreground">
                 Showing{' '}
-                <strong>{(page - 1) * PAGE_SIZE + 1}</strong>
+                <strong>{(safePage - 1) * PAGE_SIZE + 1}</strong>
                 {' '}to{' '}
-                <strong>{Math.min(page * PAGE_SIZE, filteredProducts.length)}</strong>
+                <strong>{Math.min(safePage * PAGE_SIZE, filteredProducts.length)}</strong>
                 {' '}of <strong>{filteredProducts.length}</strong> products
               </p>
 
               <div className="flex items-center gap-2">
                 <button
-                  disabled={page <= 1}
-                  onClick={() => setPage((current) => Math.max(1, current - 1))}
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() =>
+                    setPage((current) => getAdjacentPage(current, totalPages, -1))
+                  }
                   className="inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-semibold text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft className="h-4 w-4" /> Previous
                 </button>
 
-                {Array.from({ length: totalPages }, (_, index) => index + 1)
-                  .filter((pageNumber) =>
-                    pageNumber === 1 ||
-                    pageNumber === totalPages ||
-                    Math.abs(pageNumber - page) <= 1
-                  )
-                  .map((pageNumber, index, visiblePages) => (
-                    <span key={pageNumber} className="contents">
-                      {index > 0 && visiblePages[index - 1] !== pageNumber - 1 && (
-                        <span className="px-1 text-muted-foreground">…</span>
-                      )}
-                      <button
-                        onClick={() => setPage(pageNumber)}
-                        className={`h-9 min-w-9 rounded-lg px-2 text-sm font-semibold ${
-                          page === pageNumber
-                            ? 'bg-primary text-primary-foreground'
-                            : 'border border-border text-foreground hover:bg-muted'
-                        }`}
-                      >
-                        {pageNumber}
-                      </button>
+                {getPaginationItems(safePage, totalPages).map((item, index) =>
+                  item === 'ellipsis' ? (
+                    <span
+                      key={`ellipsis-${index}`}
+                      className="px-1 text-muted-foreground"
+                    >
+                      …
                     </span>
-                  ))}
+                  ) : (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setPage(item)}
+                      aria-current={safePage === item ? 'page' : undefined}
+                      className={`h-9 min-w-9 rounded-lg px-2 text-sm font-semibold ${
+                        safePage === item
+                          ? 'bg-primary text-primary-foreground'
+                          : 'border border-border text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  )
+                )}
 
                 <button
-                  disabled={page >= totalPages}
-                  onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() =>
+                    setPage((current) => getAdjacentPage(current, totalPages, 1))
+                  }
                   className="inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-semibold text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next <ChevronRight className="h-4 w-4" />

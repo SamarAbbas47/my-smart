@@ -9,6 +9,7 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 **Last completed (2026-12-30):** P1.1-T07 complete; expected report totals recorded for analytics tests.
 **Last completed (2026-12-30):** P1.1-T08.4 existing home page and all linked service/team routes returned HTTP 200; no UI recreation.
 **Last completed (2026-12-30):** P1.1-T15.1 named owner/staff profiles read from `.env.local`; 45 tests, lint and typecheck pass.
+**Last completed (2026-12-30):** P1.1-T16.1 standardized pagination across five list pages; 47 tests, lint, typecheck and production build pass.
 **Last completed (2026-12-30):** P1.1-T14.1 orders and installment pagination corrected; 43 tests, lint and typecheck pass.
 **Last completed (2026-12-30):** P1.1-T09.1 store-meeting question checklist prepared.
 **Next up:** P1.1-T09.2 hold the store meeting once externally scheduled. WhatsApp implementation remains deferred.
@@ -19,7 +20,7 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 52/65 subtasks = 80.0% (see `progress.md` Dashboard; includes unplanned tasks T11–T15) |
+| Stage progress | 53/66 subtasks ≈ 80.3% (see `progress.md` Dashboard; includes unplanned tasks T11–T16) |
 | Phase I overall | ~7.0% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
@@ -70,6 +71,7 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 - **2026-12-23:** Lighthouse 13.9.1 selected as a dev-only audit tool; added to `package.json` and lockfile with user approval, then installed with separate approval. Baseline measured locally for 13 routes in mobile and desktop modes.
 - **2026-12-24:** Authenticated smoke checks confirmed deferred charts render after scrolling. A stricter observer threshold had lower single-run Lighthouse scores and was reverted to zero margin; results are in `docs/evidence/performance-followup-2026-12-24.md`. Backend unchanged.
 - **2026-12-30:** User-requested named seed identities read from ignored `.env.local`; their phone-number demo passwords are bcrypt-hashed, and the seed remains blocked in production. Phone-number passwords are weak and must not be used for production accounts.
+- **2026-12-30:** Existing paginated lists share `lib/pagination.ts` for page clamping, adjacent-page navigation, and bounded page-number controls.
 - **2026-12-23:** User approved continuing front-end performance work using Lighthouse, lint and typecheck validation while the pre-existing `npm run test` no-files blocker remains open.
 - Solo developer plan; module order in `phases.md`; handover Week 23.
 - Automated reminders are Phase I; Phase II is voice only.
@@ -89,6 +91,7 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 | 2026-12-23 | Continue Lighthouse-based frontend optimization while `npm run test` remains blocked by absent project test files | user |
 | 2026-12-30 | Added and completed user-requested P1.1-T14 focused pagination correction while P1.1-T09.2 waits on an external store meeting | user |
 | 2026-12-30 | Added user-requested P1.1-T15 for environment-backed owner/staff profiles; contact details stay local and phone-based demo passwords are hashed | user |
+| 2026-12-30 | Added user-requested P1.1-T16 to standardize all existing project pagination after the focused orders-page fix proved insufficient | user |
 
 ## Risks (top)
 | Risk | Mitigation |
@@ -110,6 +113,8 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 ## Change log of this file (newest first)
 ```
 2026-12-30 | P1.1-T14 | User-requested orders/installments pagination fix added as a focused task; current pointer moved off external meeting | Copilot | —
+2026-12-30 | P1.1-T16.1 | Standardized project pagination across catalog, inventory, products-admin, staff orders, and orders/installments; full validation passed | Copilot | —
+2026-12-30 | P1.1-T16 | Started project-wide pagination correction after reviewing catalog, inventory, product admin, orders and installment flows | Copilot | —
 2026-12-30 | P1.1-T15.1 | Added environment-backed named owner/staff profiles; personal contact data remains outside tracked source; full checks pass | Copilot | —
 2026-12-30 | P1.1-T15 | Started environment-backed named owner/staff seed profile update; personal contact data remains outside tracked source | Copilot | —
 2026-12-30 | P1.1-T14.1 | Corrected stale-page navigation for both orders and installment tables; regression tests, full suite, lint and typecheck pass | Copilot | —

@@ -13,6 +13,8 @@ import {
   Phone,
   XCircle,
   Loader2,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 import { DeferredRender } from '@/components/deferred-render';
@@ -23,6 +25,11 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card';
+import {
+  clampPage,
+  getAdjacentPage,
+  getPaginationItems,
+} from '@/lib/pagination';
 
 interface OrderItem {
   id: string;
@@ -62,6 +69,8 @@ interface StorePatchResponse {
   order?: Order;
   error?: string;
 }
+
+const STAFF_ORDERS_PAGE_SIZE = 6;
 
 const statusOptions = [
   'all',
@@ -123,6 +132,7 @@ function StaffOrdersContent() {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [ordersPage, setOrdersPage] = useState(1);
   const [today, setToday] = useState<Date | null>(null);
   const [toast, setToast] = useState<{
     type: 'success' | 'error';
@@ -268,6 +278,16 @@ function StaffOrdersContent() {
       setUpdatingId(null);
     }
   };
+
+  const totalOrderPages = Math.max(
+    1,
+    Math.ceil(orders.length / STAFF_ORDERS_PAGE_SIZE)
+  );
+  const safeOrdersPage = clampPage(ordersPage, totalOrderPages);
+  const paginatedOrders = useMemo(() => {
+    const start = (safeOrdersPage - 1) * STAFF_ORDERS_PAGE_SIZE;
+    return orders.slice(start, start + STAFF_ORDERS_PAGE_SIZE);
+  }, [orders, safeOrdersPage]);
 
   // Analytics are calculated from the orders returned by the existing API.
   const analytics = useMemo(() => {
@@ -526,6 +546,7 @@ function StaffOrdersContent() {
                 value={searchQuery}
                 onChange={(e) => {
                   setLoading(true);
+                  setOrdersPage(1);
                   setSearchQuery(e.target.value);
                 }}
                 className="h-11 w-full rounded-xl border border-border bg-muted pl-10 pr-4 text-sm outline-none transition placeholder:text-muted-foreground focus:border-primary/30 focus:bg-card focus:ring-4 focus:ring-ring/10"
@@ -539,6 +560,7 @@ function StaffOrdersContent() {
                 key={tab}
                 onClick={() => {
                   setLoading(true);
+                 setOrdersPage(1);
                   setStatusFilter(tab);
                 }}
                 className={`shrink-0 rounded-lg px-4 py-2 text-sm font-semibold capitalize transition ${
@@ -588,6 +610,7 @@ function StaffOrdersContent() {
               </p>
               <button
                 onClick={() => {
+                  setOrdersPage(1);
                   setStatusFilter('all');
                   setSearchQuery('');
                   setLoading(true);
@@ -614,7 +637,7 @@ function StaffOrdersContent() {
                 </thead>
 
                 <tbody className="divide-y divide-slate-100 text-sm">
-                  {orders.map((order) => (
+                  {paginatedOrders.map((order) => (
                     <tr
                       key={order.id}
                       className={`transition hover:bg-muted/40 ${
@@ -752,6 +775,77 @@ function StaffOrdersContent() {
             </div>
           )}
         </Card>
+
+        {totalOrderPages > 1 && (
+          <nav
+            aria-label="Staff orders pagination"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3"
+          >
+            <span className="text-xs text-muted-foreground">
+              Showing {(safeOrdersPage - 1) * STAFF_ORDERS_PAGE_SIZE + 1}–
+              {Math.min(
+                safeOrdersPage * STAFF_ORDERS_PAGE_SIZE,
+                orders.length
+              )}{" "}
+              of {orders.length}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={safeOrdersPage <= 1}
+                onClick={() =>
+                  setOrdersPage((page) =>
+                    getAdjacentPage(page, totalOrderPages, -1)
+                  )
+                }
+                className="inline-flex h-8 items-center rounded-lg border border-border px-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronLeft className="mr-1 h-4 w-4" />
+                Prev
+              </button>
+              {getPaginationItems(safeOrdersPage, totalOrderPages).map(
+                (pageNumber, index) =>
+                  pageNumber === "ellipsis" ? (
+                    <span
+                      key={`staff-orders-ellipsis-${index}`}
+                      className="px-1 text-xs text-muted-foreground"
+                    >
+                      …
+                    </span>
+                  ) : (
+                    <button
+                      key={pageNumber}
+                      type="button"
+                      onClick={() => setOrdersPage(pageNumber)}
+                      aria-current={
+                        pageNumber === safeOrdersPage ? "page" : undefined
+                      }
+                      className={`h-8 min-w-8 rounded-lg px-2 text-xs ${
+                        pageNumber === safeOrdersPage
+                          ? "bg-primary text-primary-foreground"
+                          : "border border-border text-foreground"
+                      }`}
+                    >
+                      {pageNumber}
+                    </button>
+                  )
+              )}
+              <button
+                type="button"
+                disabled={safeOrdersPage >= totalOrderPages}
+                onClick={() =>
+                  setOrdersPage((page) =>
+                    getAdjacentPage(page, totalOrderPages, 1)
+                  )
+                }
+                className="inline-flex h-8 items-center rounded-lg border border-border px-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next
+                <ChevronRight className="ml-1 h-4 w-4" />
+              </button>
+            </div>
+          </nav>
+        )}
 
         <p className="pb-2 text-center text-xs text-muted-foreground">
           Shahmeer Electronics · Staff Order Management

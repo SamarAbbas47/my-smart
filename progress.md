@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 9/15 | 52/65 | 80.0% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 10/16 | 53/66 | 80.3% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -182,6 +182,16 @@ _Reason: the user requested Samar Abbas as owner and Ayesha Naz/Areeba Fatima as
 **Tests:** focused profile/role and password-hash tests; `npm run test`, `npm run lint`, and `npm run typecheck`.
 
 - [x] P1.1-T15.1 Add env-backed owner/staff profiles, bcrypt phone-based passwords, and regression coverage — done 2026-12-30
+
+### P1.1-T16 [FE] *(user-requested, added 2026-12-30)* Correct pagination across the project
+**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** — · **Evidence:** `lib/pagination.test.ts` (5 cases); 5 paginated routes use shared controls; `npm run test` (47 tests), `npm run lint`, `npm run typecheck`, `npm run build`
+
+_Reason: the user reported the earlier focused fix was insufficient and requested pagination corrected throughout the project._
+
+**Done when:** every existing paginated page uses clamped page state, bounded page-number controls, and consistent navigation behavior.
+**Tests:** focused shared pagination cases; `npm run test`, `npm run lint`, and `npm run typecheck`.
+
+- [x] P1.1-T16.1 Standardize catalog, inventory, products-admin, staff orders, orders, and installment pagination — done 2026-12-30
 
 ---
 
@@ -729,6 +739,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 23:11 | P1.1-T16.1 | Standardized five paginated pages with clamped state and compact controls; 47 tests, lint, typecheck and build pass | Copilot | —
 2026-12-30 22:59 | P1.1-T15.1 | Added local-env Samar owner and Ayesha/Areeba staff seed profiles; phone passwords bcrypt-hashed, no contact details in tracked source | Copilot | —
 2026-12-30 22:44 | P1.1-T14.1 | Fixed stale-page navigation for orders and installment plans; 3 regression tests, full test suite, lint and typecheck pass | Copilot | —
 2026-12-30 16:43 | P1.1-T09.1 | Prepared consolidated store-meeting checklist for reporting, installments, CSV, delivery and policies | Copilot | e1f8711
