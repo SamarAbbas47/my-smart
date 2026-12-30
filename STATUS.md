@@ -1,13 +1,13 @@
 # status.md — Current Status
 
-_Last updated: 2026-12-24 · Update rules: `AGENTS.md` Section 6.6_
+_Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T04 · Subtask: P1.1-T04.2 (Karachi time helpers) · next: P1.1-T04.3 · Since: 2026-12-24 · Blocked: no
+Stage: P1.1 · Task: P1.1-T05 · Subtask: P1.1-T05.2 (Brevo email wrapper) · next: P1.1-T05.3 · Since: 2026-12-30 · Blocked: no
 ```
-**Last completed (2026-12-24):** P1.1-T04.1 money/Decimal helpers added; 6 Vitest money tests pass.
-**Next up:** P1.1-T04.2 add Asia/Karachi day/month and UTC-store helpers. Existing Vitest test suite is now established with one test file.
+**Last completed (2026-12-30):** P1.1-T05.1 Zod-validated server environment module and 2 tests pass.
+**Next up:** P1.1-T05.2 add the shared email wrapper `sendEmail()` with provider selection.
 
 ## Snapshot
 | Item | Value |
@@ -15,8 +15,8 @@ Stage: P1.1 · Task: P1.1-T04 · Subtask: P1.1-T04.2 (Karachi time helpers) · n
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 36/63 subtasks ≈ 57% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~4.9% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 41/63 subtasks ≈ 65.1% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Phase I overall | ~5.7% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
@@ -35,19 +35,18 @@ Stage: P1.1 · Task: P1.1-T04 · Subtask: P1.1-T04.2 (Karachi time helpers) · n
 | Frontend | shadcn/ui operational console: home, chat, health, catalog, products, inventory, orders, staff order verification, audit and spike pages; login and checkout pages are also present |
 | Docker Compose / Mailpit | removed; PostgreSQL remains hosted on Supabase |
 | Worker | not added |
-| Test files | none yet (Vitest 3 configured in `package.json`) |
-| `.env.example` | missing |
-| Git | HEAD `3fc1009` contains the Lighthouse dependency/task update; baseline evidence and follow-up tracking are uncommitted |
+| Test files | 2 Vitest files (`src/lib/money.test.ts`, `src/lib/time.test.ts`); 13 tests pass |
+| `.env.example` | exists with placeholder-only values |
+| Git | P1.1-T05.1 committed as `3ad8949`; working tree clean |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
 |---|---|---|---|---|---|
 | 1 | `DIRECT_URL` (session pooler, port 5432) unreachable — `prisma migrate status` fails P1001; transaction pooler works | 2026-12-09 | future migrations via CLI | dev | check Supabase project status / pooler host+port in `DIRECT_URL` |
-| 2 | Automated test suite is absent; `npm run test` exits 1 with "No test files found" | 2026-12-17 | Project-wide test gate and acceptance evidence | dev | Add Vitest coverage separately; user approved Lighthouse-based FE work while this stays open |
-| 3 | WhatsApp Business / Meta account not requested | 2026-12-08 | P1.2-T02, M5 | dev | P1.1-T10 |
-| 4 | JazzCash sandbox access not requested | 2026-12-08 | P1.2-T04, M6 | dev | P1.1-T10 |
-| 5 | Real store data format unknown | 2026-12-08 | M3 import, P1.11 | dev | P1.1-T09 |
-| 6 | Reporting rules/installment eligibility not confirmed by store | 2026-12-08 | M7, M8 | dev | P1.1-T09 |
+| 2 | WhatsApp Business / Meta account not requested | 2026-12-08 | P1.2-T02, M5 | dev | P1.1-T10 |
+| 3 | JazzCash sandbox access not requested | 2026-12-08 | P1.2-T04, M6 | dev | P1.1-T10 |
+| 4 | Real store data format unknown | 2026-12-08 | M3 import, P1.11 | dev | P1.1-T09 |
+| 5 | Reporting rules/installment eligibility not confirmed by store | 2026-12-08 | M7, M8 | dev | P1.1-T09 |
 
 ## Open decisions
 | Decision | Options | Needed by |
@@ -56,7 +55,6 @@ Stage: P1.1 · Task: P1.1-T04 · Subtask: P1.1-T04.2 (Karachi time helpers) · n
 | Monthly spending ceiling, request limits | not decided | Week 3 |
 | Gemini model | after multilingual benchmark | Week 3–9 |
 | Weekly hours available | plan needs about 38–40 h/week | Week 1 |
-| Performance test gate | Add focused Lighthouse regression test(s) or first establish project Vitest suite | Before P1.1-T13.2 |
 
 ## Decisions made
 - Client store: Shahmeer Electronics (Mr. Tayyab Shamsher, Bhagtanwala, Sargodha).
@@ -104,6 +102,7 @@ Stage: P1.1 · Task: P1.1-T04 · Subtask: P1.1-T04.2 (Karachi time helpers) · n
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T05.1 | Added Zod server environment validation and tests; moved pointer to P1.1-T05.2 | Copilot | —
 2026-12-23 | P1.1-T13.1 | Baseline subtask completed with all-route Lighthouse evidence; proceed with FE work under user-approved test-gate deviation | Copilot | —
 2026-12-23 | P1.1-T13.1 | 13-route Lighthouse baseline saved; tests, lint, typecheck results recorded; no app/backend code changed | Copilot | —
 2026-12-23 | P1.1-T13.1 | Lighthouse 13.9.1 declared and locked for repeatable audits; installation/run still pending user confirmation | Copilot | —
