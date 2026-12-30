@@ -79,7 +79,7 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 - [x] P1.1-T04.5 `npm run test` passes with these tests — done 2026-12-30, 2 test files / 13 tests green
 
 ### P1.1-T05 [BE] Email wrapper `src/lib/email`: Brevo API/SMTP
-**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 409f8e1, f06c600, a3ab341 · **Evidence:** `src/lib/env.test.ts`, `src/lib/email/index.test.ts`, `lib/mailer.test.ts` (21 tests green); `npm run test`, `npm run lint`, `npm run typecheck`
+**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 409f8e1, f06c600, a3ab341, 1036983 · **Evidence:** `src/lib/env.test.ts`, `src/lib/email/index.test.ts`, `lib/mailer.test.ts`, `app/api/send-email/route.test.ts` (24 tests green); `npm run test`, `npm run lint`, `npm run typecheck`
 
 - [x] P1.1-T05.1 `src/lib/env.ts`: Zod-validated environment — done 2026-12-30
 - [x] P1.1-T05.2 `src/lib/email/index.ts` `sendEmail()` with provider switch — done 2026-12-30
@@ -709,7 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
-2026-12-30 14:49 | P1.1-T05.4 | Migrated Brevo API test route to shared sendEmail wrapper and added 3 route tests | Copilot | —
+2026-12-30 14:49 | P1.1-T05.4 | Migrated Brevo API test route to shared sendEmail wrapper and added 3 route tests | Copilot | 1036983
 2026-12-30 14:43 | P1.1-T05.3 | Routed verification email through shared SMTP wrapper and added 2 integration tests | Copilot | a3ab341
 2026-12-30 14:38 | P1.1-T05.2 | Added shared Brevo API/SMTP sendEmail wrapper and provider/config tests; full validation passed | Copilot | f06c600
 2026-12-30 14:30 | P1.1-T05.1 | Added Zod server environment schema and 2 validation tests; targeted test, lint and typecheck pass | Copilot | 409f8e1
