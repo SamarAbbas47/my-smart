@@ -37,7 +37,7 @@ Stage: P1.1 · Task: P1.1-T05 · Subtask: P1.1-T05.3 (Brevo SMTP integration) ·
 | Worker | not added |
 | Test files | 2 Vitest files (`src/lib/money.test.ts`, `src/lib/time.test.ts`); 13 tests pass |
 | `.env.example` | exists with placeholder-only values |
-| Git | P1.1-T05.1 committed as `409f8e1`; working tree clean |
+| Git | P1.1-T05.2 committed as `f06c600`; working tree clean |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
