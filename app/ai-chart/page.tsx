@@ -30,6 +30,7 @@ import {
   ShoppingCart,
   Trash2,
 } from 'lucide-react';
+import { getTextDirection } from '@/src/lib/text-direction';
 
 interface InteractiveOption {
   id: string;
@@ -386,7 +387,10 @@ export default function HaierAssistantPage() {
             if (msg.role === 'user') {
               return (
                 <div key={msg.id} className="flex justify-end">
-                  <div className="max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-sm leading-relaxed text-primary-foreground shadow-sm shadow-black/5">
+                  <div
+                    dir={getTextDirection(msg.content)}
+                    className="bidi-mixed max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-sm leading-relaxed text-primary-foreground shadow-sm shadow-black/5"
+                  >
                     {msg.content}
                   </div>
                 </div>
@@ -419,7 +423,7 @@ export default function HaierAssistantPage() {
                         : 'border-border/80 bg-card text-foreground'
                     }`}
                   >
-                    <p className="whitespace-pre-line">{msg.content}</p>
+                    <p dir={getTextDirection(msg.content)} className="bidi-mixed whitespace-pre-line">{msg.content}</p>
                   </div>
 
                   {/* Recommended Products */}
@@ -636,6 +640,7 @@ export default function HaierAssistantPage() {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              dir={getTextDirection(input)}
               placeholder="Ask about ACs, refrigerators, TVs, prices, or specs…"
               disabled={isLoading}
               className="h-11 rounded-full border-border bg-muted/80 px-4 text-sm transition-colors focus-visible:bg-card focus-visible:ring-ring/30"

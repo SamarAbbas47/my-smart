@@ -4,11 +4,12 @@ _Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T08 · Subtask: P1.1-T08.3 (RTL-ready CSS) · next: P1.1-T08.4 · Since: 2026-12-30 · Blocked: no
+Stage: P1.1 · Task: P1.1-T08 · Subtask: P1.1-T08.4 (Placeholder home page verification) · next: P1.1-T09.1 · Since: 2026-12-30 · Blocked: no
 ```
 **Last completed (2026-12-30):** P1.1-T07 complete; expected report totals recorded for analytics tests.
 **Last completed (2026-12-30):** P1.1-T08.2 existing header/footer/container/layout verified; root and catalog returned HTTP 200; graphs/UI preserved.
-**Next up:** P1.1-T08.3 reconcile RTL-ready CSS and Urdu font support. WhatsApp implementation remains deferred.
+**Last completed (2026-12-30):** P1.1-T08.3 RTL-ready CSS, text-direction detection and Urdu font support verified.
+**Next up:** P1.1-T08.4 verify existing placeholder home page; WhatsApp implementation remains deferred.
 
 ## Snapshot
 | Item | Value |
@@ -103,6 +104,7 @@ Stage: P1.1 · Task: P1.1-T08 · Subtask: P1.1-T08.3 (RTL-ready CSS) · next: P1
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T08.3 | RTL-ready CSS and Urdu font support verified; existing graphs/UI preserved | Copilot | —
 2026-12-30 | P1.1-T08.2 | Existing header/footer/container layout verified; pointer moved to T08.3 | Copilot | —
 2026-12-30 | P1.1-T08.1 | Existing Next.js/Tailwind app verified by production build; moved pointer to T08.2 | Copilot | —
 2026-12-30 | P1.1-T07.4 | Expected totals oracle completed; pointer moved to P1.1-T08.1 | Copilot | —

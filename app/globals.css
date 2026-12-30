@@ -102,6 +102,25 @@
   --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-urdu: var(--font-noto-urdu);
+}
+
+[dir="rtl"] {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-noto-urdu), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  text-align: start;
+}
+
+.bidi-mixed {
+  unicode-bidi: plaintext;
+  line-height: 1.9;
+}
+
+.rtl-number,
+[dir="rtl"] bdi,
+[dir="rtl"] .number {
+  unicode-bidi: isolate;
 }
 
 @layer base {
