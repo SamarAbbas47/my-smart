@@ -107,9 +107,9 @@ _Note 2026-12-09: data verified by direct SQL count via the Supabase transaction
 - [x] P1.1-T07.4 Record expected totals for use in analytics tests (Module 8) — done 2026-12-30
 
 ### P1.1-T08 [FE] Next.js app, Tailwind, base layout, RTL-ready CSS
-**Status:** 🟨 · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** — · **Evidence:** `docs/evidence/nextjs-tailwind-verification-2026-12-30.md`
 
-- [x] P1.1-T08.1 Next.js app created with Tailwind (reported, verify)
+- [x] P1.1-T08.1 Next.js app created with Tailwind — verified 2026-12-30
 - [x] P1.1-T08.2 Base layout with header/footer and responsive container — done 2026-12-09 (shadcn/nav header, footer, `max-w-6xl` container in `app/layout.tsx`)
 - [ ] P1.1-T08.3 RTL-ready CSS (logical properties, `dir` switch, Urdu font)
 - [x] P1.1-T08.4 Placeholder home page with links to health and test-email — done 2026-12-09 (home links to health/catalog/products-admin/inventory/orders/audit/spike test console)
@@ -709,6 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 16:27 | P1.1-T08.1 | Verified existing Next.js 16.5.1 and Tailwind app with production build; graphs/UI preserved | Copilot | —
 2026-12-30 16:22 | P1.1-T07.4 | Recorded expected report totals and analytics oracle tests | Copilot | c897659
 2026-12-30 16:18 | P1.1-T07.3 | Added and verified workbook formulas for sales, COGS, profit and receivable | Copilot | 315c1de
 2026-12-30 16:12 | P1.1-T07.2 | Added ExcelJS export, generated 5-sheet workbook, and verified 424/1054/240/85 row counts | Copilot | 9185321
