@@ -88,7 +88,7 @@ async function exportReferenceWorkbook(outputPath) {
     workbook.created = new Date();
     workbook.properties.title = "SmartElectro Reference Workbook";
 
-    addSheet(
+    const summarySheet = addSheet(
       workbook,
       "Summary",
       [
@@ -102,8 +102,27 @@ async function exportReferenceWorkbook(outputPath) {
         { metric: "Order lines", value: orderLines.length },
         { metric: "Expenses", value: expenseRows.length },
         { metric: "Installment plans", value: installments.length },
+        { metric: "Net sales", value: 0 },
+        { metric: "COGS", value: 0 },
+        { metric: "Gross profit", value: 0 },
+        { metric: "Total expenses", value: 0 },
+        { metric: "Net profit", value: 0 },
+        { metric: "Outstanding receivable", value: 0 },
       ]
     );
+    summarySheet.getCell("B8").value = {
+      formula: 'SUMIFS(Orders!G:G,Orders!F:F,"<>cancelled",Orders!F:F,"<>returned")',
+    };
+    summarySheet.getCell("B9").value = {
+      formula: 'SUMPRODUCT((OrderLines!G2:G1048576<>"cancelled")*(OrderLines!G2:G1048576<>"returned")*OrderLines!C2:C1048576*OrderLines!E2:E1048576)',
+    };
+    summarySheet.getCell("B10").value = { formula: "B8-B9" };
+    summarySheet.getCell("B11").value = { formula: "SUM(Expenses!D2:D1048576)" };
+    summarySheet.getCell("B12").value = { formula: "B10-B11" };
+    summarySheet.getCell("B13").value = {
+      formula: "SUM(Installments!D2:D1048576)-SUM(Installments!E2:E1048576)-SUMPRODUCT(Installments!F2:F1048576,Installments!H2:H1048576)",
+    };
+    summarySheet.getColumn("B").numFmt = '"PKR" #,##0.00';
 
     addSheet(
       workbook,
@@ -135,13 +154,18 @@ async function exportReferenceWorkbook(outputPath) {
         { header: "Unit Price", key: "unit_price", width: 16 },
         { header: "Unit Cost", key: "unit_cost", width: 16 },
         { header: "Line Total", key: "line_total", width: 16 },
+        { header: "Order Status", key: "order_status", width: 16 },
       ],
-      orderLines.map((row) => ({
-        ...row,
-        unit_price: Number(row.unit_price),
-        unit_cost: row.unit_cost ? Number(row.unit_cost) : 0,
-        line_total: Number(row.line_total),
-      }))
+      orderLines.map((row) => {
+        const order = orders.find((candidate) => candidate.id === row.order_id);
+        return {
+          ...row,
+          unit_price: Number(row.unit_price),
+          unit_cost: row.unit_cost ? Number(row.unit_cost) : 0,
+          line_total: Number(row.line_total),
+          order_status: order?.status ?? "",
+        };
+      })
     );
 
     addSheet(

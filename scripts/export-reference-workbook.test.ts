@@ -20,5 +20,13 @@ describe("reference workbook export", () => {
     expect(workbook.getWorksheet("OrderLines")?.rowCount).toBe(1055);
     expect(workbook.getWorksheet("Expenses")?.rowCount).toBe(241);
     expect(workbook.getWorksheet("Installments")?.rowCount).toBe(86);
+
+    const summary = workbook.getWorksheet("Summary");
+    expect(summary?.getCell("B8").value).toMatchObject({ formula: expect.any(String) });
+    expect(summary?.getCell("B9").value).toMatchObject({ formula: expect.any(String) });
+    expect(summary?.getCell("B10").value).toEqual({ formula: "B8-B9" });
+    expect(summary?.getCell("B11").value).toMatchObject({ formula: expect.any(String) });
+    expect(summary?.getCell("B12").value).toEqual({ formula: "B10-B11" });
+    expect(summary?.getCell("B13").value).toMatchObject({ formula: expect.any(String) });
   });
 });

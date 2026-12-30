@@ -65,3 +65,12 @@ Existing dashboard/order/inventory graphs and UI are unchanged.
 - File: `docs/evidence/reference-workbook.xlsx`
 - Exported rows: 424 orders, 1054 order lines, 240 expenses, 85 installment plans
 - Sheets: Summary, Orders, OrderLines, Expenses, Installments
+
+## Summary formulas
+
+- Net sales: fulfilled/non-cancelled/non-returned order totals.
+- COGS: order-line quantity multiplied by unit cost, excluding cancelled or returned orders.
+- Gross profit: net sales minus COGS.
+- Total expenses: sum of the Expenses sheet.
+- Net profit: gross profit minus total expenses.
+- Outstanding receivable: total payable minus down payment minus paid monthly installments.

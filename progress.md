@@ -103,7 +103,7 @@ _Note 2026-12-09: data verified by direct SQL count via the Supabase transaction
 
 - [x] P1.1-T07.1 Choose export format (Excel `.xlsx`) and what it holds (orders, lines, expenses, installments) — done 2026-12-30
 - [x] P1.1-T07.2 Script exports seeded data to the workbook — done 2026-12-30
-- [ ] P1.1-T07.3 Add formulas: net sales, COGS, gross profit, net profit, outstanding receivable
+- [x] P1.1-T07.3 Add formulas: net sales, COGS, gross profit, net profit, outstanding receivable — done 2026-12-30
 - [ ] P1.1-T07.4 Record expected totals for use in analytics tests (Module 8)
 
 ### P1.1-T08 [FE] Next.js app, Tailwind, base layout, RTL-ready CSS
@@ -709,6 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 16:18 | P1.1-T07.3 | Added and verified workbook formulas for sales, COGS, profit and receivable | Copilot | —
 2026-12-30 16:12 | P1.1-T07.2 | Added ExcelJS export, generated 5-sheet workbook, and verified 424/1054/240/85 row counts | Copilot | 9185321
 2026-12-30 16:08 | P1.1-T07.1 | Selected Excel xlsx format and defined Summary, Orders, OrderLines, Expenses, Installments sheets | Copilot | 7cbddb0
 2026-12-30 15:30 | P1.1-T06.6 | Full db seed completed; 526 variants, 1054 lines, 85 plans and 240 expenses printed | Copilot | b51e697
