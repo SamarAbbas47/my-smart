@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "db:generate": "prisma generate",
-    "db:seed": "node prisma/seed-users.mjs",
+    "db:seed": "node prisma/seed-full.mjs",
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio"
   },

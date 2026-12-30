@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 3/13 | 49/63 | 77.8% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 3/13 | 50/63 | 79.4% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -38,7 +38,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## P1.1 — Setup and requirements
 **Planned:** Weeks 1–2 (08 Dec – 21 Dec 2026)  
 **Exit / done when:** scope and reporting rules agreed; mock data and import fields defined; account setup started.  
-**Stage status:** 🟨 · **Progress:** 77.8% (49/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
+**Stage status:** 🟨 · **Progress:** 79.4% (50/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
 
 ### P1.1-T01 [BE] Create repo, Git, `.env.example`, `.gitignore` (no secrets)
 **Status:** ✅ · **Started:** 2026-12-08 · **Done:** 2026-12-24 · **Commit / PR:** c94e2d3, 8335767 · **Evidence:** `.env.example`, `.gitignore`, remote `https://github.com/SamarAbbas47/my-smart.git`, secret-history scan`
@@ -88,14 +88,14 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 - [x] P1.1-T05.5 Email evidence recorded without exposing credentials — done 2026-12-30
 
 ### P1.1-T06 [BE] Seed script: ≥200 variants, ≥1,000 mock sales lines, expenses, installment records
-**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 29a0fc0, 37f279b · **Evidence:** `prisma/seed-users.test.ts`, `src/lib/search.test.ts`; `docs/evidence/stock-ledger-verification-2026-12-30.md`, `docs/evidence/expenses-installments-verification-2026-12-30.md`, `docs/evidence/policies-aliases-verification-2026-12-30.md`; `npm run test`, `npm run lint`, `npm run typecheck`
+**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** 29a0fc0, 37f279b · **Evidence:** `prisma/seed-users.test.ts`, `prisma/seed-full.test.ts`, `src/lib/search.test.ts`; `docs/evidence/stock-ledger-verification-2026-12-30.md`, `docs/evidence/expenses-installments-verification-2026-12-30.md`, `docs/evidence/policies-aliases-verification-2026-12-30.md`, `docs/evidence/db-seed-verification-2026-12-30.md`; `npm run db:seed`, `npm run test`, `npm run lint`, `npm run typecheck`
 
 - [x] P1.1-T06.1 Seed design: brands, categories, variant generator (≥200 variants) — data live: 223 variants, 195 products, 10 categories, 8 brands
 - [x] P1.1-T06.2 Users: owner, staff, ~20 customers — done 2026-12-30, deterministic mock seed: 2 owners, 2 staff, 20 customers
 - [x] P1.1-T06.3 ≥1,000 sale lines across orders, with price and cost snapshots, stock ledger consistent with on-hand — reconciled 2026-12-30; live DB currently has 4 orders, 4 sale lines, 225 movements and 303 variants
 - [x] P1.1-T06.4 Expenses (6 months) and installment plans/schedules incl. overdue and partial — reconciled 2026-12-30; live DB has 120 expenses and 0 installment plans
 - [x] P1.1-T06.5 Store policies and product aliases (Urdu, Roman Urdu, Punjabi spellings) — reconciled 2026-12-30; 4 policies live, alias model/migration/catalog search added
-- [ ] P1.1-T06.6 `npm run db:seed` runs end to end; counts printed and checked — partial: user-only deterministic seed exists; catalog, orders, expenses and installments are not yet included
+- [x] P1.1-T06.6 `npm run db:seed` runs end to end; counts printed and checked — done 2026-12-30
 _Note 2026-12-09: data verified by direct SQL count via the Supabase transaction pooler. Repository seed/reproducibility remains open._
 
 ### P1.1-T07 [BE] Reference workbook (Excel) for report totals
@@ -709,6 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 15:30 | P1.1-T06.6 | Full db seed completed; 526 variants, 1054 lines, 85 plans and 240 expenses printed | Copilot | —
 2026-12-30 15:22 | P1.1-T06.5 | Added product_aliases schema/migration and catalog alias lookup; 4 policies/live state preserved | Copilot | 37f279b
 2026-12-30 15:15 | P1.1-T06.4 | Reconciled 120 expenses and 0 live installment plans; existing graphs preserved | Copilot | —
 2026-12-30 15:10 | P1.1-T06.3 | Reconciled live 4 orders, 4 costed sale lines and 225 movements; existing graphs unchanged | Copilot | —

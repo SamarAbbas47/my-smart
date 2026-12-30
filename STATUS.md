@@ -4,10 +4,10 @@ _Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.6 (End-to-end db seed) · next: P1.1-T06 task completion · Since: 2026-12-30 · Blocked: no
+Stage: P1.1 · Task: P1.1-T07 · Subtask: P1.1-T07.1 (Choose Excel export format) · next: P1.1-T07.2 · Since: 2026-12-30 · Blocked: no
 ```
-**Last completed (2026-12-30):** P1.1-T06.5 store policies/aliases reconciled; 4 policies live, alias model/migration/search added, graphs unchanged.
-**Next up:** P1.1-T06.6 complete end-to-end reproducible seed and print counts. WhatsApp implementation remains deferred.
+**Last completed (2026-12-30):** P1.1-T06 complete; full seed ran with 526 variants, 1054 sale lines, 85 plans and 240 expenses.
+**Next up:** P1.1-T07.1 choose the reference workbook format and fields. WhatsApp implementation remains deferred.
 
 ## Snapshot
 | Item | Value |
@@ -15,8 +15,8 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.6 (End-to-end db seed) · nex
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 49/63 subtasks ≈ 77.8% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~6.5% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 50/63 subtasks ≈ 79.4% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Phase I overall | ~6.6% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
@@ -102,6 +102,7 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.6 (End-to-end db seed) · nex
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T06.6 | Full npm run db:seed completed and counts recorded; moved pointer to P1.1-T07.1 | Copilot | —
 2026-12-30 | P1.1-T06.5 | Store policies and alias support reconciled; migration awaiting unreachable DIRECT_URL | Copilot | 37f279b
 2026-12-30 | P1.1-T06.4 | Live expense/installment reconciliation completed; existing graphs preserved; pointer moved to T06.5 | Copilot | —
 2026-12-30 | P1.1-T06.3 | Reconciled live sale-line and ledger counts; existing graphs and UI preserved | Copilot | —
