@@ -72,4 +72,4 @@ Core environment variables currently used by the app are `DATABASE_URL`, `DIRECT
 
 ## Not implemented yet
 
-Repository seed script, money/time helpers and tests, WhatsApp integration, JazzCash integration, worker/jobs, full role-based customer application, CSV reconciliation, RTL storefront, analytics and deployment evidence.
+Full repository seed script, WhatsApp integration, JazzCash integration, worker/jobs, full role-based customer application, CSV reconciliation, RTL storefront, analytics and deployment evidence.

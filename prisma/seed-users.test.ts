@@ -1,15 +1,18 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import bcrypt from "bcryptjs";
 
 const {
   ownerProfiles,
   staffProfiles,
   customerProfiles,
   seedProfiles,
-} = require("./seed-users.cjs") as {
+  seedUsers,
+} = await import("./seed-users.mjs") as {
   ownerProfiles: Array<{ role: string }>;
   staffProfiles: Array<{ role: string }>;
   customerProfiles: Array<{ role: string }>;
   seedProfiles: Array<{ id: string; email: string; role: string }>;
+  seedUsers: () => Promise<void>;
 };
 
 describe("deterministic mock seed users", () => {
@@ -29,5 +32,20 @@ describe("deterministic mock seed users", () => {
     expect(seedProfiles.every((profile) =>
       ["owner", "sales_staff", "customer"].includes(profile.role)
     )).toBe(true);
+  });
+
+  it("validates the deterministic demo password and blocks production seed", async () => {
+    const hash =
+      "$2b$10$4nymiyZ53YcjPD42qkWfI.A1zIzxbvfax6sxxasAL7CTkldB.NbbS";
+    expect(bcrypt.compareSync("Mock123!", hash)).toBe(true);
+
+    vi.stubEnv("NODE_ENV", "production");
+    try {
+      await expect(seedUsers()).rejects.toThrow(
+        "Mock seed data cannot run in production"
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

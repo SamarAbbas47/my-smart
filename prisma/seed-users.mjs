@@ -1,6 +1,7 @@
-const { PrismaClient } = require("@prisma/client");
-const { PrismaPg } = require("@prisma/adapter-pg");
-const { Pool } = require("pg");
+import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
+import { pathToFileURL } from "node:url";
 
 const DEMO_PASSWORD_HASH =
   "$2b$10$4nymiyZ53YcjPD42qkWfI.A1zIzxbvfax6sxxasAL7CTkldB.NbbS";
@@ -116,7 +117,7 @@ async function seedUsers() {
   }
 }
 
-module.exports = {
+export {
   ownerProfiles,
   staffProfiles,
   customerProfiles,
@@ -124,7 +125,11 @@ module.exports = {
   seedUsers,
 };
 
-if (require.main === module) {
+const entryFile = process.argv[1]
+  ? pathToFileURL(process.argv[1]).href
+  : "";
+
+if (import.meta.url === entryFile) {
   seedUsers().catch((error) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;
