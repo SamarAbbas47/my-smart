@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 3/13 | 50/63 | 79.4% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 7/13 | 50/63 | 79.4% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -107,12 +107,12 @@ _Note 2026-12-09: data verified by direct SQL count via the Supabase transaction
 - [x] P1.1-T07.4 Record expected totals for use in analytics tests (Module 8) — done 2026-12-30
 
 ### P1.1-T08 [FE] Next.js app, Tailwind, base layout, RTL-ready CSS
-**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 8799262 · **Evidence:** `docs/evidence/nextjs-tailwind-verification-2026-12-30.md`, `docs/evidence/rtl-verification-2026-12-30.md`
+**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** 8799262 · **Evidence:** `docs/evidence/nextjs-tailwind-verification-2026-12-30.md`, `docs/evidence/base-layout-verification-2026-12-30.md`, `docs/evidence/rtl-verification-2026-12-30.md`, `docs/evidence/home-page-verification-2026-12-30.md`
 
 - [x] P1.1-T08.1 Next.js app created with Tailwind — verified 2026-12-30
 - [x] P1.1-T08.2 Base layout with header/footer and responsive container — verified 2026-12-30, root/catalog HTTP 200, existing layout preserved
 - [x] P1.1-T08.3 RTL-ready CSS (logical properties, `dir` switch, Urdu font) — verified 2026-12-30
-- [x] P1.1-T08.4 Placeholder home page with links to health and test-email — done 2026-12-09 (home links to health/catalog/products-admin/inventory/orders/audit/spike test console)
+- [x] P1.1-T08.4 Home page and existing service/team links — verified 2026-12-30, all linked routes returned HTTP 200
 
 ### P1.1-T09 [REQ] Meet Mr. Tayyab Shamsher: confirm reporting rules, installment plans/eligibility, CSV fields, delivery rules
 **Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
@@ -709,6 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 16:39 | P1.1-T08.4 | Verified existing home page and 11 linked routes without recreating UI | Copilot | —
 2026-12-30 16:35 | P1.1-T08.3 | Added RTL direction detection, Noto Nastaliq Urdu font and bidi CSS; 4 tests and build pass | Copilot | 8799262
 2026-12-30 16:30 | P1.1-T08.2 | Verified existing base layout, root/catalog 200 responses and preserved graphs/UI | Copilot | —
 2026-12-30 16:27 | P1.1-T08.1 | Verified existing Next.js 16.5.1 and Tailwind app with production build; graphs/UI preserved | Copilot | —
