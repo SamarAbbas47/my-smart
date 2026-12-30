@@ -57,3 +57,11 @@
    - status
 
 Existing dashboard/order/inventory graphs and UI are unchanged.
+
+## Export verification
+
+- Date: 2026-12-30
+- Command: `npm run reference:workbook`
+- File: `docs/evidence/reference-workbook.xlsx`
+- Exported rows: 424 orders, 1054 order lines, 240 expenses, 85 installment plans
+- Sheets: Summary, Orders, OrderLines, Expenses, Installments

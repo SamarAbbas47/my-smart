@@ -4,10 +4,10 @@ _Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T07 · Subtask: P1.1-T07.2 (Workbook export script) · next: P1.1-T07.3 · Since: 2026-12-30 · Blocked: no
+Stage: P1.1 · Task: P1.1-T07 · Subtask: P1.1-T07.3 (Workbook formulas) · next: P1.1-T07.4 · Since: 2026-12-30 · Blocked: no
 ```
-**Last completed (2026-12-30):** P1.1-T07.1 Excel `.xlsx` format and five-sheet data design completed.
-**Next up:** P1.1-T07.2 export live seeded orders, lines, expenses and installments to the workbook. WhatsApp implementation remains deferred.
+**Last completed (2026-12-30):** P1.1-T07.2 exported 424 orders, 1054 lines, 240 expenses and 85 plans to `.xlsx`.
+**Next up:** P1.1-T07.3 add workbook formulas for net sales, COGS, gross profit, net profit and receivable. WhatsApp implementation remains deferred.
 
 ## Snapshot
 | Item | Value |
@@ -102,6 +102,7 @@ Stage: P1.1 · Task: P1.1-T07 · Subtask: P1.1-T07.2 (Workbook export script) ·
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T07.2 | XLSX exporter and artifact verified; moved pointer to workbook formulas | Copilot | —
 2026-12-30 | P1.1-T07.1 | Excel workbook design completed; moved pointer to export script subtask | Copilot | —
 2026-12-30 | P1.1-T06.6 | Full npm run db:seed completed and counts recorded; moved pointer to P1.1-T07.1 | Copilot | —
 2026-12-30 | P1.1-T06.5 | Store policies and alias support reconciled; migration awaiting unreachable DIRECT_URL | Copilot | 37f279b

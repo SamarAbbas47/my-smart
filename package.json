@@ -14,6 +14,7 @@
     "db:generate": "prisma generate",
     "db:seed": "node prisma/seed-full.mjs",
     "db:migrate": "prisma migrate dev",
+    "reference:workbook": "node scripts/export-reference-workbook.mjs",
     "db:studio": "prisma studio"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
     "lucide-react": "^1.94.0",
     "next": "16.5.1",
     "next-auth": "^5.0.0-beta.32",
