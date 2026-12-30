@@ -40,6 +40,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { api, formatPkr, unauthorizedHint } from "@/lib/api-client";
+import { clampPage, getAdjacentPage } from "@/lib/pagination";
 
 interface StoreOrder {
   id: string;
@@ -580,7 +581,7 @@ export default function OrdersPage() {
     1,
     Math.ceil(filteredOrders.length / ORDERS_PAGE_SIZE)
   );
-  const safeOrdersPage = Math.min(ordersPage, totalOrderPages);
+  const safeOrdersPage = clampPage(ordersPage, totalOrderPages);
   const paginatedOrders = useMemo(() => {
     const start = (safeOrdersPage - 1) * ORDERS_PAGE_SIZE;
     return filteredOrders.slice(start, start + ORDERS_PAGE_SIZE);
@@ -594,7 +595,7 @@ export default function OrdersPage() {
     1,
     Math.ceil(plansList.length / PLANS_PAGE_SIZE)
   );
-  const safePlansPage = Math.min(plansPage, totalPlanPages);
+  const safePlansPage = clampPage(plansPage, totalPlanPages);
   const paginatedPlans = useMemo(() => {
     const start = (safePlansPage - 1) * PLANS_PAGE_SIZE;
     return plansList.slice(start, start + PLANS_PAGE_SIZE);
@@ -995,7 +996,11 @@ export default function OrdersPage() {
                       variant="outline"
                       size="sm"
                       disabled={safeOrdersPage <= 1}
-                      onClick={() => setOrdersPage((p) => Math.max(1, p - 1))}
+                      onClick={() =>
+                        setOrdersPage((page) =>
+                          getAdjacentPage(page, totalOrderPages, -1)
+                        )
+                      }
                       className="h-8 rounded-lg"
                     >
                       <ChevronLeft className="mr-1 h-4 w-4" />
@@ -1024,7 +1029,9 @@ export default function OrdersPage() {
                       size="sm"
                       disabled={safeOrdersPage >= totalOrderPages}
                       onClick={() =>
-                        setOrdersPage((p) => Math.min(totalOrderPages, p + 1))
+                        setOrdersPage((page) =>
+                          getAdjacentPage(page, totalOrderPages, 1)
+                        )
                       }
                       className="h-8 rounded-lg"
                     >
@@ -1154,7 +1161,11 @@ export default function OrdersPage() {
                       variant="outline"
                       size="sm"
                       disabled={safePlansPage <= 1}
-                      onClick={() => setPlansPage((p) => Math.max(1, p - 1))}
+                      onClick={() =>
+                        setPlansPage((page) =>
+                          getAdjacentPage(page, totalPlanPages, -1)
+                        )
+                      }
                       className="h-8 rounded-lg"
                     >
                       <ChevronLeft className="mr-1 h-4 w-4" />
@@ -1183,7 +1194,9 @@ export default function OrdersPage() {
                       size="sm"
                       disabled={safePlansPage >= totalPlanPages}
                       onClick={() =>
-                        setPlansPage((p) => Math.min(totalPlanPages, p + 1))
+                        setPlansPage((page) =>
+                          getAdjacentPage(page, totalPlanPages, 1)
+                        )
                       }
                       className="h-8 rounded-lg"
                     >

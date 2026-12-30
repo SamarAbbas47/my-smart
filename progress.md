@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 7/13 | 50/63 | 79.4% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 8/14 | 51/64 | 79.7% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -162,6 +162,16 @@ _Scope: target a Lighthouse Performance score of 100 on all 13 application page 
 - [x] P1.1-T13.3 Optimize image delivery and page-level largest-contentful-paint assets where measurements identify an issue — done 2026-12-24, catalog and inventory raw `<img>` elements replaced with sized Next `Image` components and lazy/remote-image handling
 - [x] P1.1-T13.4 Reduce route-specific JavaScript and rendering work where measurements identify an issue; preserve page and API behavior — done 2026-12-24, stabilized orders-page `plansList` memoization and removed the route-specific hook dependency warning
 - [x] P1.1-T13.5 Re-measure every route on mobile and desktop, document before/after results, and verify no backend files or behavior changed — done 2026-12-24, all 13 routes measured in one mobile and one desktop run; before/after evidence in `docs/evidence/performance-followup-2026-12-24.md`
+
+### P1.1-T14 [FE] *(user-requested, added 2026-12-30)* Correct orders and installment pagination
+**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** — · **Evidence:** `lib/pagination.test.ts` (3 regression tests); `npm run test` (43 tests), `npm run lint`, `npm run typecheck`
+
+_Reason: the user requested a focused pagination correction while P1.1-T09.2 is waiting on an external store meeting._
+
+**Done when:** previous/next controls for orders and installment plans navigate from the effective displayed page even when the underlying page state is stale.
+**Tests:** focused pagination regression test; `npm run test`, `npm run lint`, and `npm run typecheck`.
+
+- [x] P1.1-T14.1 `app/orders/page.tsx`: ensure orders and installment pagination controls use the clamped current page — done 2026-12-30
 
 ---
 
@@ -709,6 +719,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 22:44 | P1.1-T14.1 | Fixed stale-page navigation for orders and installment plans; 3 regression tests, full test suite, lint and typecheck pass | Copilot | —
 2026-12-30 16:43 | P1.1-T09.1 | Prepared consolidated store-meeting checklist for reporting, installments, CSV, delivery and policies | Copilot | e1f8711
 2026-12-30 16:39 | P1.1-T08.4 | Verified existing home page and 11 linked routes without recreating UI | Copilot | —
 2026-12-30 16:35 | P1.1-T08.3 | Added RTL direction detection, Noto Nastaliq Urdu font and bidi CSS; 4 tests and build pass | Copilot | 8799262

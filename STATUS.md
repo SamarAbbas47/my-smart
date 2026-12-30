@@ -4,12 +4,13 @@ _Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · next: P1.1-T09.3 · Since: 2026-12-30 · Blocked: no
+Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · next: P1.1-T09.3 · Since: 2026-12-30 · Blocked: waiting on external store meeting
 ```
 **Last completed (2026-12-30):** P1.1-T07 complete; expected report totals recorded for analytics tests.
 **Last completed (2026-12-30):** P1.1-T08.4 existing home page and all linked service/team routes returned HTTP 200; no UI recreation.
+**Last completed (2026-12-30):** P1.1-T14.1 orders and installment pagination corrected; 43 tests, lint and typecheck pass.
 **Last completed (2026-12-30):** P1.1-T09.1 store-meeting question checklist prepared.
-**Next up:** P1.1-T09.2 hold meeting with Mr. Tayyab Shamsher and record answers. WhatsApp implementation remains deferred.
+**Next up:** P1.1-T09.2 hold the store meeting once externally scheduled. WhatsApp implementation remains deferred.
 
 ## Snapshot
 | Item | Value |
@@ -17,8 +18,8 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 50/63 subtasks ≈ 79.4% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~6.6% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 51/64 subtasks ≈ 79.7% (see `progress.md` Dashboard; includes unplanned tasks T11–T14) |
+| Phase I overall | ~6.9% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
@@ -37,7 +38,7 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 | Frontend | shadcn/ui operational console: home, chat, health, catalog, products, inventory, orders, staff order verification, audit and spike pages; login and checkout pages are also present |
 | Docker Compose / Mailpit | removed; PostgreSQL remains hosted on Supabase |
 | Worker | not added |
-| Test files | 7 Vitest files/suites; 28 tests pass |
+| Test files | 12 Vitest suites; 40 tests pass |
 | `.env.example` | exists with placeholder-only values |
 | Git | P1.1-T09.1 committed as `e1f8711`; existing work remains preserved |
 
@@ -84,6 +85,7 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 | 2026-12-09 | Seed data loaded directly into DB without a repo script; P1.1-T06.6 remains open | dev (log-only) |
 | 2026-12-23 | Added user-approved P1.1-T13 performance task and prioritized it ahead of P1.1-T01.3; frontend only, no backend changes | user |
 | 2026-12-23 | Continue Lighthouse-based frontend optimization while `npm run test` remains blocked by absent project test files | user |
+| 2026-12-30 | Added and completed user-requested P1.1-T14 focused pagination correction while P1.1-T09.2 waits on an external store meeting | user |
 
 ## Risks (top)
 | Risk | Mitigation |
@@ -104,6 +106,8 @@ Stage: P1.1 · Task: P1.1-T09 · Subtask: P1.1-T09.2 (Hold store meeting) · nex
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T14 | User-requested orders/installments pagination fix added as a focused task; current pointer moved off external meeting | Copilot | —
+2026-12-30 | P1.1-T14.1 | Corrected stale-page navigation for both orders and installment tables; regression tests, full suite, lint and typecheck pass | Copilot | —
 2026-12-30 | P1.1-T09.1 | Store-meeting question checklist prepared; pointer moved to external meeting | Copilot | —
 2026-12-30 | P1.1-T08.4 | Existing home page and linked routes verified; pointer moved to P1.1-T09.1 | Copilot | —
 2026-12-30 | P1.1-T08.3 | RTL-ready CSS and Urdu font support verified; existing graphs/UI preserved | Copilot | —
