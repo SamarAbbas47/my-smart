@@ -4,10 +4,10 @@ _Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T07 · Subtask: P1.1-T07.4 (Expected totals) · next: P1.1-T07 task completion · Since: 2026-12-30 · Blocked: no
+Stage: P1.1 · Task: P1.1-T08 · Subtask: P1.1-T08.1 (Next.js app and Tailwind) · next: P1.1-T08.2 · Since: 2026-12-30 · Blocked: no
 ```
-**Last completed (2026-12-30):** P1.1-T07.3 workbook formulas for net sales, COGS, gross/net profit and receivable were added and verified.
-**Next up:** P1.1-T07.4 record expected totals for analytics tests. WhatsApp implementation remains deferred.
+**Last completed (2026-12-30):** P1.1-T07 complete; expected report totals recorded for analytics tests.
+**Next up:** P1.1-T08.1 verify existing Next.js/Tailwind app. WhatsApp implementation remains deferred.
 
 ## Snapshot
 | Item | Value |
@@ -102,6 +102,7 @@ Stage: P1.1 · Task: P1.1-T07 · Subtask: P1.1-T07.4 (Expected totals) · next: 
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T07.4 | Expected totals oracle completed; pointer moved to P1.1-T08.1 | Copilot | —
 2026-12-30 | P1.1-T07.3 | Summary formulas added and verified; pointer moved to expected totals | Copilot | —
 2026-12-30 | P1.1-T07.2 | XLSX exporter and artifact verified; moved pointer to workbook formulas | Copilot | —
 2026-12-30 | P1.1-T07.1 | Excel workbook design completed; moved pointer to export script subtask | Copilot | —

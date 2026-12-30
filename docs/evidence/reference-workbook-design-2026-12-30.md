@@ -74,3 +74,25 @@ Existing dashboard/order/inventory graphs and UI are unchanged.
 - Total expenses: sum of the Expenses sheet.
 - Net profit: gross profit minus total expenses.
 - Outstanding receivable: total payable minus down payment minus paid monthly installments.
+
+## Expected totals oracle
+
+- Net sales: `PKR 40,350,500`
+- COGS: `PKR 27,265,500`
+- Gross profit: `PKR 13,085,000`
+- Total expenses: `PKR 8,457,464`
+- Net profit: `PKR 4,627,536`
+- Outstanding receivable: `PKR 2,450,067`
+- Orders: `424`
+- Order lines: `1054`
+- Expense rows: `240`
+- Installment plans: `85`
+
+Calculation rules:
+
+- Net sales excludes statuses `cancelled` and `returned`.
+- COGS uses order-line quantity multiplied by unit-cost snapshot and excludes cancelled/returned orders.
+- Net profit equals gross profit minus recorded expenses.
+- Outstanding receivable excludes paid monthly collections and deposits.
+
+Existing dashboard/order/inventory graphs and UI are unchanged.
