@@ -49,20 +49,21 @@ model brands {
 }
 
 model products {
-  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  serial_no     Int         @default(autoincrement())
-  category_id   String?     @db.Uuid
-  brand_id      String?     @db.Uuid
+  id            String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  serial_no     Int               @default(autoincrement())
+  category_id   String?           @db.Uuid
+  brand_id      String?           @db.Uuid
   name          String
   description   String?
   model_number  String?
   warranty_info String?
-  price         Decimal?    @db.Decimal
+  price         Decimal?          @db.Decimal
   image_url     String?
-  is_active     Boolean     @default(true)
-  updated_at    DateTime?   @default(now()) @db.Timestamptz(6)
-  categories    categories? @relation(fields: [category_id], references: [id])
-  brands        brands?     @relation(fields: [brand_id], references: [id])
+  is_active     Boolean           @default(true)
+  updated_at    DateTime?         @default(now()) @db.Timestamptz(6)
+  aliases       product_aliases[]
+  categories    categories?       @relation(fields: [category_id], references: [id])
+  brands        brands?           @relation(fields: [brand_id], references: [id])
   variants      variants[]
 }
 
@@ -126,6 +127,17 @@ model store_policies {
   content_en String
   content_ur String?
   updated_at DateTime? @default(now()) @db.Timestamptz(6)
+}
+
+model product_aliases {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  product_id String   @db.Uuid
+  alias      String
+  language   String
+  products   products @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@unique([product_id, alias, language])
+  @@index([alias])
 }
 
 model orders {

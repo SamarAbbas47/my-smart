@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { handleApiError } from '@/lib/auth-guard';
+import { normalizeCatalogSearch } from '@/src/lib/search';
 
 export async function GET(req: NextRequest) {
   try {
@@ -8,6 +9,19 @@ export async function GET(req: NextRequest) {
     const categoryId = searchParams.get('categoryId');
     const brandId = searchParams.get('brandId');
     const search = searchParams.get('q')?.trim();
+    const normalizedSearch = normalizeCatalogSearch(search);
+
+    const aliasProductIds = normalizedSearch
+      ? (
+          await prisma.product_aliases.findMany({
+            where: {
+              alias: { contains: normalizedSearch, mode: 'insensitive' },
+            },
+            select: { product_id: true },
+            take: 100,
+          })
+        ).map((row) => row.product_id)
+      : [];
 
     const [categories, brands, products] = await Promise.all([
       prisma.categories.findMany({
@@ -31,19 +45,20 @@ export async function GET(req: NextRequest) {
           is_active: true,
           ...(categoryId ? { category_id: categoryId } : {}),
           ...(brandId ? { brand_id: brandId } : {}),
-          ...(search
+          ...(normalizedSearch
             ? {
                 OR: [
-                  { name: { contains: search, mode: 'insensitive' } },
-                  { description: { contains: search, mode: 'insensitive' } },
-                  { model_number: { contains: search, mode: 'insensitive' } },
+                  { id: { in: aliasProductIds } },
+                  { name: { contains: normalizedSearch, mode: 'insensitive' } },
+                  { description: { contains: normalizedSearch, mode: 'insensitive' } },
+                  { model_number: { contains: normalizedSearch, mode: 'insensitive' } },
                   {
                     variants: {
                       some: {
                         OR: [
-                          { sku: { contains: search, mode: 'insensitive' } },
-                          { model_code: { contains: search, mode: 'insensitive' } },
-                          { variant_name: { contains: search, mode: 'insensitive' } },
+                          { sku: { contains: normalizedSearch, mode: 'insensitive' } },
+                          { model_code: { contains: normalizedSearch, mode: 'insensitive' } },
+                          { variant_name: { contains: normalizedSearch, mode: 'insensitive' } },
                         ],
                       },
                     },

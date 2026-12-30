@@ -4,10 +4,10 @@ _Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.5 (Store policies and aliases) · next: P1.1-T06.6 · Since: 2026-12-30 · Blocked: no
+Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.6 (End-to-end db seed) · next: P1.1-T06 task completion · Since: 2026-12-30 · Blocked: no
 ```
-**Last completed (2026-12-30):** P1.1-T06.4 expenses/installments reconciled; 120 expenses, 0 live installment plans, existing graphs unchanged.
-**Next up:** P1.1-T06.5 reconcile store policies and product aliases. WhatsApp implementation remains deferred.
+**Last completed (2026-12-30):** P1.1-T06.5 store policies/aliases reconciled; 4 policies live, alias model/migration/search added, graphs unchanged.
+**Next up:** P1.1-T06.6 complete end-to-end reproducible seed and print counts. WhatsApp implementation remains deferred.
 
 ## Snapshot
 | Item | Value |
@@ -15,8 +15,8 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.5 (Store policies and aliases
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 48/63 subtasks ≈ 76.2% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~6.4% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 49/63 subtasks ≈ 77.8% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Phase I overall | ~6.5% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
@@ -37,7 +37,7 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.5 (Store policies and aliases
 | Worker | not added |
 | Test files | 7 Vitest files/suites; 28 tests pass |
 | `.env.example` | exists with placeholder-only values |
-| Git | P1.1-T06.2 committed as `29a0fc0`; working tree clean |
+| Git | P1.1-T06.5 work pending commit; existing work remains preserved |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
@@ -102,6 +102,7 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.5 (Store policies and aliases
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T06.5 | Store policies and alias support reconciled; migration awaiting unreachable DIRECT_URL | Copilot | —
 2026-12-30 | P1.1-T06.4 | Live expense/installment reconciliation completed; existing graphs preserved; pointer moved to T06.5 | Copilot | —
 2026-12-30 | P1.1-T06.3 | Reconciled live sale-line and ledger counts; existing graphs and UI preserved | Copilot | —
 2026-12-30 | P1.1-T06.2 | Added deterministic 24-profile mock seed and production guard; moved pointer to T06.3 | Copilot | —
