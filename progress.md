@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 8/14 | 51/64 | 79.7% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 9/15 | 52/65 | 80.0% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -172,6 +172,16 @@ _Reason: the user requested a focused pagination correction while P1.1-T09.2 is 
 **Tests:** focused pagination regression test; `npm run test`, `npm run lint`, and `npm run typecheck`.
 
 - [x] P1.1-T14.1 `app/orders/page.tsx`: ensure orders and installment pagination controls use the clamped current page — done 2026-12-30
+
+### P1.1-T15 [BE] *(user-requested, added 2026-12-30)* Add named owner/staff seed profiles from local environment
+**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** — · **Evidence:** `prisma/seed-users.test.ts` (6 tests); `npm run test` (45 tests), `npm run lint`, `npm run typecheck`; local env configuration validated without printing contact data
+
+_Reason: the user requested Samar Abbas as owner and Ayesha Naz/Areeba Fatima as staff, with personal contact details kept in ignored `.env.local` rather than committed source._
+
+**Done when:** `seed-users.mjs` reads the three named profiles from local environment variables, assigns the requested roles, and bcrypt-hashes each phone-based demo password without logging or committing personal data.
+**Tests:** focused profile/role and password-hash tests; `npm run test`, `npm run lint`, and `npm run typecheck`.
+
+- [x] P1.1-T15.1 Add env-backed owner/staff profiles, bcrypt phone-based passwords, and regression coverage — done 2026-12-30
 
 ---
 
@@ -719,6 +729,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 22:59 | P1.1-T15.1 | Added local-env Samar owner and Ayesha/Areeba staff seed profiles; phone passwords bcrypt-hashed, no contact details in tracked source | Copilot | —
 2026-12-30 22:44 | P1.1-T14.1 | Fixed stale-page navigation for orders and installment plans; 3 regression tests, full test suite, lint and typecheck pass | Copilot | —
 2026-12-30 16:43 | P1.1-T09.1 | Prepared consolidated store-meeting checklist for reporting, installments, CSV, delivery and policies | Copilot | e1f8711
 2026-12-30 16:39 | P1.1-T08.4 | Verified existing home page and 11 linked routes without recreating UI | Copilot | —

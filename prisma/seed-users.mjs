@@ -1,5 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import bcrypt from "bcryptjs";
+import dotenv from "dotenv";
 import { Pool } from "pg";
 import { pathToFileURL } from "node:url";
 
@@ -53,6 +55,53 @@ const customerProfiles = Array.from({ length: 20 }, (_, index) => {
 
 const seedProfiles = [...ownerProfiles, ...staffProfiles, ...customerProfiles];
 
+const namedProfileDefinitions = [
+  {
+    prefix: "SEED_SAMAR",
+    id: "00000000-0000-4000-8000-000000000003",
+    role: "owner",
+  },
+  {
+    prefix: "SEED_AYESHA",
+    id: "00000000-0000-4000-8000-000000000013",
+    role: "sales_staff",
+  },
+  {
+    prefix: "SEED_AREEBA",
+    id: "00000000-0000-4000-8000-000000000014",
+    role: "sales_staff",
+  },
+];
+
+/**
+ * @param {Record<string, string | undefined>} [env=process.env]
+ */
+function buildNamedProfiles(env = process.env) {
+  return namedProfileDefinitions.flatMap(({ prefix, id, role }) => {
+    const name = env[`${prefix}_NAME`]?.trim() ?? "";
+    const email = env[`${prefix}_EMAIL`]?.trim().toLowerCase() ?? "";
+    const phone = env[`${prefix}_PHONE`]?.trim() ?? "";
+    const values = [name, email, phone];
+
+    if (values.every((value) => !value)) return [];
+    if (values.some((value) => !value)) {
+      throw new Error(`${prefix} must define NAME, EMAIL, and PHONE together`);
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new Error(`${prefix}_EMAIL must be a valid email address`);
+    }
+    if (!/^\+?[0-9][0-9()-]*$/.test(phone)) {
+      throw new Error(`${prefix}_PHONE must be a normalized phone number`);
+    }
+
+    return [{ id, email, full_name: name, phone, role }];
+  });
+}
+
+function hashPhonePassword(phone) {
+  return bcrypt.hash(phone, 10);
+}
+
 async function seedUsers() {
   if (process.env.NODE_ENV === "production") {
     throw new Error("Mock seed data cannot run in production");
@@ -61,6 +110,9 @@ async function seedUsers() {
     throw new Error("DATABASE_URL is required");
   }
 
+  const namedProfiles = buildNamedProfiles();
+  const profilesToSeed = [...seedProfiles, ...namedProfiles];
+  const namedProfileEmails = new Set(namedProfiles.map((profile) => profile.email));
   const pool = new Pool({ connectionString: process.env.DATABASE_URL });
   const adapter = new PrismaPg(pool);
   const prisma = new PrismaClient({ adapter });
@@ -69,16 +121,19 @@ async function seedUsers() {
     let created = 0;
     let updated = 0;
 
-    for (const profile of seedProfiles) {
+    for (const profile of profilesToSeed) {
       const existing = await prisma.profiles.findUnique({
         where: { email: profile.email },
       });
+      const passwordHash = namedProfileEmails.has(profile.email)
+        ? await hashPhonePassword(profile.phone)
+        : DEMO_PASSWORD_HASH;
 
       await prisma.profiles.upsert({
         where: { email: profile.email },
         create: {
           ...profile,
-          password_hash: DEMO_PASSWORD_HASH,
+          password_hash: passwordHash,
           email_verified_at: new Date("2026-12-08T00:00:00.000Z"),
           preferred_language: profile.role === "customer" ? "ur" : "en",
         },
@@ -87,7 +142,7 @@ async function seedUsers() {
           full_name: profile.full_name,
           phone: profile.phone,
           role: profile.role,
-          password_hash: DEMO_PASSWORD_HASH,
+          password_hash: passwordHash,
           email_verified_at: new Date("2026-12-08T00:00:00.000Z"),
           preferred_language: profile.role === "customer" ? "ur" : "en",
         },
@@ -100,9 +155,11 @@ async function seedUsers() {
     console.log(
       JSON.stringify(
         {
-          profiles: seedProfiles.length,
-          owners: ownerProfiles.length,
-          salesStaff: staffProfiles.length,
+          profiles: profilesToSeed.length,
+          owners: profilesToSeed.filter((profile) => profile.role === "owner").length,
+          salesStaff: profilesToSeed.filter(
+            (profile) => profile.role === "sales_staff"
+          ).length,
           customers: customerProfiles.length,
           created,
           updated,
@@ -122,6 +179,8 @@ export {
   staffProfiles,
   customerProfiles,
   seedProfiles,
+  buildNamedProfiles,
+  hashPhonePassword,
   seedUsers,
 };
 
@@ -130,6 +189,9 @@ const entryFile = process.argv[1]
   : "";
 
 if (import.meta.url === entryFile) {
+  dotenv.config({ path: ".env.local" });
+  dotenv.config();
+
   seedUsers().catch((error) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;
