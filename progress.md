@@ -88,7 +88,7 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 - [x] P1.1-T05.5 Email evidence recorded without exposing credentials — done 2026-12-30
 
 ### P1.1-T06 [BE] Seed script: ≥200 variants, ≥1,000 mock sales lines, expenses, installment records
-**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** 29a0fc0, 37f279b · **Evidence:** `prisma/seed-users.test.ts`, `prisma/seed-full.test.ts`, `src/lib/search.test.ts`; `docs/evidence/stock-ledger-verification-2026-12-30.md`, `docs/evidence/expenses-installments-verification-2026-12-30.md`, `docs/evidence/policies-aliases-verification-2026-12-30.md`, `docs/evidence/db-seed-verification-2026-12-30.md`; `npm run db:seed`, `npm run test`, `npm run lint`, `npm run typecheck`
+**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** 29a0fc0, 37f279b, b51e697 · **Evidence:** `prisma/seed-users.test.ts`, `prisma/seed-full.test.ts`, `src/lib/search.test.ts`; `docs/evidence/stock-ledger-verification-2026-12-30.md`, `docs/evidence/expenses-installments-verification-2026-12-30.md`, `docs/evidence/policies-aliases-verification-2026-12-30.md`, `docs/evidence/db-seed-verification-2026-12-30.md`; `npm run db:seed`, `npm run test`, `npm run lint`, `npm run typecheck`
 
 - [x] P1.1-T06.1 Seed design: brands, categories, variant generator (≥200 variants) — data live: 223 variants, 195 products, 10 categories, 8 brands
 - [x] P1.1-T06.2 Users: owner, staff, ~20 customers — done 2026-12-30, deterministic mock seed: 2 owners, 2 staff, 20 customers
@@ -709,7 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
-2026-12-30 15:30 | P1.1-T06.6 | Full db seed completed; 526 variants, 1054 lines, 85 plans and 240 expenses printed | Copilot | —
+2026-12-30 15:30 | P1.1-T06.6 | Full db seed completed; 526 variants, 1054 lines, 85 plans and 240 expenses printed | Copilot | b51e697
 2026-12-30 15:22 | P1.1-T06.5 | Added product_aliases schema/migration and catalog alias lookup; 4 policies/live state preserved | Copilot | 37f279b
 2026-12-30 15:15 | P1.1-T06.4 | Reconciled 120 expenses and 0 live installment plans; existing graphs preserved | Copilot | —
 2026-12-30 15:10 | P1.1-T06.3 | Reconciled live 4 orders, 4 costed sale lines and 225 movements; existing graphs unchanged | Copilot | —

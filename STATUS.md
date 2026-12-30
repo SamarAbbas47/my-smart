@@ -37,7 +37,7 @@ Stage: P1.1 · Task: P1.1-T07 · Subtask: P1.1-T07.1 (Choose Excel export format
 | Worker | not added |
 | Test files | 7 Vitest files/suites; 28 tests pass |
 | `.env.example` | exists with placeholder-only values |
-| Git | P1.1-T06.5 committed as `37f279b`; existing work remains preserved |
+| Git | P1.1-T06 complete; full seed commit `b51e697`; existing work remains preserved |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
