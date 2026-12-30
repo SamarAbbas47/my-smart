@@ -4,10 +4,10 @@ _Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.3 (Sale lines and stock ledger) · next: P1.1-T06.4 · Since: 2026-12-30 · Blocked: no
+Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.4 (Expenses and installment records) · next: P1.1-T06.5 · Since: 2026-12-30 · Blocked: no
 ```
-**Last completed (2026-12-30):** P1.1-T06.2 deterministic mock seed added: 2 owners, 2 staff and 20 customers; production seed blocked.
-**Next up:** P1.1-T06.3 reconcile live sale lines and stock ledger evidence. WhatsApp implementation remains deferred.
+**Last completed (2026-12-30):** P1.1-T06.3 live sale lines and stock ledger reconciled; existing graphs/UI unchanged.
+**Next up:** P1.1-T06.4 verify expenses and installment-plan evidence. WhatsApp implementation remains deferred.
 
 ## Snapshot
 | Item | Value |
@@ -15,8 +15,8 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.3 (Sale lines and stock ledge
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 46/63 subtasks ≈ 73.0% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~6.2% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 47/63 subtasks ≈ 74.6% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Phase I overall | ~6.3% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
@@ -29,7 +29,7 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.3 (Sale lines and stock ledge
 | Prisma schema and config | exists — 13 models; **drift**: DB has `expenses` table + `v_stock_status`/`v_stock_summary` views not in schema; planned models Payment, Refund, Expense, Conversation, Message, Job, InstallmentSchedule not yet in schema |
 | Database | Supabase PostgreSQL (pooler `aws-0-ap-northeast-2`); transaction pooler (DATABASE_URL) reachable and queryable |
 | Initial migration | **applied** — verified 2026-12-09 (all schema tables live in `public`) |
-| Seed data | live DB has 223 variants, 10 categories, 8 brands, 195 products, 420 orders / 1,050 order items, 85 installment plans, 120 expenses, 222 inventory movements, 8 profiles (2 owner, 6 customer), 4 store policies; deterministic user seed now exists in `prisma/seed-users.mjs` |
+| Seed data | live DB on 2026-12-30 has 303 variants, 4 orders, 4 order items, 225 inventory movements, 85 installment plans, 120 expenses, 8 profiles (2 owner, 6 customer), 4 store policies; deterministic user seed exists in `prisma/seed-users.mjs` |
 | Authentication | Auth.js v5 credentials + bcrypt + JWT, registration, verification, profile roles and guard helpers are implemented |
 | API routes | Implemented: health, chat, auth, register, verify-email, profiles, catalog, products, inventory, store, audit-events, send-email and api-spike |
 | Frontend | shadcn/ui operational console: home, chat, health, catalog, products, inventory, orders, staff order verification, audit and spike pages; login and checkout pages are also present |
@@ -102,6 +102,7 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.3 (Sale lines and stock ledge
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T06.3 | Reconciled live sale-line and ledger counts; existing graphs and UI preserved | Copilot | —
 2026-12-30 | P1.1-T06.2 | Added deterministic 24-profile mock seed and production guard; moved pointer to T06.3 | Copilot | —
 2026-12-30 | P1.1-T05.5 | Brevo evidence reconciled; WhatsApp kept deferred; pointer moved to P1.1-T06.2 | Copilot | —
 2026-12-30 | P1.1-T05.4 | API test route migrated to shared wrapper; 3 route tests pass | Copilot | —
