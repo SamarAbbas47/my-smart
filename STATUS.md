@@ -39,7 +39,7 @@ Stage: P1.1 · Task: P1.1-T08 · Subtask: P1.1-T08.4 (Placeholder home page veri
 | Worker | not added |
 | Test files | 7 Vitest files/suites; 28 tests pass |
 | `.env.example` | exists with placeholder-only values |
-| Git | P1.1-T07.4 committed as `c897659`; existing work remains preserved |
+| Git | P1.1-T08.3 committed as `8799262`; existing work remains preserved |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |

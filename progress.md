@@ -107,7 +107,7 @@ _Note 2026-12-09: data verified by direct SQL count via the Supabase transaction
 - [x] P1.1-T07.4 Record expected totals for use in analytics tests (Module 8) — done 2026-12-30
 
 ### P1.1-T08 [FE] Next.js app, Tailwind, base layout, RTL-ready CSS
-**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** — · **Evidence:** `docs/evidence/nextjs-tailwind-verification-2026-12-30.md`
+**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 8799262 · **Evidence:** `docs/evidence/nextjs-tailwind-verification-2026-12-30.md`, `docs/evidence/rtl-verification-2026-12-30.md`
 
 - [x] P1.1-T08.1 Next.js app created with Tailwind — verified 2026-12-30
 - [x] P1.1-T08.2 Base layout with header/footer and responsive container — verified 2026-12-30, root/catalog HTTP 200, existing layout preserved
@@ -709,7 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
-2026-12-30 16:35 | P1.1-T08.3 | Added RTL direction detection, Noto Nastaliq Urdu font and bidi CSS; 4 tests and build pass | Copilot | —
+2026-12-30 16:35 | P1.1-T08.3 | Added RTL direction detection, Noto Nastaliq Urdu font and bidi CSS; 4 tests and build pass | Copilot | 8799262
 2026-12-30 16:30 | P1.1-T08.2 | Verified existing base layout, root/catalog 200 responses and preserved graphs/UI | Copilot | —
 2026-12-30 16:27 | P1.1-T08.1 | Verified existing Next.js 16.5.1 and Tailwind app with production build; graphs/UI preserved | Copilot | —
 2026-12-30 16:22 | P1.1-T07.4 | Recorded expected report totals and analytics oracle tests | Copilot | c897659
