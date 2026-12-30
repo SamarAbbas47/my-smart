@@ -4,10 +4,10 @@ _Last updated: 2026-12-30 · Update rules: `AGENTS.md` Section 6.6_
 
 ## Current pointer (update on every subtask start/finish)
 ```
-Stage: P1.1 · Task: P1.1-T05 · Subtask: P1.1-T05.5 (Brevo email evidence) · next: P1.1-T05 task completion · Since: 2026-12-30 · Blocked: no
+Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.2 (Users: owner, staff, ~20 customers) · next: P1.1-T06.3 · Since: 2026-12-30 · Blocked: no
 ```
-**Last completed (2026-12-30):** P1.1-T05.4 API test route uses the shared wrapper and 3 route tests pass.
-**Next up:** P1.1-T05.5 record Brevo evidence without exposing credentials.
+**Last completed (2026-12-30):** P1.1-T05 complete; Brevo API/SMTP evidence reconciled without exposing credentials.
+**Next up:** P1.1-T06.2 reconcile seed users: owner, staff and ~20 customers. WhatsApp implementation remains deferred.
 
 ## Snapshot
 | Item | Value |
@@ -15,8 +15,8 @@ Stage: P1.1 · Task: P1.1-T05 · Subtask: P1.1-T05.5 (Brevo email evidence) · n
 | Phase | I (Core Conversational Commerce and Store Operations) |
 | Current stage | P1.1 Setup and requirements (Weeks 1–2, 08–21 Dec 2026) |
 | Current week | Week 3 of 24 |
-| Stage progress | 44/63 subtasks ≈ 69.8% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
-| Phase I overall | ~6.0% (weighted rule, AGENTS.md 6.8) |
+| Stage progress | 45/63 subtasks ≈ 71.4% (see `progress.md` Dashboard; includes unplanned tasks T11/T12/T13) |
+| Phase I overall | ~6.1% (weighted rule, AGENTS.md 6.8) |
 | Next milestone | MS1 (Week 2): scope and reporting rules agreed; mock data and import fields defined; account setup started |
 | Release freeze / Handover | Week 22 end / Week 23 (11–17 May 2027) |
 | Developer | 1 (solo): backend + frontend |
@@ -102,6 +102,7 @@ Stage: P1.1 · Task: P1.1-T05 · Subtask: P1.1-T05.5 (Brevo email evidence) · n
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T05.5 | Brevo evidence reconciled; WhatsApp kept deferred; pointer moved to P1.1-T06.2 | Copilot | —
 2026-12-30 | P1.1-T05.4 | API test route migrated to shared wrapper; 3 route tests pass | Copilot | —
 2026-12-30 | P1.1-T05.3 | Verification SMTP mailer now uses the shared wrapper; integration tests pass | Copilot | —
 2026-12-30 | P1.1-T05.2 | Added shared Brevo API/SMTP email wrapper; API/SMTP/fallback tests pass; pointer moved to T05.3 | Copilot | —
