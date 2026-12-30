@@ -37,7 +37,7 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.6 (End-to-end db seed) · nex
 | Worker | not added |
 | Test files | 7 Vitest files/suites; 28 tests pass |
 | `.env.example` | exists with placeholder-only values |
-| Git | P1.1-T06.5 work pending commit; existing work remains preserved |
+| Git | P1.1-T06.5 committed as `37f279b`; existing work remains preserved |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
@@ -102,7 +102,7 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.6 (End-to-end db seed) · nex
 
 ## Change log of this file (newest first)
 ```
-2026-12-30 | P1.1-T06.5 | Store policies and alias support reconciled; migration awaiting unreachable DIRECT_URL | Copilot | —
+2026-12-30 | P1.1-T06.5 | Store policies and alias support reconciled; migration awaiting unreachable DIRECT_URL | Copilot | 37f279b
 2026-12-30 | P1.1-T06.4 | Live expense/installment reconciliation completed; existing graphs preserved; pointer moved to T06.5 | Copilot | —
 2026-12-30 | P1.1-T06.3 | Reconciled live sale-line and ledger counts; existing graphs and UI preserved | Copilot | —
 2026-12-30 | P1.1-T06.2 | Added deterministic 24-profile mock seed and production guard; moved pointer to T06.3 | Copilot | —
