@@ -99,7 +99,7 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 _Note 2026-12-09: data verified by direct SQL count via the Supabase transaction pooler. Repository seed/reproducibility remains open._
 
 ### P1.1-T07 [BE] Reference workbook (Excel) for report totals
-**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** 7cbddb0, 9185321, 315c1de · **Evidence:** `docs/evidence/reference-workbook-design-2026-12-30.md`, `docs/evidence/reference-workbook.xlsx`, `scripts/export-reference-workbook.test.ts`, `scripts/expected-report-totals.test.ts`
+**Status:** ✅ · **Started:** 2026-12-30 · **Done:** 2026-12-30 · **Commit / PR:** 7cbddb0, 9185321, 315c1de, c897659 · **Evidence:** `docs/evidence/reference-workbook-design-2026-12-30.md`, `docs/evidence/reference-workbook.xlsx`, `scripts/export-reference-workbook.test.ts`, `scripts/expected-report-totals.test.ts`
 
 - [x] P1.1-T07.1 Choose export format (Excel `.xlsx`) and what it holds (orders, lines, expenses, installments) — done 2026-12-30
 - [x] P1.1-T07.2 Script exports seeded data to the workbook — done 2026-12-30
@@ -709,7 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
-2026-12-30 16:22 | P1.1-T07.4 | Recorded expected report totals and analytics oracle tests | Copilot | —
+2026-12-30 16:22 | P1.1-T07.4 | Recorded expected report totals and analytics oracle tests | Copilot | c897659
 2026-12-30 16:18 | P1.1-T07.3 | Added and verified workbook formulas for sales, COGS, profit and receivable | Copilot | 315c1de
 2026-12-30 16:12 | P1.1-T07.2 | Added ExcelJS export, generated 5-sheet workbook, and verified 424/1054/240/85 row counts | Copilot | 9185321
 2026-12-30 16:08 | P1.1-T07.1 | Selected Excel xlsx format and defined Summary, Orders, OrderLines, Expenses, Installments sheets | Copilot | 7cbddb0
