@@ -79,7 +79,7 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 - [x] P1.1-T04.5 `npm run test` passes with these tests — done 2026-12-30, 2 test files / 13 tests green
 
 ### P1.1-T05 [BE] Email wrapper `src/lib/email`: Brevo API/SMTP
-**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 3ad8949 · **Evidence:** `src/lib/env.test.ts` (2 tests green); `npm run test`, `npm run lint`, `npm run typecheck`
+**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 409f8e1 · **Evidence:** `src/lib/env.test.ts` (2 tests green); `npm run test`, `npm run lint`, `npm run typecheck`
 
 - [x] P1.1-T05.1 `src/lib/env.ts`: Zod-validated environment — done 2026-12-30
 - [ ] P1.1-T05.2 `src/lib/email/index.ts` `sendEmail()` with provider switch
@@ -709,7 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
-2026-12-30 14:30 | P1.1-T05.1 | Added Zod server environment schema and 2 validation tests; targeted test, lint and typecheck pass | Copilot | —
+2026-12-30 14:30 | P1.1-T05.1 | Added Zod server environment schema and 2 validation tests; targeted test, lint and typecheck pass | Copilot | 409f8e1
 2026-12-30 14:25 | P1.1-T04 | Money, Karachi time helpers and 13 Vitest checks confirmed complete; baseline lint and typecheck pass | Copilot | cd096e3, a3ceaba
 2026-12-23 11:40 | P1.1-T13.1 | User approved proceeding with Lighthouse validation while existing Vitest no-tests blocker remains; baseline subtask closed with evidence | Copilot | —
 2026-12-23 11:40 | P1.1-T13.1 | Lighthouse mobile/desktop baseline recorded for 13 routes; `npm run test` remains blocked by absent test files; no app/backend code changed | Copilot | —

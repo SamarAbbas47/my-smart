@@ -37,7 +37,7 @@ Stage: P1.1 · Task: P1.1-T05 · Subtask: P1.1-T05.2 (Brevo email wrapper) · ne
 | Worker | not added |
 | Test files | 2 Vitest files (`src/lib/money.test.ts`, `src/lib/time.test.ts`); 13 tests pass |
 | `.env.example` | exists with placeholder-only values |
-| Git | P1.1-T05.1 committed as `3ad8949`; working tree clean |
+| Git | P1.1-T05.1 committed as `409f8e1`; working tree clean |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
@@ -102,6 +102,7 @@ Stage: P1.1 · Task: P1.1-T05 · Subtask: P1.1-T05.2 (Brevo email wrapper) · ne
 
 ## Change log of this file (newest first)
 ```
+2026-12-30 | P1.1-T05.1 | Added Zod server environment validation and tests; moved pointer to P1.1-T05.2 | Copilot | 409f8e1
 2026-12-30 | P1.1-T05.1 | Added Zod server environment validation and tests; moved pointer to P1.1-T05.2 | Copilot | —
 2026-12-23 | P1.1-T13.1 | Baseline subtask completed with all-route Lighthouse evidence; proceed with FE work under user-approved test-gate deviation | Copilot | —
 2026-12-23 | P1.1-T13.1 | 13-route Lighthouse baseline saved; tests, lint, typecheck results recorded; no app/backend code changed | Copilot | —
