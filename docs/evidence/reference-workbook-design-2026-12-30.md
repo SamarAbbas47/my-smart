@@ -1,0 +1,59 @@
+# Reference Workbook Design
+
+- Date: 2026-12-30
+- Format: Excel `.xlsx`
+- Workbook purpose: Independent oracle for report and analytics test totals
+- Currency: PKR
+- Time zone: Asia/Karachi
+
+## Sheets
+
+1. `Summary`
+   - net sales
+   - cost of goods sold
+   - gross profit
+   - gross margin
+   - expenses
+   - net profit
+   - outstanding receivable
+   - period
+   - last updated
+
+2. `Orders`
+   - order ID and number
+   - customer
+   - channel
+   - payment method
+   - status
+   - order date
+   - total amount
+
+3. `OrderLines`
+   - order ID
+   - variant ID and SKU
+   - quantity
+   - unit price snapshot
+   - unit cost snapshot
+   - line total
+
+4. `Expenses`
+   - expense ID
+   - category
+   - title
+   - amount
+   - expense date
+   - notes
+
+5. `Installments`
+   - plan ID
+   - order ID
+   - customer
+   - total payable
+   - down payment
+   - monthly installment
+   - tenure
+   - paid count
+   - next due date
+   - status
+
+Existing dashboard/order/inventory graphs and UI are unchanged.

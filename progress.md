@@ -99,9 +99,9 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 _Note 2026-12-09: data verified by direct SQL count via the Supabase transaction pooler. Repository seed/reproducibility remains open._
 
 ### P1.1-T07 [BE] Reference workbook (Excel) for report totals
-**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** — · **Evidence:** `docs/evidence/reference-workbook-design-2026-12-30.md`
 
-- [ ] P1.1-T07.1 Choose export format (Excel `.xlsx`) and what it holds (orders, lines, expenses, installments)
+- [x] P1.1-T07.1 Choose export format (Excel `.xlsx`) and what it holds (orders, lines, expenses, installments) — done 2026-12-30
 - [ ] P1.1-T07.2 Script exports seeded data to the workbook
 - [ ] P1.1-T07.3 Add formulas: net sales, COGS, gross profit, net profit, outstanding receivable
 - [ ] P1.1-T07.4 Record expected totals for use in analytics tests (Module 8)
@@ -709,6 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 16:08 | P1.1-T07.1 | Selected Excel xlsx format and defined Summary, Orders, OrderLines, Expenses, Installments sheets | Copilot | —
 2026-12-30 15:30 | P1.1-T06.6 | Full db seed completed; 526 variants, 1054 lines, 85 plans and 240 expenses printed | Copilot | b51e697
 2026-12-30 15:22 | P1.1-T06.5 | Added product_aliases schema/migration and catalog alias lookup; 4 policies/live state preserved | Copilot | 37f279b
 2026-12-30 15:15 | P1.1-T06.4 | Reconciled 120 expenses and 0 live installment plans; existing graphs preserved | Copilot | —
