@@ -16,7 +16,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## Dashboard
 | Stage | Name | Planned | Tasks done | Subtasks done | % | Status |
 |---|---|---|---|---|---|---|
-| P1.1 | Setup and requirements | Weeks 1–2 | 3/13 | 41/63 | 65.1% | 🟨 |
+| P1.1 | Setup and requirements | Weeks 1–2 | 3/13 | 42/63 | 66.7% | 🟨 |
 | P1.2 | Architecture and integration checks | Week 3 | 0/7 | 0/25 | 0% | ⬜ |
 | M2 | Auth, roles, staff and owner access | Week 4 | 0/6 | 0/— | 0% | ⬜ |
 | M3 | Product and inventory records | Weeks 5–6 | 0/8 | 0/— | 0% | ⬜ |
@@ -38,7 +38,7 @@ Phase → **Stage / Milestone** (P1.x or Module Mx) → **Task** (`<STAGE>-Tnn`,
 ## P1.1 — Setup and requirements
 **Planned:** Weeks 1–2 (08 Dec – 21 Dec 2026)  
 **Exit / done when:** scope and reporting rules agreed; mock data and import fields defined; account setup started.  
-**Stage status:** 🟨 · **Progress:** 65.1% (41/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
+**Stage status:** 🟨 · **Progress:** 66.7% (42/63 subtasks; includes unplanned tasks P1.1-T11, P1.1-T12 and P1.1-T13, see below)
 
 ### P1.1-T01 [BE] Create repo, Git, `.env.example`, `.gitignore` (no secrets)
 **Status:** ✅ · **Started:** 2026-12-08 · **Done:** 2026-12-24 · **Commit / PR:** c94e2d3, 8335767 · **Evidence:** `.env.example`, `.gitignore`, remote `https://github.com/SamarAbbas47/my-smart.git`, secret-history scan`
@@ -82,7 +82,7 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 **Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 409f8e1 · **Evidence:** `src/lib/env.test.ts` (2 tests green); `npm run test`, `npm run lint`, `npm run typecheck`
 
 - [x] P1.1-T05.1 `src/lib/env.ts`: Zod-validated environment — done 2026-12-30
-- [ ] P1.1-T05.2 `src/lib/email/index.ts` `sendEmail()` with provider switch
+- [x] P1.1-T05.2 `src/lib/email/index.ts` `sendEmail()` with provider switch — done 2026-12-30
 - [ ] P1.1-T05.3 Brevo SMTP path (`lib/mailer.ts`) works
 - [ ] P1.1-T05.4 Brevo API test route works
 - [ ] P1.1-T05.5 Email evidence recorded without exposing credentials
@@ -709,6 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 14:38 | P1.1-T05.2 | Added shared Brevo API/SMTP sendEmail wrapper and provider/config tests; full validation pending commit | Copilot | —
 2026-12-30 14:30 | P1.1-T05.1 | Added Zod server environment schema and 2 validation tests; targeted test, lint and typecheck pass | Copilot | 409f8e1
 2026-12-30 14:25 | P1.1-T04 | Money, Karachi time helpers and 13 Vitest checks confirmed complete; baseline lint and typecheck pass | Copilot | cd096e3, a3ceaba
 2026-12-23 11:40 | P1.1-T13.1 | User approved proceeding with Lighthouse validation while existing Vitest no-tests blocker remains; baseline subtask closed with evidence | Copilot | —

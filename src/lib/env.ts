@@ -6,6 +6,7 @@ export const serverEnvSchema = z.object({
   DIRECT_URL: z.string().min(1).optional(),
   GEMINI_API_KEY: z.string().min(1).optional(),
   BREVO_API_KEY: z.string().min(1).optional(),
+  BREVO_EMAIL_PROVIDER: z.enum(["api", "smtp"]).optional(),
   BREVO_SENDER_EMAIL: z.email().optional(),
   BREVO_SENDER_NAME: z.string().min(1).optional(),
   BREVO_SMTP_HOST: z.string().min(1).optional(),
@@ -24,5 +25,11 @@ export type ServerEnv = z.infer<typeof serverEnvSchema>;
 export function parseServerEnv(
   input: Record<string, string | undefined> = process.env
 ): ServerEnv {
-  return serverEnvSchema.parse(input);
+  const normalized = Object.fromEntries(
+    Object.entries(input).map(([key, value]) => [
+      key,
+      typeof value === "string" && value.trim() === "" ? undefined : value,
+    ])
+  );
+  return serverEnvSchema.parse(normalized);
 }
