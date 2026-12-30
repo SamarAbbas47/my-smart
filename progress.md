@@ -115,9 +115,9 @@ _Note 2026-12-09: data verified by direct SQL count via the Supabase transaction
 - [x] P1.1-T08.4 Home page and existing service/team links — verified 2026-12-30, all linked routes returned HTTP 200
 
 ### P1.1-T09 [REQ] Meet Mr. Tayyab Shamsher: confirm reporting rules, installment plans/eligibility, CSV fields, delivery rules
-**Status:** ⬜ · **Started:** — · **Done:** — · **Commit / PR:** — · **Evidence:** —
+**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** — · **Evidence:** —
 
-- [ ] P1.1-T09.1 Prepare question list (reporting rules, installment plans/eligibility, CSV fields, delivery rules, store policies)
+- [x] P1.1-T09.1 Prepare question list (reporting rules, installment plans/eligibility, CSV fields, delivery rules, store policies) — done 2026-12-30
 - [ ] P1.1-T09.2 Hold meeting with Mr. Tayyab Shamsher; record answers
 - [ ] P1.1-T09.3 Update SRS Appendix B open issues and `rules.md` where answers differ
 - [ ] P1.1-T09.4 Get written confirmation or store letter
@@ -709,6 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
+2026-12-30 16:43 | P1.1-T09.1 | Prepared consolidated store-meeting checklist for reporting, installments, CSV, delivery and policies | Copilot | —
 2026-12-30 16:39 | P1.1-T08.4 | Verified existing home page and 11 linked routes without recreating UI | Copilot | —
 2026-12-30 16:35 | P1.1-T08.3 | Added RTL direction detection, Noto Nastaliq Urdu font and bidi CSS; 4 tests and build pass | Copilot | 8799262
 2026-12-30 16:30 | P1.1-T08.2 | Verified existing base layout, root/catalog 200 responses and preserved graphs/UI | Copilot | —
