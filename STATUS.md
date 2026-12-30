@@ -37,7 +37,7 @@ Stage: P1.1 · Task: P1.1-T07 · Subtask: P1.1-T07.3 (Workbook formulas) · next
 | Worker | not added |
 | Test files | 7 Vitest files/suites; 28 tests pass |
 | `.env.example` | exists with placeholder-only values |
-| Git | P1.1-T07.1 committed as `7cbddb0`; existing work remains preserved |
+| Git | P1.1-T07.2 committed as `9185321`; existing work remains preserved |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
