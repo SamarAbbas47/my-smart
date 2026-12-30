@@ -88,7 +88,7 @@ _Note 2026-12-24: Docker and Mailpit are removed because Supabase/PostgreSQL is 
 - [x] P1.1-T05.5 Email evidence recorded without exposing credentials — done 2026-12-30
 
 ### P1.1-T06 [BE] Seed script: ≥200 variants, ≥1,000 mock sales lines, expenses, installment records
-**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** — · **Evidence:** —
+**Status:** 🟨 · **Started:** 2026-12-30 · **Done:** — · **Commit / PR:** 29a0fc0 · **Evidence:** `prisma/seed-users.test.ts` (4 tests green); `npm run test`, `npm run lint`, `npm run typecheck`
 
 - [x] P1.1-T06.1 Seed design: brands, categories, variant generator (≥200 variants) — data live: 223 variants, 195 products, 10 categories, 8 brands
 - [x] P1.1-T06.2 Users: owner, staff, ~20 customers — done 2026-12-30, deterministic mock seed: 2 owners, 2 staff, 20 customers
@@ -709,7 +709,7 @@ _Subtasks: to be expanded at stage kickoff (AGENTS.md 6.3)._
 ## Update log (newest first)
 Format: `YYYY-MM-DD HH:MM | ID | event | by | commit`
 ```
-2026-12-30 15:03 | P1.1-T06.2 | Added deterministic mock user seed with 2 owners, 2 staff and 20 customers; production blocked | Copilot | —
+2026-12-30 15:03 | P1.1-T06.2 | Added deterministic mock user seed with 2 owners, 2 staff and 20 customers; production blocked | Copilot | 29a0fc0
 2026-12-30 14:55 | P1.1-T05.5 | Reconciled Brevo evidence, redacted recipient data, marked WhatsApp work deferred, and moved pointer to T06.2 | Copilot | —
 2026-12-30 14:49 | P1.1-T05.4 | Migrated Brevo API test route to shared sendEmail wrapper and added 3 route tests | Copilot | 1036983
 2026-12-30 14:43 | P1.1-T05.3 | Routed verification email through shared SMTP wrapper and added 2 integration tests | Copilot | a3ab341

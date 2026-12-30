@@ -35,9 +35,9 @@ Stage: P1.1 · Task: P1.1-T06 · Subtask: P1.1-T06.3 (Sale lines and stock ledge
 | Frontend | shadcn/ui operational console: home, chat, health, catalog, products, inventory, orders, staff order verification, audit and spike pages; login and checkout pages are also present |
 | Docker Compose / Mailpit | removed; PostgreSQL remains hosted on Supabase |
 | Worker | not added |
-| Test files | 2 Vitest files (`src/lib/money.test.ts`, `src/lib/time.test.ts`); 13 tests pass |
+| Test files | 7 Vitest files/suites; 28 tests pass |
 | `.env.example` | exists with placeholder-only values |
-| Git | P1.1-T05.4 committed as `1036983`; working tree clean |
+| Git | P1.1-T06.2 committed as `29a0fc0`; working tree clean |
 
 ## Blockers
 | # | Item | Since | Impact | Owner | Next action |
